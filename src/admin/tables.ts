@@ -56,10 +56,8 @@ interface ColumnInfoRow {
 /**
  * Column names for every table (global and event-scoped alike), via
  * `PRAGMA table_info`. The Worker is stateless between requests (see
- * CLAUDE.md's Platform section), so unlike scripts/testing-dashboard —
- * which fetches this once per long-lived session — this runs on every
- * request; it's cheap enough that caching it isn't worth the added
- * state. Table names are always drawn from our own fixed list, never
+ * CLAUDE.md's Platform section), so this runs on every request; it's
+ * cheap enough that caching it isn't worth the added state. Table names are always drawn from our own fixed list, never
  * from request input, so interpolating them directly into the PRAGMA
  * statement (which can't take a bound parameter for an identifier) is
  * safe. Letting an empty table still render its header row, rather

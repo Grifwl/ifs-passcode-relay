@@ -3,9 +3,8 @@
  * view of the bot's data, gated by the login in routes.ts. Every query
  * runs on demand (page load, event selection, or the refresh button);
  * there is no polling or auto-refresh, since the whole point is a
- * snapshot "as of right now" rather than a live feed (unlike the
- * scripts/testing-dashboard developer tool, this is meant to be left
- * open for a while during a real event without hammering D1).
+ * snapshot "as of right now" rather than a live feed, so it can be left
+ * open for a while during a real event without hammering D1.
  */
 
 const STYLE = `
