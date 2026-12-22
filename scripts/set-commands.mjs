@@ -29,6 +29,8 @@ const COMMANDS = [
   { command: "claim", description: "Take over as administrator if the current one has been inactive" },
   { command: "verify", description: "Confirm a store-validated passcode, resolve every position and close the event (administrator)" },
   { command: "events", description: "List every event you've been part of, current or past" },
+  { command: "privacy", description: "What the bot stores about you" },
+  { command: "delete", description: "Delete your data" },
 ];
 
 function readBotToken() {

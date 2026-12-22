@@ -173,6 +173,8 @@ passcode, qui administra l'esdeveniment pot compartir la imatge sencera.
 | `/claim` | participant | Intenta assumir el càrrec d'administrador si l'actual porta 30+ minuts inactiu; té 5 minuts per acceptar-ho, rebutjar-ho o no respondre abans que es faci efectiu. |
 | `/verify <passcode>` | administrador/a de l'esdeveniment | L'única manera de tancar un esdeveniment: enganxa un passcode confirmat correcte a la pantalla de bescanvi del joc; resol totes les posicions a partir d'ell alhora, congela l'esdeveniment i anuncia el passcode final a tothom. |
 | `/events` | tothom | Llista tots els esdeveniments en què has participat, actuals o passats. |
+| `/privacy` | tothom | Què desa el bot sobre tu i com esborrar-ho. |
+| `/delete` | tothom | Esborra les teves dades i surt de l'esdeveniment actual, després de confirmar-ho. Els valors que has reportat es queden, sense el teu nom. No es pot tornar a fer servir el bot durant 24 hores. |
 
 Cada jugador veu els missatges del bot en el seu propi idioma, establert
 un cop amb `/language` i recordat a partir de llavors.
