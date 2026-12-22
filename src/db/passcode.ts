@@ -88,6 +88,27 @@ export async function getOtherCandidateValues(
   return results.map((r) => r.value);
 }
 
+/**
+ * The positions each participant of an event has reported, by user id.
+ * Can be limited to a single user.
+ */
+export async function getReportedPositions(
+  db: D1Database,
+  eventId: number,
+  userId?: number
+): Promise<Map<number, Set<number>>> {
+  const query = "SELECT DISTINCT user_id, position FROM passcode_reports WHERE event_id = ?";
+  const statement =
+    userId === undefined ? db.prepare(query).bind(eventId) : db.prepare(`${query} AND user_id = ?`).bind(eventId, userId);
+  const { results } = await statement.all<{ user_id: number; position: number }>();
+  const byUser = new Map<number, Set<number>>();
+  for (const row of results) {
+    const positions = byUser.get(row.user_id) ?? new Set();
+    byUser.set(row.user_id, positions.add(row.position));
+  }
+  return byUser;
+}
+
 /** Deletes every prior report a user made at a position (used when they self-correct). */
 export async function deleteOwnReports(
   db: D1Database,

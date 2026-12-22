@@ -121,6 +121,24 @@ group chat.
    participant — not just an edit — so nobody misses it even if they
    weren't actively following along.
 
+### Portal photos
+
+Organizers usually publish one large image with a numbered photo of each
+portal. The event's administrator can send that image to the bot,
+preferably as a file so it keeps its quality. The bot cuts it up, shows
+the photos to the administrator and, once they confirm, shares them:
+
+- Everyone receives the first photo they need, including those who join
+  later.
+- After each report, the bot sends the photo of the next position that
+  person hasn't reported yet. Correcting or removing a report doesn't
+  send any.
+- `/photo 5` sends the photo of position 5 again, and `/photo` sends them
+  all.
+
+If the number of photos found doesn't match the passcode's positions, the
+administrator can share the whole image instead.
+
 ### Command reference
 
 | Command | Who can use it | What it does |
@@ -135,6 +153,7 @@ group chat.
 | `<position> <value>` (or `/submit <position> <value>`) | participant | Report the value found at a position. |
 | `<position>` alone (or `/submit <position>`) | participant | Remove your own report at that position, if any. |
 | `/status` | participant | Show the current state of the passcode on demand; also moves future live updates to this new message, in case the earlier one has scrolled far up the chat. |
+| `/photo [position]` | participant | Get the photo of a position again, or all of them with no position. |
 | `/resolve <position> [<value \| @user>]` | event administrator | Pick the correct value when there's a disagreement; with no value, lists reported values (with trusted-supporter breakdown) as tap-to-resolve buttons. |
 | `/resolve` (no arguments) | event administrator | Walk through every position still in disagreement, one at a time; once none are left, points the administrator at `/verify` — consensus alone never closes the event. |
 | `/unresolve <position>` | event administrator | Reopen a resolved position. |

@@ -131,6 +131,23 @@ screenshot in una chat di gruppo.
    partecipante — non solo una modifica — così nessuno se lo perde anche
    se non stava seguendo attivamente.
 
+### Foto dei portali
+
+Chi organizza l'IFS di solito pubblica un'unica immagine grande con una
+foto numerata di ogni portale. Chi amministra l'evento può inviarla al
+bot, meglio come file per non perdere qualità. Il bot la ritaglia, gli
+mostra le foto e, una volta confermate, le condivide:
+
+- Ognuno riceve la prima foto che gli serve, anche chi si unisce più tardi.
+- Dopo ogni segnalazione, il bot invia la foto della posizione successiva
+  che quella persona non ha ancora segnalato. Correggere o rimuovere una
+  segnalazione non ne invia nessuna.
+- `/photo 5` invia di nuovo la foto della posizione 5, e `/photo` le invia
+  tutte.
+
+Se il numero di foto trovate non corrisponde alle posizioni del passcode,
+chi amministra l'evento può condividere l'immagine intera.
+
 ### Riferimento dei comandi
 
 | Comando | Chi può usarlo | Cosa fa |
@@ -145,6 +162,7 @@ screenshot in una chat di gruppo.
 | `<posizione> <valore>` (o `/submit <posizione> <valore>`) | partecipante | Segnala il valore trovato a una posizione. |
 | `<posizione>` da sola (o `/submit <posizione>`) | partecipante | Rimuove la tua segnalazione a quella posizione, se presente. |
 | `/status` | partecipante | Mostra lo stato attuale del passcode su richiesta; sposta anche i prossimi aggiornamenti in tempo reale su questo nuovo messaggio, nel caso quello precedente sia scorso molto in alto nella chat. |
+| `/photo [posizione]` | partecipante | Ricevi di nuovo la foto di una posizione, o tutte se non ne indichi nessuna. |
 | `/resolve <posizione> [<valore \| @utente>]` | amministratore dell'evento | Sceglie il valore corretto quando c'è disaccordo; senza valore, elenca i valori segnalati (con il dettaglio dei sostenitori affidabili) come pulsanti da risolvere. |
 | `/resolve` (senza argomenti) | amministratore dell'evento | Ripercorre tutte le posizioni ancora in disaccordo, una alla volta; una volta esaurite, rimanda a `/verify` — il consenso da solo non chiude mai l'evento. |
 | `/unresolve <posizione>` | amministratore dell'evento | Riapre una posizione risolta. |

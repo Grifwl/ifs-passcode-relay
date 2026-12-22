@@ -127,6 +127,23 @@ manualmente em um grupo de chat.
    apenas uma edição — para que ninguém perca, mesmo que não estivesse
    acompanhando ativamente.
 
+### Fotos dos portais
+
+Quem organiza o IFS costuma publicar uma única imagem grande com uma foto
+numerada de cada portal. Quem administra o evento pode enviar essa imagem
+ao bot, de preferência como arquivo para não perder qualidade. O bot a
+recorta, mostra as fotos e, depois da confirmação, as compartilha:
+
+- Todos recebem a primeira foto de que precisam, inclusive quem entra mais
+  tarde.
+- Depois de cada report, o bot envia a foto da próxima posição que aquela
+  pessoa ainda não reportou. Corrigir ou remover um report não envia
+  nenhuma.
+- `/photo 5` envia de novo a foto da posição 5, e `/photo` envia todas.
+
+Se o número de fotos encontradas não corresponder às posições do passcode,
+quem administra o evento pode compartilhar a imagem inteira.
+
 ### Referência de comandos
 
 | Comando | Quem pode usar | O que faz |
@@ -141,6 +158,7 @@ manualmente em um grupo de chat.
 | `<posição> <valor>` (ou `/submit <posição> <valor>`) | participante | Reporta o valor encontrado em uma posição. |
 | `<posição>` sozinha (ou `/submit <posição>`) | participante | Remove seu próprio report nessa posição, se houver. |
 | `/status` | participante | Mostra o estado atual do passcode quando quiser; também move as próximas atualizações ao vivo para esta nova mensagem, caso a anterior tenha subido muito na conversa. |
+| `/photo [posição]` | participante | Receba de novo a foto de uma posição, ou todas se não indicar nenhuma. |
 | `/resolve <posição> [<valor \| @usuário>]` | administrador do evento | Escolhe o valor correto quando há discrepância; sem valor, lista os valores reportados (com o detalhamento de apoios de confiança) como botões para resolver. |
 | `/resolve` (sem argumentos) | administrador do evento | Percorre todas as posições ainda em discrepância, uma a uma; quando não sobrar nenhuma, aponta para `/verify` — consenso sozinho nunca encerra o evento. |
 | `/unresolve <posição>` | administrador do evento | Reabre uma posição resolvida. |

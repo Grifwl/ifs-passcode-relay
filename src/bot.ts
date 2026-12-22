@@ -18,6 +18,7 @@ import { handlePromote } from "./handlers/promote.js";
 import { handleVerify } from "./handlers/verify.js";
 import { handleEvents } from "./handlers/events.js";
 import { handleClaim, handleClaimCallback } from "./handlers/claim.js";
+import { handlePhoto, handlePhotosCallback, handlePhotoSheet } from "./handlers/photos.js";
 import { touchParticipantActivity } from "./db/participants.js";
 import { botInfoFromToken } from "./domain/botInfo.js";
 import { resolveLanguage, t } from "./i18n/index.js";
@@ -88,12 +89,16 @@ export function createBot(env: Env): Bot {
   bot.command("verify", (ctx) => handleVerify(ctx, env));
   bot.command("events", (ctx) => handleEvents(ctx, env));
   bot.command("claim", (ctx) => handleClaim(ctx, env));
+  bot.command("photo", (ctx) => handlePhoto(ctx, env));
 
   // Plain-text "<position> <value>" submissions, for players who'd
   // rather not type /submit every time. Registered after every
   // bot.command(...) above, so it only sees text that didn't match one
   // of them (see domain/submitParser.ts for what counts as a match).
   bot.on("message:text", (ctx) => handleSubmit(ctx, env, ctx.message.text));
+
+  // The image with every portal photo, compressed by Telegram or not.
+  bot.on(["message:photo", "message:document"], (ctx) => handlePhotoSheet(ctx, env));
 
   bot.on("callback_query:data", (ctx) => {
     const data = ctx.callbackQuery.data;
@@ -103,6 +108,7 @@ export function createBot(env: Env): Bot {
     if (data.startsWith("sharetext:")) return handleShareTextCallback(ctx, env);
     if (data.startsWith("resolve:") || data.startsWith("resolveall:")) return handleResolveCallback(ctx, env);
     if (data.startsWith("claimresolve:")) return handleClaimCallback(ctx, env);
+    if (data.startsWith("photos:")) return handlePhotosCallback(ctx, env);
     return ctx.answerCallbackQuery();
   });
 

@@ -8,8 +8,10 @@ import { defineConfig } from "vitest/config";
  * The bindings are declared here instead of being read from
  * `wrangler.toml`, because that would also load `.dev.vars`, and with it
  * the real bot token. `outboundService` answers every network request
- * locally with an error for the same reason: no test can ever reach
- * Telegram.
+ * locally for the same reason: no test can ever reach Telegram. The only
+ * request it accepts is the download of a file sent to the bot, whose
+ * content doesn't matter because Cloudflare Images is replaced too (see
+ * `test/sheet.ts`).
  */
 export default defineConfig({
   plugins: [
@@ -25,7 +27,10 @@ export default defineConfig({
           ADMIN_SESSION_SECRET: "test-session-secret",
           TEST_MIGRATIONS: await readD1Migrations("./migrations"),
         },
-        outboundService: () => new Response("Network access is disabled in tests", { status: 503 }),
+        outboundService: (request: { url: string }) =>
+          request.url === "https://api.telegram.org/file/bot1:test-token/sheet"
+            ? new Response("sheet")
+            : new Response("Network access is disabled in tests", { status: 503 }),
       },
     })),
   ],

@@ -7,6 +7,7 @@ import { getEventByCode, getEventById, reviveAbandonedEvent } from "../db/events
 import { getParticipant, joinEvent } from "../db/participants.js";
 import { setTrust } from "../db/passcode.js";
 import { deliverStatus } from "../services/broadcast.js";
+import { sendNextPhoto } from "../services/photos.js";
 import { runSuccession } from "../services/succession.js";
 import type { IfsEvent } from "../domain/types.js";
 
@@ -78,7 +79,7 @@ async function finalizeJoin(
   await joinEvent(env.DB, { userId, eventId: event.id, chatId });
 
   const messageKey = revive ? "join.revived" : switching ? "join.switched" : "join.joined";
-  await reply(t(lang, messageKey, { name: event.name }));
+  await reply(`${t(lang, messageKey, { name: event.name })}\n\n${t(lang, "join.photoHint")}`);
   // A participant who joined via a plain code has no reason to already
   // know /sharetext exists (unlike the creator, who gets it automatically
   // — see handleNewEvent), so nudge them once, right after joining.
@@ -86,6 +87,10 @@ async function finalizeJoin(
 
   const participant = await getParticipant(env.DB, userId);
   if (participant) await deliverStatus(ctx.api, env.DB, event, participant, lang);
+
+  // Just the first photo: they already have the whole image from the
+  // event's own channel, and each report brings the next one.
+  await sendNextPhoto(ctx.api, env.DB, event, { userId, chatId, lang }, 0);
 }
 
 export async function handleJoin(ctx: Context, env: Env): Promise<void> {

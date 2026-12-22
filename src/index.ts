@@ -36,6 +36,9 @@ app.post("/telegram/webhook", async (c) => {
   const bot = createBot(c.env);
   const handleUpdate = webhookCallback(bot, "hono", {
     secretToken: c.env.TELEGRAM_WEBHOOK_SECRET,
+    // Cutting up a large image can take longer than grammY's default of
+    // 10 seconds.
+    timeoutMilliseconds: 50_000,
   });
   try {
     return await handleUpdate(c);

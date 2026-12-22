@@ -129,6 +129,25 @@ ahala — talde-txat batean eskuz pantaila-argazkiak bildu beharrik gabe.
    edizio bat bakarrik ez —, inori ez zaion ihes egin diezaion, aktiboki
    jarraitu ez badu ere.
 
+### Portalen argazkiak
+
+Antolatzaileek irudi handi bakarra argitaratu ohi dute, portal bakoitzaren
+argazki zenbakitu batekin. Ekitaldiaren administratzaileak irudi hori
+botari bidal diezaioke, hobe fitxategi gisa kalitaterik gal ez dezan.
+Botak moztu, argazkiak erakutsi eta, berretsi ondoren, partekatu egiten
+ditu:
+
+- Guztiek behar duten lehen argazkia jasotzen dute, baita geroago batzen
+  direnek ere.
+- Jakinarazpen bakoitzaren ondoren, pertsona horrek oraindik jakinarazi ez
+  duen hurrengo posizioaren argazkia bidaltzen du botak. Jakinarazpen bat
+  zuzentzeak edo kentzeak ez du argazkirik bidaltzen.
+- `/photo 5` komandoak 5. posizioko argazkia berriro bidaltzen du, eta
+  `/photo` komandoak guztiak.
+
+Aurkitutako argazki kopurua pasakodearen posizioekin bat ez badator,
+administratzaileak irudi osoa parteka dezake.
+
 ### Komandoen erreferentzia
 
 | Komandoa | Nork erabil dezake | Zer egiten du |
@@ -143,6 +162,7 @@ ahala — talde-txat batean eskuz pantaila-argazkiak bildu beharrik gabe.
 | `<posizioa> <balioa>` (edo `/submit <posizioa> <balioa>`) | partaidea | Posizio batean aurkitutako balioa jakinarazten du. |
 | `<posizioa>` bakarrik (edo `/submit <posizioa>`) | partaidea | Posizio horretan zure jakinarazpena kentzen du, badago. |
 | `/status` | partaidea | Pasakodearen uneko egoera nahi duzunean erakusten du; gainera, hurrengo zuzeneko eguneraketak mezu berri honetara lekualdatzen ditu, aurrekoa elkarrizketan gora asko igo bada. |
+| `/photo [posizioa]` | partaidea | Jaso berriro posizio baten argazkia, edo guztiak posiziorik adierazi ezean. |
 | `/resolve <posizioa> [<balioa \| @erabiltzailea>]` | ekitaldiaren administratzailea | Desadostasuna dagoenean balio zuzena aukeratzen du; balio gabe, jakinarazitako balioak (fidagarrien babes-banaketarekin) botoi gisa zerrendatzen ditu, ebazteko. |
 | `/resolve` (argumenturik gabe) | ekitaldiaren administratzailea | Desadostasunean dauden posizio guztiak banan-banan errepasatzen ditu; bat ere geratzen ez denean, `/verify` aholkatzen du — adostasunak berak ez du inoiz ekitaldia ixten. |
 | `/unresolve <posizioa>` | ekitaldiaren administratzailea | Ebatzitako posizio bat berrirekitzen du. |

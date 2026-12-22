@@ -10,6 +10,8 @@
 
 DELETE FROM admin_claim_candidates;
 DELETE FROM admin_claims;
+DELETE FROM portal_photos;
+DELETE FROM photo_uploads;
 DELETE FROM passcode_resolutions;
 DELETE FROM passcode_reports;
 DELETE FROM event_trust;
@@ -20,4 +22,4 @@ DELETE FROM participants;
 DELETE FROM events;
 DELETE FROM users;
 DELETE FROM daily_usage;
-DELETE FROM sqlite_sequence WHERE name IN ('events', 'passcode_reports', 'participant_history');
+DELETE FROM sqlite_sequence WHERE name IN ('events', 'passcode_reports', 'participant_history', 'photo_uploads');
