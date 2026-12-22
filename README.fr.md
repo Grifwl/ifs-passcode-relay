@@ -327,6 +327,22 @@ manuel pour relancer la requête à la demande.
    `.dev.vars` sous la forme `ADMIN_DASHBOARD_PASSWORD=...` et
    `ADMIN_SESSION_SECRET=...`.
 
+### 7. Être averti avant la limite de la base de données (facultatif)
+
+Le forfait gratuit de Cloudflare limite le nombre de lignes de la base de
+données lues et écrites chaque jour. Au-delà, le bot cesse de fonctionner
+pour tout le monde jusqu'à 00:00 UTC. Il peut vous prévenir sur Telegram
+lorsqu'il atteint 50 %, ce qui laisse le temps de passer au forfait
+payant.
+
+1. Envoyez `/start` à votre bot, pour qu'il puisse vous écrire.
+2. Trouvez votre identifiant d'utilisateur Telegram, par exemple dans la
+   table `users` du tableau de bord `/admin`, et publiez-le avec
+   `wrangler secret put OPERATOR_CHAT_ID`.
+
+Les totaux quotidiens figurent aussi dans la table `daily_usage` du
+tableau de bord.
+
 ## Licence
 
 MIT.

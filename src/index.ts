@@ -5,8 +5,13 @@ import { createBot } from "./bot.js";
 import { renderLandingPage } from "./landing.js";
 import { resolveLanguage, isSupportedLanguage } from "./domain/language.js";
 import { adminApp } from "./admin/routes.js";
+import { trackUsage } from "./services/usage.js";
 
 const app = new Hono<{ Bindings: Env }>();
+
+// Every route that uses the database, so the daily total covers them all.
+app.use("/telegram/webhook", trackUsage);
+app.use("/admin/*", trackUsage);
 
 app.route("/admin", adminApp);
 

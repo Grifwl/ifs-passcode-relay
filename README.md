@@ -299,6 +299,20 @@ last refreshed it, with a manual refresh button to re-query on demand.
 2. For local development, add the same two values to `.dev.vars` as
    `ADMIN_DASHBOARD_PASSWORD=...` and `ADMIN_SESSION_SECRET=...`.
 
+### 7. Get a warning before the database limit (optional)
+
+Cloudflare's free plan limits how many database rows can be read and
+written per day. Past the limit the bot stops working for everyone until
+00:00 UTC. It can message you on Telegram when it reaches 50%, which
+leaves time to upgrade to the paid plan.
+
+1. Send `/start` to your bot, so it is allowed to message you.
+2. Find your Telegram user id, for example in the `users` table of the
+   `/admin` dashboard, and publish it with `wrangler secret put
+   OPERATOR_CHAT_ID`.
+
+The daily totals are also in the dashboard's `daily_usage` table.
+
 ## License
 
 MIT.

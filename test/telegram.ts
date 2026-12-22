@@ -1,7 +1,8 @@
 import { env } from "cloudflare:test";
 import type { Bot } from "grammy";
-import type { Update, UserFromGetMe } from "grammy/types";
+import type { Update } from "grammy/types";
 import { createBot } from "../src/bot.js";
+import type { Env } from "../src/env.js";
 
 /** A Telegram account taking part in a test. Its private chat id equals its user id. */
 export interface TestUser {
@@ -33,15 +34,19 @@ export function testUser(id: number, name: string, language = "en"): TestUser {
 export class FakeTelegram {
   /** Every API request made so far, oldest first. */
   calls: ApiCall[] = [];
+  /** Users who blocked the bot: Telegram rejects anything sent to them. */
+  readonly blockedBy = new Set<number>();
   private readonly bot: Bot;
   private nextUpdateId = 1;
   private nextMessageId = 1000;
 
-  constructor() {
-    this.bot = createBot(env);
-    this.bot.botInfo = { id: 1, is_bot: true, first_name: "Relay", username: "ifs_relay_bot" } as UserFromGetMe;
+  constructor(workerEnv: Env = env) {
+    this.bot = createBot(workerEnv);
     this.bot.api.config.use(async (_prev, method, payload) => {
       this.calls.push({ method, payload: payload as Record<string, any> });
+      if (this.blockedBy.has((payload as { chat_id?: number }).chat_id ?? 0)) {
+        return { ok: false, error_code: 403, description: "Forbidden: bot was blocked by the user" };
+      }
       const result = method === "sendMessage" ? { message_id: this.nextMessageId++ } : true;
       return { ok: true, result } as any;
     });

@@ -3,6 +3,8 @@ type Message = (params: Params) => string;
 
 const en = {
   "common.genericError": () => "Something went wrong. Please try again.",
+  "usage.alert": (p) =>
+    `The bot has used ${p.reads}% of today's free database reads and ${p.writes}% of the writes. At 100% it stops working for everyone until 00:00 UTC. Upgrading to Cloudflare's paid plan usually lifts the limit within minutes.`,
   "common.eventNotFound": () => "No active event found with that code.",
   "common.eventClosed": () => "That event is closed.",
 
@@ -207,6 +209,8 @@ type Catalog = Record<MessageKey, Message>;
 
 const ca: Catalog = {
   "common.genericError": () => "S'ha produït un error. Torna-ho a provar.",
+  "usage.alert": (p) =>
+    `El bot ha gastat el ${p.reads}% de les lectures gratuïtes d'avui de la base de dades i el ${p.writes}% de les escriptures. Al 100% deixa de funcionar per a tothom fins a les 00:00 UTC. Passar al pla de pagament de Cloudflare sol eliminar el límit en pocs minuts.`,
   "common.eventNotFound": () => "No s'ha trobat cap esdeveniment actiu amb aquest codi.",
   "common.eventClosed": () => "Aquest esdeveniment està tancat.",
 
@@ -409,6 +413,8 @@ const ca: Catalog = {
 
 const es: Catalog = {
   "common.genericError": () => "Se ha producido un error. Inténtalo de nuevo.",
+  "usage.alert": (p) =>
+    `El bot ha gastado el ${p.reads}% de las lecturas gratuitas de hoy de la base de datos y el ${p.writes}% de las escrituras. Al 100% deja de funcionar para todos hasta las 00:00 UTC. Pasar al plan de pago de Cloudflare suele eliminar el límite en pocos minutos.`,
   "common.eventNotFound": () => "No se ha encontrado ningún evento activo con ese código.",
   "common.eventClosed": () => "Ese evento está cerrado.",
 
@@ -611,6 +617,8 @@ const es: Catalog = {
 
 const fr: Catalog = {
   "common.genericError": () => "Une erreur s'est produite. Réessayez.",
+  "usage.alert": (p) =>
+    `Le bot a utilisé ${p.reads} % des lectures gratuites du jour de la base de données et ${p.writes} % des écritures. À 100 %, il cesse de fonctionner pour tout le monde jusqu'à 00:00 UTC. Passer au forfait payant de Cloudflare lève généralement la limite en quelques minutes.`,
   "common.eventNotFound": () => "Aucun événement actif trouvé avec ce code.",
   "common.eventClosed": () => "Cet événement est clôturé.",
 
@@ -817,6 +825,8 @@ const fr: Catalog = {
 
 const gl: Catalog = {
   "common.genericError": () => "Produciuse un erro. Téntao de novo.",
+  "usage.alert": (p) =>
+    `O bot gastou o ${p.reads}% das lecturas gratuítas de hoxe da base de datos e o ${p.writes}% das escrituras. Ao 100% deixa de funcionar para todos ata as 00:00 UTC. Pasar ao plan de pago de Cloudflare adoita eliminar o límite en poucos minutos.`,
   "common.eventNotFound": () => "Non se atopou ningún evento activo con ese código.",
   "common.eventClosed": () => "Ese evento está pechado.",
 
@@ -1019,6 +1029,8 @@ const gl: Catalog = {
 
 const eu: Catalog = {
   "common.genericError": () => "Zerbait gaizki joan da. Saiatu berriro.",
+  "usage.alert": (p) =>
+    `Botak gaurko datu-basearen doako irakurketen %${p.reads} eta idazketen %${p.writes} erabili ditu. %100era iristean, guztientzat geldituko da 00:00 UTC arte. Cloudflareren ordainpeko planera pasatzeak minutu gutxitan kendu ohi du muga.`,
   "common.eventNotFound": () => "Ez da kode horrekin ekitaldi aktiborik aurkitu.",
   "common.eventClosed": () => "Ekitaldi hori itxita dago.",
 
@@ -1221,6 +1233,8 @@ const eu: Catalog = {
 
 const pt: Catalog = {
   "common.genericError": () => "Ocorreu um erro. Tente novamente.",
+  "usage.alert": (p) =>
+    `O bot usou ${p.reads}% das leituras gratuitas de hoje do banco de dados e ${p.writes}% das gravações. Em 100%, ele para de funcionar para todos até 00:00 UTC. Mudar para o plano pago da Cloudflare costuma remover o limite em poucos minutos.`,
   "common.eventNotFound": () => "Não foi encontrado nenhum evento ativo com esse código.",
   "common.eventClosed": () => "Esse evento está encerrado.",
 
@@ -1423,6 +1437,8 @@ const pt: Catalog = {
 
 const it: Catalog = {
   "common.genericError": () => "Si è verificato un errore. Riprova.",
+  "usage.alert": (p) =>
+    `Il bot ha usato il ${p.reads}% delle letture gratuite di oggi del database e il ${p.writes}% delle scritture. Al 100% smette di funzionare per tutti fino alle 00:00 UTC. Passare al piano a pagamento di Cloudflare di solito rimuove il limite in pochi minuti.`,
   "common.eventNotFound": () => "Nessun evento attivo trovato con questo codice.",
   "common.eventClosed": () => "Questo evento è chiuso.",
 
@@ -1625,6 +1641,8 @@ const it: Catalog = {
 
 const de: Catalog = {
   "common.genericError": () => "Etwas ist schiefgelaufen. Bitte versuch es erneut.",
+  "usage.alert": (p) =>
+    `Der Bot hat heute ${p.reads} % der kostenlosen Datenbank-Lesezugriffe und ${p.writes} % der Schreibzugriffe verbraucht. Bei 100 % funktioniert er bis 00:00 UTC für niemanden mehr. Ein Wechsel zum kostenpflichtigen Cloudflare-Tarif hebt das Limit meist innerhalb weniger Minuten auf.`,
   "common.eventNotFound": () => "Kein aktives Event mit diesem Code gefunden.",
   "common.eventClosed": () => "Dieses Event ist geschlossen.",
 

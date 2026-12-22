@@ -328,6 +328,21 @@ Aktualisierungsbutton, um bei Bedarf erneut abzufragen.
    `ADMIN_DASHBOARD_PASSWORD=...` und `ADMIN_SESSION_SECRET=...`
    hinzufügen.
 
+### 7. Vor dem Datenbanklimit gewarnt werden (optional)
+
+Der kostenlose Cloudflare-Tarif begrenzt, wie viele Datenbankzeilen pro
+Tag gelesen und geschrieben werden können. Darüber hinaus funktioniert
+der Bot bis 00:00 UTC für niemanden mehr. Er kann dich bei 50 % über
+Telegram warnen, sodass Zeit bleibt, zum kostenpflichtigen Tarif zu
+wechseln.
+
+1. Sende `/start` an deinen Bot, damit er dir schreiben darf.
+2. Finde deine Telegram-Nutzer-ID, zum Beispiel in der Tabelle `users`
+   des Dashboards `/admin`, und veröffentliche sie mit `wrangler secret
+   put OPERATOR_CHAT_ID`.
+
+Die Tagessummen stehen auch in der Tabelle `daily_usage` des Dashboards.
+
 ## Lizenz
 
 MIT.
