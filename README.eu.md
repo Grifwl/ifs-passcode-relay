@@ -6,6 +6,10 @@
 pasakode kanjeagarria denbora errealean elkarlanean osatzeko aukera
 ematen dien Telegram bot bat.
 
+*Zaleen proiektu ez-ofiziala. Ingress Niantic Spatial-en marka da.
+Proiektu honek ez du loturarik Niantic Spatial-ekin, eta ez du haren
+babesik.*
+
 **Hizkuntzak:** [English](README.md) · [Català](README.ca.md) · [Castellano](README.es.md) · [Français](README.fr.md) · [Galego](README.gl.md) · Euskara · [Português](README.pt.md) · [Italiano](README.it.md) · [Deutsch](README.de.md)
 
 ## Zer da hau?

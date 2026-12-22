@@ -8,6 +8,9 @@ const en = {
   "common.eventNotFound": () => "No active event found with that code.",
   "common.eventClosed": () => "That event is closed.",
 
+  "notice.unofficial": () => "Unofficial fan project",
+  "notice.trademark": () =>
+    "Ingress is a trademark of Niantic Spatial. This project is not affiliated with or endorsed by Niantic Spatial.",
   "start.welcome": () =>
     "Welcome! This bot helps a group of Ingress First Saturday attendees build a shared event passcode in real time.\n\n" +
     "Use /join <code> to join an event someone already created, or /newevent to start one yourself. Send /help to see every command.",
@@ -242,6 +245,9 @@ const ca: Catalog = {
   "common.eventNotFound": () => "No s'ha trobat cap esdeveniment actiu amb aquest codi.",
   "common.eventClosed": () => "Aquest esdeveniment està tancat.",
 
+  "notice.unofficial": () => "Projecte de fans no oficial",
+  "notice.trademark": () =>
+    "Ingress és una marca de Niantic Spatial. Aquest projecte no està afiliat a Niantic Spatial ni en té el suport.",
   "start.welcome": () =>
     "Benvingut! Aquest bot ajuda un grup d'assistents a un Ingress First Saturday a construir el passcode de l'esdeveniment en temps real.\n\n" +
     "Fes servir /join <codi> per unir-te a un esdeveniment que algú ja ha creat, o /newevent per crear-ne un tu mateix. Envia /help per veure totes les comandes.",
@@ -474,6 +480,9 @@ const es: Catalog = {
   "common.eventNotFound": () => "No se ha encontrado ningún evento activo con ese código.",
   "common.eventClosed": () => "Ese evento está cerrado.",
 
+  "notice.unofficial": () => "Proyecto de fans no oficial",
+  "notice.trademark": () =>
+    "Ingress es una marca de Niantic Spatial. Este proyecto no está afiliado a Niantic Spatial ni cuenta con su respaldo.",
   "start.welcome": () =>
     "¡Bienvenido! Este bot ayuda a un grupo de asistentes a un Ingress First Saturday a construir el passcode del evento en tiempo real.\n\n" +
     "Usa /join <código> para unirte a un evento que alguien ya haya creado, o /newevent para crear uno tú mismo. Envía /help para ver todos los comandos.",
@@ -706,6 +715,9 @@ const fr: Catalog = {
   "common.eventNotFound": () => "Aucun événement actif trouvé avec ce code.",
   "common.eventClosed": () => "Cet événement est clôturé.",
 
+  "notice.unofficial": () => "Projet de fans non officiel",
+  "notice.trademark": () =>
+    "Ingress est une marque de Niantic Spatial. Ce projet n'est ni affilié à Niantic Spatial ni approuvé par Niantic Spatial.",
   "start.welcome": () =>
     "Bienvenue ! Ce bot aide un groupe de participants à un Ingress First Saturday à construire le passcode de l'événement en temps réel.\n\n" +
     "Utilisez /join <code> pour rejoindre un événement déjà créé, ou /newevent pour en créer un vous-même. Envoyez /help pour voir toutes les commandes.",
@@ -942,6 +954,9 @@ const gl: Catalog = {
   "common.eventNotFound": () => "Non se atopou ningún evento activo con ese código.",
   "common.eventClosed": () => "Ese evento está pechado.",
 
+  "notice.unofficial": () => "Proxecto de fans non oficial",
+  "notice.trademark": () =>
+    "Ingress é unha marca de Niantic Spatial. Este proxecto non está afiliado a Niantic Spatial nin conta co seu respaldo.",
   "start.welcome": () =>
     "Benvido! Este bot axuda a un grupo de asistentes a un Ingress First Saturday a construír o passcode do evento en tempo real.\n\n" +
     "Usa /join <código> para unirte a un evento que alguén xa creou, ou /newevent para crear un ti mesmo. Envía /help para ver todos os comandos.",
@@ -1174,6 +1189,9 @@ const eu: Catalog = {
   "common.eventNotFound": () => "Ez da kode horrekin ekitaldi aktiborik aurkitu.",
   "common.eventClosed": () => "Ekitaldi hori itxita dago.",
 
+  "notice.unofficial": () => "Zaleen proiektu ez-ofiziala",
+  "notice.trademark": () =>
+    "Ingress Niantic Spatial-en marka da. Proiektu honek ez du loturarik Niantic Spatial-ekin, eta ez du haren babesik.",
   "start.welcome": () =>
     "Ongi etorri! Bot honek Ingress First Saturday bateko partaideei laguntzen die ekitaldiaren pasakodea denbora errealean elkarlanean osatzen.\n\n" +
     "Erabili /join <kodea> norbaitek sortutako ekitaldi batera batzeko, edo /newevent bat zeuk sortzeko. Bidali /help komando guztiak ikusteko.",
@@ -1406,6 +1424,9 @@ const pt: Catalog = {
   "common.eventNotFound": () => "Não foi encontrado nenhum evento ativo com esse código.",
   "common.eventClosed": () => "Esse evento está encerrado.",
 
+  "notice.unofficial": () => "Projeto de fãs não oficial",
+  "notice.trademark": () =>
+    "Ingress é uma marca da Niantic Spatial. Este projeto não é afiliado à Niantic Spatial nem endossado por ela.",
   "start.welcome": () =>
     "Bem-vindo! Este bot ajuda um grupo de participantes de um Ingress First Saturday a montar o passcode do evento em tempo real.\n\n" +
     "Use /join <código> para entrar em um evento que alguém já criou, ou /newevent para criar um você mesmo. Envie /help para ver todos os comandos.",
@@ -1638,6 +1659,9 @@ const it: Catalog = {
   "common.eventNotFound": () => "Nessun evento attivo trovato con questo codice.",
   "common.eventClosed": () => "Questo evento è chiuso.",
 
+  "notice.unofficial": () => "Progetto non ufficiale dei fan",
+  "notice.trademark": () =>
+    "Ingress è un marchio di Niantic Spatial. Questo progetto non è affiliato a Niantic Spatial né approvato da essa.",
   "start.welcome": () =>
     "Benvenuto! Questo bot aiuta un gruppo di partecipanti a un Ingress First Saturday a costruire il passcode dell'evento in tempo reale.\n\n" +
     "Usa /join <codice> per unirti a un evento già creato da qualcun altro, oppure /newevent per crearne uno tu stesso. Invia /help per vedere tutti i comandi.",
@@ -1870,6 +1894,9 @@ const de: Catalog = {
   "common.eventNotFound": () => "Kein aktives Event mit diesem Code gefunden.",
   "common.eventClosed": () => "Dieses Event ist geschlossen.",
 
+  "notice.unofficial": () => "Inoffizielles Fanprojekt",
+  "notice.trademark": () =>
+    "Ingress ist eine Marke von Niantic Spatial. Dieses Projekt ist nicht mit Niantic Spatial verbunden und wird nicht von Niantic Spatial unterstützt.",
   "start.welcome": () =>
     "Willkommen! Dieser Bot hilft einer Gruppe von Ingress-First-Saturday-Teilnehmern, den Passcode des Events in Echtzeit gemeinsam zusammenzusetzen.\n\n" +
     "Nutze /join <Code>, um einem bereits erstellten Event beizutreten, oder /newevent, um selbst eines zu erstellen. Sende /help, um alle Befehle zu sehen.",
