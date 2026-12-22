@@ -1,10 +1,8 @@
 import type { SupportedLanguage } from "./domain/language.js";
-import { t } from "./i18n/index.js";
-import { escapeHtml, renderFooterLanguages, renderPage } from "./page.js";
+import { escapeHtml, OWNER_LINK, renderFooter, renderPage, REPO_URL } from "./page.js";
 
 const link = (url: string, text: string) => `<a href="${url}">${text}</a>`;
-const OWNER = link("https://grifwl.blue", "Grifwl");
-const issue = (text: string) => link("https://github.com/Grifwl/ifs-passcode-relay/issues", text);
+const issue = (text: string) => link(`${REPO_URL}/issues`, text);
 const cloudflare = (text: string) => link("https://www.cloudflare.com/privacypolicy/", text);
 const telegram = (text: string) => link("https://telegram.org/privacy", text);
 
@@ -37,7 +35,7 @@ const content: Record<SupportedLanguage, PrivacyContent> = {
     updated: "Last updated: 22 December 2026",
     back: "Back to the home page",
     sections: [
-      { heading: "Who runs the bot", paragraphs: [`IFS Passcode Relay is run by ${OWNER}, an Ingress agent, as a personal, non-commercial project.`] },
+      { heading: "Who runs the bot", paragraphs: [`IFS Passcode Relay is run by ${OWNER_LINK}, an Ingress agent, as a personal, non-commercial project.`] },
       {
         heading: "What is stored",
         items: [
@@ -76,7 +74,7 @@ const content: Record<SupportedLanguage, PrivacyContent> = {
       {
         heading: "Questions and other requests",
         paragraphs: [
-          `<code>/events</code> shows the events you have been in. For a copy of your data, a correction or any question, contact ${OWNER} or open ${issue("an issue on GitHub")}, which is public.`,
+          `<code>/events</code> shows the events you have been in. For a copy of your data, a correction or any question, contact ${OWNER_LINK} or open ${issue("an issue on GitHub")}, which is public.`,
         ],
       },
     ],
@@ -87,7 +85,7 @@ const content: Record<SupportedLanguage, PrivacyContent> = {
     updated: "Darrera actualització: 22 de desembre de 2026",
     back: "Torna a la pàgina principal",
     sections: [
-      { heading: "Qui gestiona el bot", paragraphs: [`IFS Passcode Relay el gestiona ${OWNER}, agent d'Ingress, com a projecte personal i no comercial.`] },
+      { heading: "Qui gestiona el bot", paragraphs: [`IFS Passcode Relay el gestiona ${OWNER_LINK}, agent d'Ingress, com a projecte personal i no comercial.`] },
       {
         heading: "Què es desa",
         items: [
@@ -126,7 +124,7 @@ const content: Record<SupportedLanguage, PrivacyContent> = {
       {
         heading: "Dubtes i altres peticions",
         paragraphs: [
-          `<code>/events</code> mostra els esdeveniments en què has participat. Per obtenir una còpia de les teves dades, corregir-les o qualsevol dubte, contacta amb ${OWNER} o obre ${issue("una incidència a GitHub")}, que és pública.`,
+          `<code>/events</code> mostra els esdeveniments en què has participat. Per obtenir una còpia de les teves dades, corregir-les o qualsevol dubte, contacta amb ${OWNER_LINK} o obre ${issue("una incidència a GitHub")}, que és pública.`,
         ],
       },
     ],
@@ -137,7 +135,7 @@ const content: Record<SupportedLanguage, PrivacyContent> = {
     updated: "Última actualización: 22 de diciembre de 2026",
     back: "Volver a la página principal",
     sections: [
-      { heading: "Quién gestiona el bot", paragraphs: [`IFS Passcode Relay lo gestiona ${OWNER}, agente de Ingress, como proyecto personal y no comercial.`] },
+      { heading: "Quién gestiona el bot", paragraphs: [`IFS Passcode Relay lo gestiona ${OWNER_LINK}, agente de Ingress, como proyecto personal y no comercial.`] },
       {
         heading: "Qué se guarda",
         items: [
@@ -176,7 +174,7 @@ const content: Record<SupportedLanguage, PrivacyContent> = {
       {
         heading: "Dudas y otras peticiones",
         paragraphs: [
-          `<code>/events</code> muestra los eventos en los que has participado. Para obtener una copia de tus datos, corregirlos o cualquier duda, contacta con ${OWNER} o abre ${issue("una incidencia en GitHub")}, que es pública.`,
+          `<code>/events</code> muestra los eventos en los que has participado. Para obtener una copia de tus datos, corregirlos o cualquier duda, contacta con ${OWNER_LINK} o abre ${issue("una incidencia en GitHub")}, que es pública.`,
         ],
       },
     ],
@@ -187,7 +185,7 @@ const content: Record<SupportedLanguage, PrivacyContent> = {
     updated: "Dernière mise à jour : 22 décembre 2026",
     back: "Retour à la page d'accueil",
     sections: [
-      { heading: "Qui gère le bot", paragraphs: [`IFS Passcode Relay est géré par ${OWNER}, agent d'Ingress, comme projet personnel et non commercial.`] },
+      { heading: "Qui gère le bot", paragraphs: [`IFS Passcode Relay est géré par ${OWNER_LINK}, agent d'Ingress, comme projet personnel et non commercial.`] },
       {
         heading: "Ce qui est conservé",
         items: [
@@ -226,7 +224,7 @@ const content: Record<SupportedLanguage, PrivacyContent> = {
       {
         heading: "Questions et autres demandes",
         paragraphs: [
-          `<code>/events</code> affiche les événements auxquels vous avez participé. Pour obtenir une copie de vos données, les corriger ou poser une question, contactez ${OWNER} ou ouvrez ${issue("un ticket sur GitHub")}, qui est public.`,
+          `<code>/events</code> affiche les événements auxquels vous avez participé. Pour obtenir une copie de vos données, les corriger ou poser une question, contactez ${OWNER_LINK} ou ouvrez ${issue("un ticket sur GitHub")}, qui est public.`,
         ],
       },
     ],
@@ -237,7 +235,7 @@ const content: Record<SupportedLanguage, PrivacyContent> = {
     updated: "Última actualización: 22 de decembro de 2026",
     back: "Volver á páxina principal",
     sections: [
-      { heading: "Quen xestiona o bot", paragraphs: [`IFS Passcode Relay xestiónao ${OWNER}, axente de Ingress, como proxecto persoal e non comercial.`] },
+      { heading: "Quen xestiona o bot", paragraphs: [`IFS Passcode Relay xestiónao ${OWNER_LINK}, axente de Ingress, como proxecto persoal e non comercial.`] },
       {
         heading: "Que se garda",
         items: [
@@ -276,7 +274,7 @@ const content: Record<SupportedLanguage, PrivacyContent> = {
       {
         heading: "Dúbidas e outras peticións",
         paragraphs: [
-          `<code>/events</code> amosa os eventos nos que participaches. Para obter unha copia dos teus datos, corrixilos ou calquera dúbida, contacta con ${OWNER} ou abre ${issue("unha incidencia en GitHub")}, que é pública.`,
+          `<code>/events</code> amosa os eventos nos que participaches. Para obter unha copia dos teus datos, corrixilos ou calquera dúbida, contacta con ${OWNER_LINK} ou abre ${issue("unha incidencia en GitHub")}, que é pública.`,
         ],
       },
     ],
@@ -287,7 +285,7 @@ const content: Record<SupportedLanguage, PrivacyContent> = {
     updated: "Azken eguneratzea: 2026ko abenduaren 22a",
     back: "Itzuli orri nagusira",
     sections: [
-      { heading: "Nork kudeatzen du bota", paragraphs: [`IFS Passcode Relay ${OWNER} Ingress agenteak kudeatzen du, proiektu pertsonal eta ez-komertzial gisa.`] },
+      { heading: "Nork kudeatzen du bota", paragraphs: [`IFS Passcode Relay ${OWNER_LINK} Ingress agenteak kudeatzen du, proiektu pertsonal eta ez-komertzial gisa.`] },
       {
         heading: "Zer gordetzen den",
         items: [
@@ -326,7 +324,7 @@ const content: Record<SupportedLanguage, PrivacyContent> = {
       {
         heading: "Galderak eta beste eskaerak",
         paragraphs: [
-          `<code>/events</code> komandoak parte hartu duzun ekitaldiak erakusten ditu. Zure datuen kopia bat nahi baduzu, zuzendu nahi badituzu edo galderaren bat baduzu, jarri harremanetan ${OWNER}-ekin edo ireki ${issue("GitHub-en intzidentzia bat")}, publikoa dena.`,
+          `<code>/events</code> komandoak parte hartu duzun ekitaldiak erakusten ditu. Zure datuen kopia bat nahi baduzu, zuzendu nahi badituzu edo galderaren bat baduzu, jarri harremanetan ${OWNER_LINK}-ekin edo ireki ${issue("GitHub-en intzidentzia bat")}, publikoa dena.`,
         ],
       },
     ],
@@ -337,7 +335,7 @@ const content: Record<SupportedLanguage, PrivacyContent> = {
     updated: "Última atualização: 22 de dezembro de 2026",
     back: "Voltar à página principal",
     sections: [
-      { heading: "Quem administra o bot", paragraphs: [`O IFS Passcode Relay é mantido por ${OWNER}, agente do Ingress, como projeto pessoal e não comercial.`] },
+      { heading: "Quem administra o bot", paragraphs: [`O IFS Passcode Relay é mantido por ${OWNER_LINK}, agente do Ingress, como projeto pessoal e não comercial.`] },
       {
         heading: "O que é guardado",
         items: [
@@ -376,7 +374,7 @@ const content: Record<SupportedLanguage, PrivacyContent> = {
       {
         heading: "Dúvidas e outros pedidos",
         paragraphs: [
-          `<code>/events</code> mostra os eventos em que você participou. Para obter uma cópia dos seus dados, corrigi-los ou tirar qualquer dúvida, entre em contato com ${OWNER} ou abra ${issue("uma issue no GitHub")}, que é pública.`,
+          `<code>/events</code> mostra os eventos em que você participou. Para obter uma cópia dos seus dados, corrigi-los ou tirar qualquer dúvida, entre em contato com ${OWNER_LINK} ou abra ${issue("uma issue no GitHub")}, que é pública.`,
         ],
       },
     ],
@@ -387,7 +385,7 @@ const content: Record<SupportedLanguage, PrivacyContent> = {
     updated: "Ultimo aggiornamento: 22 dicembre 2026",
     back: "Torna alla pagina principale",
     sections: [
-      { heading: "Chi gestisce il bot", paragraphs: [`IFS Passcode Relay è gestito da ${OWNER}, agente di Ingress, come progetto personale e non commerciale.`] },
+      { heading: "Chi gestisce il bot", paragraphs: [`IFS Passcode Relay è gestito da ${OWNER_LINK}, agente di Ingress, come progetto personale e non commerciale.`] },
       {
         heading: "Che cosa viene conservato",
         items: [
@@ -426,7 +424,7 @@ const content: Record<SupportedLanguage, PrivacyContent> = {
       {
         heading: "Domande e altre richieste",
         paragraphs: [
-          `<code>/events</code> mostra gli eventi a cui hai partecipato. Per avere una copia dei tuoi dati, correggerli o per qualsiasi domanda, contatta ${OWNER} o apri ${issue("una segnalazione su GitHub")}, che è pubblica.`,
+          `<code>/events</code> mostra gli eventi a cui hai partecipato. Per avere una copia dei tuoi dati, correggerli o per qualsiasi domanda, contatta ${OWNER_LINK} o apri ${issue("una segnalazione su GitHub")}, che è pubblica.`,
         ],
       },
     ],
@@ -437,7 +435,7 @@ const content: Record<SupportedLanguage, PrivacyContent> = {
     updated: "Zuletzt aktualisiert: 22. Dezember 2026",
     back: "Zurück zur Startseite",
     sections: [
-      { heading: "Wer den Bot betreibt", paragraphs: [`IFS Passcode Relay wird von ${OWNER}, Ingress-Agent, als persönliches, nicht kommerzielles Projekt betrieben.`] },
+      { heading: "Wer den Bot betreibt", paragraphs: [`IFS Passcode Relay wird von ${OWNER_LINK}, Ingress-Agent, als persönliches, nicht kommerzielles Projekt betrieben.`] },
       {
         heading: "Was gespeichert wird",
         items: [
@@ -476,7 +474,7 @@ const content: Record<SupportedLanguage, PrivacyContent> = {
       {
         heading: "Fragen und andere Anliegen",
         paragraphs: [
-          `<code>/events</code> zeigt die Events, an denen du teilgenommen hast. Für eine Kopie deiner Daten, eine Korrektur oder Fragen kontaktiere ${OWNER} oder eröffne ${issue("ein Issue auf GitHub")}, das öffentlich ist.`,
+          `<code>/events</code> zeigt die Events, an denen du teilgenommen hast. Für eine Kopie deiner Daten, eine Korrektur oder Fragen kontaktiere ${OWNER_LINK} oder eröffne ${issue("ein Issue auf GitHub")}, das öffentlich ist.`,
         ],
       },
     ],
@@ -511,15 +509,6 @@ export function renderPrivacyPage(lang: SupportedLanguage): string {
     </header>
     ${sections}
 
-    <footer>
-      <p>${renderFooterLanguages(lang)}</p>
-      <p><a href="/?lang=${lang}">${escapeHtml(c.back)}</a></p>
-      <p>${escapeHtml(t(lang, "notice.trademark"))}</p>
-    </footer>`,
+    ${renderFooter(lang, { href: `/?lang=${lang}`, text: c.back })}`,
   });
-}
-
-/** The page's name in a language, for links to it. */
-export function privacyLinkText(lang: SupportedLanguage): string {
-  return content[lang].title;
 }
