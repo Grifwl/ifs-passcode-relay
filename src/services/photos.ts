@@ -1,6 +1,6 @@
 import { InputFile, InputMediaBuilder, type Api } from "grammy";
 import { getReportedPositions } from "../db/passcode.js";
-import { getPhotos, getSharedUpload, type PhotoUpload } from "../db/photos.js";
+import { getPhotos, getSharedPhotos, getSharedUpload, type PhotoUpload } from "../db/photos.js";
 import { MAX_PHOTOS_PER_REQUEST, nextPhotoPosition } from "../domain/photos.js";
 import type { IfsEvent } from "../domain/types.js";
 import { t, type SupportedLanguage } from "../i18n/index.js";
@@ -76,10 +76,8 @@ export async function sendNextPhoto(
   after: number
 ): Promise<void> {
   try {
-    const upload = await getSharedUpload(db, event.id);
-    if (upload?.status !== "cut") return;
     const [photos, reported] = await Promise.all([
-      getPhotos(db, upload.id),
+      getSharedPhotos(db, event.id),
       getReportedPositions(db, event.id, recipient.userId),
     ]);
     const position = nextPhotoPosition(photos.size, reported.get(recipient.userId) ?? new Set(), after);

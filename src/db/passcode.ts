@@ -109,7 +109,7 @@ export async function getReportedPositions(
   return byUser;
 }
 
-/** Deletes every prior report a user made at a position (used when they self-correct). */
+/** Deletes every prior report a user made at a position (used when they take one back). */
 export async function deleteOwnReports(
   db: D1Database,
   eventId: number,
@@ -122,17 +122,37 @@ export async function deleteOwnReports(
     .run();
 }
 
-/** Appends a report to the log. */
-export async function insertReport(
+/**
+ * Records a user's report at a position, replacing any previous one of
+ * theirs there. `isWord` also adds the value to the shared vocabulary.
+ */
+export async function replaceReport(
   db: D1Database,
-  params: { eventId: number; position: number; value: string; userId: number; displayName: string }
+  params: { eventId: number; position: number; value: string; userId: number; displayName: string; isWord: boolean }
 ): Promise<void> {
-  await db
-    .prepare(
-      "INSERT INTO passcode_reports (event_id, position, value, user_id, display_name_snapshot) VALUES (?, ?, ?, ?, ?)"
-    )
-    .bind(params.eventId, params.position, params.value, params.userId, params.displayName)
-    .run();
+  const { eventId, position, value, userId, displayName, isWord } = params;
+  // Explicitly one batch: the previous report must never be lost without
+  // the new one being saved.
+  await db.batch([
+    db
+      .prepare("DELETE FROM passcode_reports WHERE event_id = ? AND position = ? AND user_id = ?")
+      .bind(eventId, position, userId),
+    db
+      .prepare(
+        "INSERT INTO passcode_reports (event_id, position, value, user_id, display_name_snapshot) VALUES (?, ?, ?, ?, ?)"
+      )
+      .bind(eventId, position, value, userId, displayName),
+    ...(isWord
+      ? [
+          db
+            .prepare(
+              `INSERT INTO known_words (word, first_used_in_event_id) VALUES (?, ?)
+               ON CONFLICT (word) DO UPDATE SET use_count = use_count + 1`
+            )
+            .bind(value, eventId),
+        ]
+      : []),
+  ]);
 }
 
 /** Distinct (non-troll) supporters of a specific position/value, most recent first. */
@@ -263,15 +283,4 @@ export async function getSuccessionCandidates(
     trustStatus: r.status as EventTrustStatus | null,
     reportCount: r.report_count,
   }));
-}
-
-/** Registers a word-slot value in the shared cross-event vocabulary, or bumps its use count. */
-export async function recordKnownWord(db: D1Database, word: string, eventId: number): Promise<void> {
-  await db
-    .prepare(
-      `INSERT INTO known_words (word, first_used_in_event_id) VALUES (?, ?)
-       ON CONFLICT (word) DO UPDATE SET use_count = use_count + 1`
-    )
-    .bind(word, eventId)
-    .run();
 }

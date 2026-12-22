@@ -28,24 +28,20 @@ export async function loadPasscodeState(db: D1Database, event: IfsEvent): Promis
     Number.NEGATIVE_INFINITY
   );
 
-  const namesByKey = new Map<string, string[]>();
-  for (const combo of result.combinations) {
-    if (
-      combo.supporterCount !== null &&
-      combo.supporterCount !== maxSupport &&
-      combo.weakestPosition !== null &&
-      combo.weakestValue !== null
-    ) {
-      const key = `${combo.weakestPosition}:${combo.weakestValue}`;
-      if (!namesByKey.has(key)) {
-        const supporters = await getSupporters(db, event.id, combo.weakestPosition, combo.weakestValue);
-        namesByKey.set(
-          key,
-          supporters.map((s) => s.displayName)
-        );
-      }
-    }
+  const wanted = new Map<string, { position: number; value: string }>();
+  for (const { supporterCount, weakestPosition, weakestValue } of result.combinations) {
+    if (supporterCount === null || supporterCount === maxSupport) continue;
+    if (weakestPosition === null || weakestValue === null) continue;
+    wanted.set(`${weakestPosition}:${weakestValue}`, { position: weakestPosition, value: weakestValue });
   }
+  const namesByKey = new Map(
+    await Promise.all(
+      [...wanted].map(async ([key, { position, value }]): Promise<[string, string[]]> => {
+        const supporters = await getSupporters(db, event.id, position, value);
+        return [key, supporters.map((s) => s.displayName)];
+      })
+    )
+  );
 
   const supporterNames = (combo: Combination): string[] | null => {
     if (combo.supporterCount === null || combo.supporterCount === maxSupport) return null;

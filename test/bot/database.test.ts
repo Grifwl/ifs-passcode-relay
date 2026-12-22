@@ -30,6 +30,33 @@ describe("rows read by a report", () => {
   });
 });
 
+describe("requests to the database", () => {
+  /** Counts the requests made to D1, however many statements each carries. */
+  function tripCounter(): { db: D1Database; trips: () => number } {
+    let trips = 0;
+    const wrap = (inner: D1PreparedStatement): any => ({
+      inner,
+      bind: (...values: unknown[]) => wrap(inner.bind(...values)),
+      all: () => (trips++, inner.all()),
+    });
+    const db = {
+      prepare: (sql: string) => wrap(env.DB.prepare(sql)),
+      batch: (statements: any[]) => (trips++, env.DB.batch(statements.map((s) => s.inner))),
+    } as unknown as D1Database;
+    return { db, trips: () => trips };
+  }
+
+  // Each request costs CPU time, which the free plan limits per update.
+  it("stay few for a report, however many participants there are", async () => {
+    const counter = tripCounter();
+    const telegram = new FakeTelegram({ ...env, DB: counter.db });
+    await startEvent(telegram, anna, [testUser(2, "Biel"), testUser(3, "Carla"), testUser(4, "Dan")], "XXX");
+    const before = counter.trips();
+    await telegram.send(anna, "1 A");
+    expect(counter.trips() - before).toBeLessThanOrEqual(5);
+  });
+});
+
 describe("when the database fails", () => {
   it("tells the sender, in their own language, that it did not work", async () => {
     const telegram = new FakeTelegram();

@@ -19,6 +19,7 @@ import { handleVerify } from "./handlers/verify.js";
 import { handleEvents } from "./handlers/events.js";
 import { handleClaim, handleClaimCallback } from "./handlers/claim.js";
 import { handlePhoto, handlePhotosCallback, handlePhotoSheet } from "./handlers/photos.js";
+import { batchingDatabase } from "./db/batching.js";
 import { touchParticipantActivity } from "./db/participants.js";
 import { botInfoFromToken } from "./domain/botInfo.js";
 import { resolveLanguage, t } from "./i18n/index.js";
@@ -28,7 +29,8 @@ import { resolveLanguage, t } from "./i18n/index.js";
  * Cheap enough to construct per request; Workers has no long-lived
  * process to cache it in between invocations anyway.
  */
-export function createBot(env: Env): Bot {
+export function createBot(workerEnv: Env): Bot {
+  const env: Env = { ...workerEnv, DB: batchingDatabase(workerEnv.DB) };
   const bot = new Bot(env.BOT_TOKEN, { botInfo: botInfoFromToken(env.BOT_TOKEN) });
 
   // No bot.catch() here: it only ever fires for long polling (see
@@ -63,10 +65,10 @@ export function createBot(env: Env): Bot {
   // button tap alike — before any routing below, so /claim's
   // inactivity check always sees a participant's most recent
   // interaction of any kind, not just their commands (see CLAUDE.md
-  // "Administrator succession").
+  // "Administrator succession"). Started together with the handler rather
+  // than before it, so it shares a database request with its first query.
   bot.use(async (ctx, next) => {
-    if (ctx.from) await touchParticipantActivity(env.DB, ctx.from.id);
-    await next();
+    await Promise.all([ctx.from && touchParticipantActivity(env.DB, ctx.from.id), next()]);
   });
 
   bot.command("start", (ctx) => handleStart(ctx, env));

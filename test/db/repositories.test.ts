@@ -8,8 +8,7 @@ import {
   getOtherCandidateValues,
   getSuccessionCandidates,
   getSupporters,
-  insertReport,
-  recordKnownWord,
+  replaceReport,
   setTrust,
 } from "../../src/db/passcode.js";
 import { getOrCreateUser, getUserByUsername } from "../../src/db/users.js";
@@ -27,7 +26,7 @@ beforeEach(async () => {
 
 /** Records a report by the given user in the test event. */
 const report = (userId: number, position: number, value: string) =>
-  insertReport(db, { eventId: event.id, position, value, userId, displayName: `user${userId}` });
+  replaceReport(db, { eventId: event.id, position, value, userId, displayName: `user${userId}`, isWord: false });
 
 describe("passcode candidates", () => {
   it("counts each supporter once and how many are trusted", async () => {
@@ -103,8 +102,9 @@ describe("lookups", () => {
   });
 
   it("counts repeated uses of a known word", async () => {
-    await recordKnownWord(db, "GLYPH", event.id);
-    await recordKnownWord(db, "GLYPH", event.id);
+    for (const userId of [1, 2]) {
+      await replaceReport(db, { eventId: event.id, position: 6, value: "GLYPH", userId, displayName: "x", isWord: true });
+    }
     expect(await db.prepare("SELECT word, use_count FROM known_words").all()).toMatchObject({
       results: [{ word: "GLYPH", use_count: 2 }],
     });
