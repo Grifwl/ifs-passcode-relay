@@ -9,7 +9,7 @@ import { defineConfig } from "vitest/config";
  * `wrangler.toml`, because that would also load `.dev.vars`, and with it
  * the real bot token. `outboundService` answers every network request
  * locally for the same reason: no test can ever reach Telegram. The only
- * request it accepts is the download of a file sent to the bot, whose
+ * requests it accepts are the downloads of two files sent to the bot, whose
  * content doesn't matter because Cloudflare Images is replaced too (see
  * `test/sheet.ts`).
  */
@@ -30,6 +30,8 @@ export default defineConfig({
         outboundService: (request: { url: string }) =>
           request.url === "https://api.telegram.org/file/bot1:test-token/sheet"
             ? new Response("sheet")
+            : request.url === "https://api.telegram.org/file/bot1:test-token/large-sheet"
+            ? new Response(new Uint8Array(600_000))
             : new Response("Network access is disabled in tests", { status: 503 }),
       },
     })),
