@@ -1,7 +1,7 @@
 {
   "name": "ifs-passcode-relay",
   "private": true,
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Telegram bot for collaboratively assembling an Ingress First Saturday event passcode in real time.",
   "license": "MIT",
   "type": "module",
