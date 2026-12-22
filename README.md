@@ -6,6 +6,9 @@ A Telegram bot that lets attendees of an **Ingress First Saturday (IFS)**
 event collaboratively assemble the event's redeemable passcode in real
 time.
 
+*Unofficial fan project. Ingress is a trademark of Niantic Spatial. This
+project is not affiliated with or endorsed by Niantic Spatial.*
+
 **Languages:** English · [Català](README.ca.md) · [Castellano](README.es.md) · [Français](README.fr.md) · [Galego](README.gl.md) · [Euskara](README.eu.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [Deutsch](README.de.md)
 
 ## What is this?

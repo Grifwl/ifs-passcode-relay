@@ -1,3 +1,4 @@
+import { t } from "./i18n/index.js";
 import { SUPPORTED_LANGUAGES, type SupportedLanguage } from "./domain/language.js";
 import { BOT_URL } from "./domain/botInfo.js";
 import { DEFAULT_PATTERN } from "./domain/pattern.js";
@@ -1085,6 +1086,11 @@ export function renderLandingPage(lang: SupportedLanguage): string {
     .command-row { grid-template-columns: 1fr; }
     .command-row code { white-space: normal; }
   }
+  .unofficial {
+    margin: -16px 0 28px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
   footer {
     padding: 32px 0 64px;
     text-align: center;
@@ -1109,6 +1115,7 @@ export function renderLandingPage(lang: SupportedLanguage): string {
       <p class="eyebrow">${escapeHtml(c.eyebrow)}</p>
       <h1>${escapeHtml(c.title)}</h1>
       <p class="tagline">${escapeHtml(c.tagline)}</p>
+      <p class="unofficial">${escapeHtml(t(lang, "notice.unofficial"))}</p>
       <a class="cta" href="${BOT_URL}">${escapeHtml(c.ctaLabel)}</a>
     </header>
 
@@ -1139,6 +1146,7 @@ export function renderLandingPage(lang: SupportedLanguage): string {
     <footer>
       <p>${renderFooterLanguages(lang)}</p>
       <p><a class="gh-link" href="${REPO_URL}">${GITHUB_ICON}${escapeHtml(c.footerSource)}</a></p>
+      <p>${escapeHtml(t(lang, "notice.trademark"))}</p>
     </footer>
   </div>
 </body>
