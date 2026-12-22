@@ -3,15 +3,13 @@ import { InlineKeyboard } from "grammy";
 import type { Env } from "../env.js";
 import { ensureUser } from "../session.js";
 import { t, type SupportedLanguage } from "../i18n/index.js";
-import { getParticipant } from "../db/participants.js";
-import { getEventById } from "../db/events.js";
+import { getCurrentEvent, getEventById } from "../db/events.js";
 import {
   getOtherCandidateValues,
   getOwnReport,
   getResolutions,
   deleteOwnReports,
-  insertReport,
-  recordKnownWord,
+  replaceReport,
 } from "../db/passcode.js";
 import { parsePattern, valueMatchesSlotType, normalizeValue } from "../domain/pattern.js";
 import { parseSubmissionText } from "../domain/submitParser.js";
@@ -33,18 +31,19 @@ async function recordAndBroadcast(
   displayName: string,
   userId: number
 ): Promise<void> {
-  await deleteOwnReports(env.DB, event.id, position, userId);
-  await insertReport(env.DB, { eventId: event.id, position, value, userId, displayName });
-
-  const slot = parsePattern(event.pattern)[position - 1]!;
-  if (slot.type === "word") await recordKnownWord(env.DB, value, event.id);
-
+  const isWord = parsePattern(event.pattern)[position - 1]!.type === "word";
+  await replaceReport(env.DB, { eventId: event.id, position, value, userId, displayName, isWord });
   await broadcastPasscodeUpdate(ctx.api, env.DB, event);
 }
 
 /** Shared by both the `/submit` command and plain-text "<position> <value>" messages. */
 export async function handleSubmit(ctx: Context, env: Env, rawText: string): Promise<void> {
-  const user = await ensureUser(env.DB, ctx.from!.id, ctx.from!.language_code, ctx.from!.username);
+  // Queries that don't depend on each other are started together, here and
+  // below, so that they share one database request (see db/batching.ts).
+  const [user, event] = await Promise.all([
+    ensureUser(env.DB, ctx.from!.id, ctx.from!.language_code, ctx.from!.username),
+    getCurrentEvent(env.DB, ctx.from!.id),
+  ]);
 
   const parsed = parseSubmissionText(rawText);
   if (!parsed || (parsed.value !== null && !VALUE_PATTERN.test(parsed.value))) {
@@ -52,13 +51,11 @@ export async function handleSubmit(ctx: Context, env: Env, rawText: string): Pro
     return;
   }
 
-  const participant = await getParticipant(env.DB, user.userId);
-  if (!participant) {
+  if (!event) {
     await ctx.reply(t(user.language, "common.notInEvent"));
     return;
   }
-  const event = await getEventById(env.DB, participant.eventId);
-  if (!event || event.status !== "active") {
+  if (event.status !== "active") {
     await ctx.reply(t(user.language, "common.eventClosed"));
     return;
   }
@@ -78,21 +75,29 @@ export async function handleSubmit(ctx: Context, env: Env, rawText: string): Pro
   const displayName = formatDisplayName(user.username, ctx.from!.first_name);
   const recipient = { userId: user.userId, chatId: ctx.chat!.id, lang: user.language };
 
-  const resolutions = await getResolutions(env.DB, event.id);
+  const [resolutions, own, others] = await Promise.all([
+    getResolutions(env.DB, event.id),
+    getOwnReport(env.DB, event.id, parsed.position, user.userId),
+    getOtherCandidateValues(env.DB, event.id, parsed.position, user.userId),
+  ]);
   const resolution = resolutions.find((r) => r.position === parsed.position);
   if (resolution) {
-    const previous = await getOwnReport(env.DB, event.id, parsed.position, user.userId);
     // Still replaces the user's own previous report, as at any other
     // position: otherwise /unresolve would bring back both values as if
     // two different people disagreed.
-    await deleteOwnReports(env.DB, event.id, parsed.position, user.userId);
-    await insertReport(env.DB, { eventId: event.id, position: parsed.position, value, userId: user.userId, displayName });
+    await replaceReport(env.DB, {
+      eventId: event.id,
+      position: parsed.position,
+      value,
+      userId: user.userId,
+      displayName,
+      isWord: false,
+    });
     await ctx.reply(t(user.language, "submit.positionResolvedNotice", { position: parsed.position, value: resolution.value }));
-    if (!previous) await sendNextPhoto(ctx.api, env.DB, event, recipient, parsed.position);
+    if (!own) await sendNextPhoto(ctx.api, env.DB, event, recipient, parsed.position);
     return;
   }
 
-  const own = await getOwnReport(env.DB, event.id, parsed.position, user.userId);
   if (own && own.value === value) {
     await ctx.reply(t(user.language, "submit.alreadyRecorded", { position: parsed.position, value }));
     return;
@@ -103,7 +108,7 @@ export async function handleSubmit(ctx: Context, env: Env, rawText: string): Pro
   // case already returned above) never triggers the conflict check,
   // regardless of what anyone else reported — see CLAUDE.md
   // "Self-correction vs. disagreeing with someone else".
-  const othersValues = own ? [] : await getOtherCandidateValues(env.DB, event.id, parsed.position, user.userId);
+  const othersValues = own ? [] : others;
   const conflict = othersValues.length > 0 && !othersValues.includes(value);
   const typeMismatch = !valueMatchesSlotType(value, slot.type);
 

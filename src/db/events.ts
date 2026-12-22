@@ -40,6 +40,15 @@ export async function getEventById(db: D1Database, id: number): Promise<IfsEvent
   return row ? fromRow(row) : null;
 }
 
+/** Fetches the event a user is currently participating in, if any, regardless of status. */
+export async function getCurrentEvent(db: D1Database, userId: number): Promise<IfsEvent | null> {
+  const row = await db
+    .prepare("SELECT e.* FROM participants p JOIN events e ON e.id = p.event_id WHERE p.user_id = ?")
+    .bind(userId)
+    .first<EventRow>();
+  return row ? fromRow(row) : null;
+}
+
 /**
  * Lists every event a user is or has been part of, for /events — their
  * *current* one (if any), then every other one they've left behind,
