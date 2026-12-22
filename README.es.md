@@ -126,6 +126,24 @@ grupo de chat.
    para que a nadie se le escape aunque no lo haya estado siguiendo
    activamente.
 
+### Fotos de los portales
+
+Quien organiza el IFS suele publicar una sola imagen grande con una foto
+numerada de cada portal. Quien administra el evento puede enviar esa
+imagen al bot, mejor como archivo para que no pierda calidad. El bot la
+recorta, le enseña las fotos y, cuando las confirma, las comparte:
+
+- Todos reciben la primera foto que necesitan, también quien se une más
+  tarde.
+- Después de cada reporte, el bot envía la foto de la siguiente posición
+  que esa persona aún no ha reportado. Corregir o eliminar un reporte no
+  envía ninguna.
+- `/photo 5` vuelve a enviar la foto de la posición 5, y `/photo` las
+  envía todas.
+
+Si el número de fotos encontradas no coincide con las posiciones del
+passcode, quien administra el evento puede compartir la imagen entera.
+
 ### Referencia de comandos
 
 | Comando | Quién puede usarlo | Qué hace |
@@ -140,6 +158,7 @@ grupo de chat.
 | `<posición> <valor>` (o `/submit <posición> <valor>`) | participante | Reporta el valor encontrado en una posición. |
 | `<posición>` sola (o `/submit <posición>`) | participante | Elimina tu propio reporte en esa posición, si existe. |
 | `/status` | participante | Muestra el estado actual del passcode cuando quieras; además traslada las próximas actualizaciones en directo a este nuevo mensaje, por si el anterior ha quedado muy arriba en la conversación. |
+| `/photo [posición]` | participante | Vuelve a recibir la foto de una posición, o todas si no indicas ninguna. |
 | `/resolve <posición> [<valor \| @usuario>]` | administrador del evento | Elige el valor correcto cuando hay discrepancia; sin valor, lista los valores reportados (con el desglose de apoyos de confianza) como botones para resolver. |
 | `/resolve` (sin argumentos) | administrador del evento | Repasa todas las posiciones todavía en discrepancia, una por una; cuando ya no queda ninguna, remite a `/verify` — el consenso por sí solo nunca cierra el evento. |
 | `/unresolve <posición>` | administrador del evento | Reabre una posición resuelta. |

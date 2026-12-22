@@ -81,6 +81,7 @@ async function createAndOnboard(
 
   const participant = await getParticipant(env.DB, userId);
   if (participant) await deliverStatus(ctx.api, env.DB, event, participant, lang);
+  await ctx.reply(t(lang, "newevent.photoHint"));
 }
 
 export async function handleNewEvent(ctx: Context, env: Env): Promise<void> {

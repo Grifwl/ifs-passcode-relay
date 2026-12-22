@@ -39,6 +39,7 @@ export class FakeTelegram {
   private readonly bot: Bot;
   private nextUpdateId = 1;
   private nextMessageId = 1000;
+  private nextFileId = 1;
 
   constructor(workerEnv: Env = env) {
     this.bot = createBot(workerEnv);
@@ -47,9 +48,35 @@ export class FakeTelegram {
       if (this.blockedBy.has((payload as { chat_id?: number }).chat_id ?? 0)) {
         return { ok: false, error_code: 403, description: "Forbidden: bot was blocked by the user" };
       }
-      const result = method === "sendMessage" ? { message_id: this.nextMessageId++ } : true;
-      return { ok: true, result } as any;
+      return { ok: true, result: this.respond(method, payload as Record<string, any>) } as any;
     });
+  }
+
+  /** What Telegram would answer to a successful request. Uploaded photos get the ids "file-1", "file-2"... */
+  private respond(method: string, payload: Record<string, any>): unknown {
+    const photo = () => ({
+      message_id: this.nextMessageId++,
+      photo: [{ file_id: "thumbnail" }, { file_id: `file-${this.nextFileId++}` }],
+    });
+    if (method === "sendMessage" || method === "sendDocument") return { message_id: this.nextMessageId++ };
+    if (method === "sendPhoto") return photo();
+    if (method === "sendMediaGroup") return payload.media.map(photo);
+    if (method === "getFile") return { file_id: payload.file_id, file_path: "sheet" };
+    return true;
+  }
+
+  /** Sends an image or any other file, and returns the API requests it caused. */
+  async sendFile(from: TestUser, file: { photo: object[] } | { document: object }): Promise<ApiCall[]> {
+    return this.dispatch({
+      update_id: this.nextUpdateId++,
+      message: {
+        message_id: this.nextMessageId++,
+        date: 0,
+        chat: { id: from.id, type: "private", first_name: from.first_name },
+        from,
+        ...file,
+      },
+    } as Update);
   }
 
   /** Sends a text message or command, and returns the API requests it caused. */
@@ -102,6 +129,11 @@ export function messagesTo(calls: ApiCall[], user: TestUser): string[] {
 /** The text of every message edit in a user's chat among the given requests. */
 export function editsTo(calls: ApiCall[], user: TestUser): string[] {
   return calls.filter((c) => c.method === "editMessageText" && c.payload.chat_id === user.id).map((c) => c.payload.text);
+}
+
+/** The file ids of every photo sent to a user among the given requests. */
+export function photosTo(calls: ApiCall[], user: TestUser): string[] {
+  return calls.filter((c) => c.method === "sendPhoto" && c.payload.chat_id === user.id).map((c) => c.payload.photo);
 }
 
 /** The callback data of every inline button attached to the given requests. */

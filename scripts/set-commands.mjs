@@ -18,6 +18,7 @@ const COMMANDS = [
   { command: "current", description: "Show your current event, its administrator and participant count" },
   { command: "submit", description: "Report a value: /submit <position> <value>" },
   { command: "status", description: "Show the current state of the passcode" },
+  { command: "photo", description: "Get the portal photos: /photo <position>, or /photo for all" },
   { command: "resolve", description: "Settle a disagreement (administrator)" },
   { command: "unresolve", description: "Reopen a resolved position (administrator)" },
   { command: "trust", description: "Mark a participant as trusted (administrator)" },

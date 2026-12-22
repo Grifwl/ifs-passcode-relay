@@ -132,6 +132,25 @@ Sammeln von Screenshots in einer Gruppenchat mehr nötig.
    Bearbeitung —, damit niemand ihn verpasst, selbst wenn er nicht aktiv
    mitverfolgt hat.
 
+### Portalfotos
+
+Die Organisatoren veröffentlichen meist ein einziges großes Bild mit einem
+nummerierten Foto jedes Portals. Der Administrator des Events kann es dem
+Bot schicken, am besten als Datei, damit die Qualität erhalten bleibt. Der
+Bot schneidet es zu, zeigt ihm die Fotos und teilt sie nach der
+Bestätigung:
+
+- Alle erhalten das erste Foto, das sie brauchen, auch wer später
+  beitritt.
+- Nach jeder Meldung schickt der Bot das Foto der nächsten Position, die
+  diese Person noch nicht gemeldet hat. Eine Meldung zu korrigieren oder
+  zu entfernen schickt keines.
+- `/photo 5` schickt das Foto von Position 5 erneut, `/photo` schickt
+  alle.
+
+Wenn die Anzahl der gefundenen Fotos nicht zu den Positionen des Passcodes
+passt, kann der Administrator stattdessen das ganze Bild teilen.
+
 ### Befehlsübersicht
 
 | Befehl | Wer kann ihn nutzen | Was er tut |
@@ -146,6 +165,7 @@ Sammeln von Screenshots in einer Gruppenchat mehr nötig.
 | `<Position> <Wert>` (oder `/submit <Position> <Wert>`) | Teilnehmer | Meldet den an einer Position gefundenen Wert. |
 | `<Position>` allein (oder `/submit <Position>`) | Teilnehmer | Entfernt deine eigene Meldung an dieser Position, falls vorhanden. |
 | `/status` | Teilnehmer | Zeigt den aktuellen Stand des Passcodes auf Abruf; verschiebt außerdem künftige Live-Updates auf diese neue Nachricht, falls die vorherige weit nach oben in der Chat gerutscht ist. |
+| `/photo [Position]` | Teilnehmer | Das Foto einer Position erneut erhalten, oder alle, wenn keine angegeben ist. |
 | `/resolve <Position> [<Wert \| @Nutzer>]` | Administrator des Events | Wählt den richtigen Wert bei Uneinigkeit; ohne Wert werden gemeldete Werte (mit Aufschlüsselung vertrauenswürdiger Unterstützer) als Buttons zum Klären aufgelistet. |
 | `/resolve` (ohne Argumente) | Administrator des Events | Geht alle noch uneinigen Positionen einzeln durch; sind keine mehr übrig, verweist es auf `/verify` — Konsens allein schließt das Event nie ab. |
 | `/unresolve <Position>` | Administrator des Events | Öffnet eine geklärte Position wieder. |

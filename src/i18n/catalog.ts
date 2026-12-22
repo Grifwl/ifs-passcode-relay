@@ -22,6 +22,7 @@ const en = {
     '"<position> <value>" or /submit - report a value\n' +
     '"<position>" alone (no value) - remove your own report at that position\n' +
     "/status - show the current passcode\n" +
+    "/photo [<position>] - get the photo of a portal, or all of them\n" +
     "/resolve <position> [<value|@user>] - settle a disagreement, or list current candidates as buttons (administrator)\n" +
     "/resolve - go through every position still in disagreement, one at a time (administrator)\n" +
     "/unresolve <position> - reopen a resolved position (administrator)\n" +
@@ -127,6 +128,33 @@ const en = {
   "submit.confirmNoButton": () => "Discard",
   "submit.cancelled": () => "Discarded — nothing recorded.",
 
+  "photo.caption": (p) => `Position ${p.position}`,
+  "photo.none": () =>
+    "This event has no portal photos yet. Its administrator can add them by sending me the image that shows them all.",
+  "photos.adminOnly": () => "Only the event's administrator can send the image with the portal photos.",
+  "photos.notImage": () =>
+    "That file isn't an image. Send the image with the portal photos as a photo or as an image file.",
+  "photos.tooBig": () => "That image is too big: the limit is 20 MB.",
+  "photos.limitReached": () => "You've reached the limit of images for now.",
+  "photos.processing": () => "Got it. Looking for the portal photos…",
+  "photos.confirm": (p) =>
+    `I found ${p.count} photos, one per position. Check that they're complete and in the right order. Share them with everyone?`,
+  "photos.mismatch": (p) =>
+    `I found ${p.count} photos, but the passcode has ${p.expected} positions, so I can't tell which is which. Share the whole image instead?`,
+  "photos.failed": () => "I couldn't cut up that image. Share it whole instead?",
+  "photos.confirmButton": () => "Yes, share them",
+  "photos.wholeButton": () => "Share the whole image",
+  "photos.discardButton": () => "Discard",
+  "photos.shared": () =>
+    "Photos shared. Everyone gets the first one they need now, and the next one after each report.",
+  "photos.sharedWhole": () => "Image shared with everyone.",
+  "photos.discarded": () => "Discarded — nothing was shared.",
+  "photos.alreadySettled": () => "This image has already been dealt with.",
+  "join.photoHint": () =>
+    "Portal photos: send /photo 5 to get the one for position 5, or /photo to get them all. After each report I'll send you the next one.",
+  "newevent.photoHint": () =>
+    "Do you have the image with all the portal photos? Send it to me here, preferably as a file to keep its quality, and I'll cut it up and share the photos with everyone.",
+
   "resolve.usage": () =>
     "Usage: /resolve <position> <value>, /resolve <position> @user, /resolve <position> to list current candidates, or /resolve alone to go through every position in disagreement.",
   "resolve.userNoReport": (p) => `That user hasn't reported anything at position ${p.position}.`,
@@ -228,6 +256,7 @@ const ca: Catalog = {
     '"<posició> <valor>" o /submit - reporta un valor\n' +
     '"<posició>" sola (sense valor) - elimina el teu report en aquella posició\n' +
     "/status - mostra el passcode actual\n" +
+    "/photo [<posició>] - rep la foto d'un portal, o totes\n" +
     "/resolve <posició> [<valor|@usuari>] - resol una discrepància, o llista els valors reportats com a botons (administrador)\n" +
     "/resolve - repassa totes les posicions encara en discrepància, una per una (administrador)\n" +
     "/unresolve <posició> - reobre una posició resolta (administrador)\n" +
@@ -334,6 +363,33 @@ const ca: Catalog = {
   "submit.confirmNoButton": () => "Descarta",
   "submit.cancelled": () => "Descartat — no s'ha registrat res.",
 
+  "photo.caption": (p) => `Posició ${p.position}`,
+  "photo.none": () =>
+    "Aquest esdeveniment encara no té fotos dels portals. Qui l'administra les pot afegir enviant-me la imatge on surten totes.",
+  "photos.adminOnly": () => "Només qui administra l'esdeveniment pot enviar la imatge amb les fotos dels portals.",
+  "photos.notImage": () =>
+    "Aquest fitxer no és una imatge. Envia la imatge amb les fotos dels portals com a foto o com a fitxer d'imatge.",
+  "photos.tooBig": () => "Aquesta imatge és massa gran: el límit és de 20 MB.",
+  "photos.limitReached": () => "Has arribat al límit d'imatges per ara.",
+  "photos.processing": () => "Rebuda. Busco les fotos dels portals…",
+  "photos.confirm": (p) =>
+    `He trobat ${p.count} fotos, una per posició. Comprova que siguin senceres i en l'ordre correcte. Les comparteixo amb tothom?`,
+  "photos.mismatch": (p) =>
+    `He trobat ${p.count} fotos, però el passcode té ${p.expected} posicions i no puc saber quina és quina. Vols compartir la imatge sencera?`,
+  "photos.failed": () => "No he pogut retallar aquesta imatge. Vols compartir-la sencera?",
+  "photos.confirmButton": () => "Sí, comparteix-les",
+  "photos.wholeButton": () => "Comparteix la imatge sencera",
+  "photos.discardButton": () => "Descarta",
+  "photos.shared": () =>
+    "Fotos compartides. Ara tothom rep la primera que li cal, i la següent després de cada report.",
+  "photos.sharedWhole": () => "Imatge compartida amb tothom.",
+  "photos.discarded": () => "Descartada: no s'ha compartit res.",
+  "photos.alreadySettled": () => "Aquesta imatge ja està gestionada.",
+  "join.photoHint": () =>
+    "Fotos dels portals: envia /photo 5 per rebre la de la posició 5, o /photo per rebre-les totes. Després de cada report t'enviaré la següent.",
+  "newevent.photoHint": () =>
+    "Tens la imatge amb totes les fotos dels portals? Envia-me-la aquí, millor com a fitxer perquè no perdi qualitat, i la retallaré i compartiré les fotos amb tothom.",
+
   "resolve.usage": () =>
     "Ús: /resolve <posició> <valor>, /resolve <posició> @usuari, /resolve <posició> per llistar els valors reportats, o /resolve tot sol per repassar totes les posicions en discrepància.",
   "resolve.userNoReport": (p) => `Aquest usuari no ha reportat res a la posició ${p.position}.`,
@@ -432,6 +488,7 @@ const es: Catalog = {
     '"<posición> <valor>" o /submit - reporta un valor\n' +
     '"<posición>" sola (sin valor) - elimina tu reporte en esa posición\n' +
     "/status - muestra el passcode actual\n" +
+    "/photo [<posición>] - recibe la foto de un portal, o todas\n" +
     "/resolve <posición> [<valor|@usuario>] - resuelve una discrepancia, o lista los valores reportados como botones (administrador)\n" +
     "/resolve - repasa todas las posiciones todavía en discrepancia, una por una (administrador)\n" +
     "/unresolve <posición> - reabre una posición resuelta (administrador)\n" +
@@ -538,6 +595,33 @@ const es: Catalog = {
   "submit.confirmNoButton": () => "Descartar",
   "submit.cancelled": () => "Descartado — no se ha registrado nada.",
 
+  "photo.caption": (p) => `Posición ${p.position}`,
+  "photo.none": () =>
+    "Este evento aún no tiene fotos de los portales. Quien lo administra puede añadirlas enviándome la imagen en la que salen todas.",
+  "photos.adminOnly": () => "Solo quien administra el evento puede enviar la imagen con las fotos de los portales.",
+  "photos.notImage": () =>
+    "Ese archivo no es una imagen. Envía la imagen con las fotos de los portales como foto o como archivo de imagen.",
+  "photos.tooBig": () => "Esa imagen es demasiado grande: el límite es de 20 MB.",
+  "photos.limitReached": () => "Has llegado al límite de imágenes por ahora.",
+  "photos.processing": () => "Recibida. Busco las fotos de los portales…",
+  "photos.confirm": (p) =>
+    `He encontrado ${p.count} fotos, una por posición. Comprueba que estén completas y en el orden correcto. ¿Las comparto con todos?`,
+  "photos.mismatch": (p) =>
+    `He encontrado ${p.count} fotos, pero el passcode tiene ${p.expected} posiciones y no puedo saber cuál es cuál. ¿Quieres compartir la imagen entera?`,
+  "photos.failed": () => "No he podido recortar esa imagen. ¿Quieres compartirla entera?",
+  "photos.confirmButton": () => "Sí, compártelas",
+  "photos.wholeButton": () => "Compartir la imagen entera",
+  "photos.discardButton": () => "Descartar",
+  "photos.shared": () =>
+    "Fotos compartidas. Ahora todos reciben la primera que necesitan, y la siguiente después de cada reporte.",
+  "photos.sharedWhole": () => "Imagen compartida con todos.",
+  "photos.discarded": () => "Descartada: no se ha compartido nada.",
+  "photos.alreadySettled": () => "Esa imagen ya está gestionada.",
+  "join.photoHint": () =>
+    "Fotos de los portales: envía /photo 5 para recibir la de la posición 5, o /photo para recibirlas todas. Después de cada reporte te enviaré la siguiente.",
+  "newevent.photoHint": () =>
+    "¿Tienes la imagen con todas las fotos de los portales? Envíamela aquí, mejor como archivo para que no pierda calidad, y la recortaré y compartiré las fotos con todos.",
+
   "resolve.usage": () =>
     "Uso: /resolve <posición> <valor>, /resolve <posición> @usuario, /resolve <posición> para listar los valores reportados, o /resolve solo para repasar todas las posiciones en discrepancia.",
   "resolve.userNoReport": (p) => `Ese usuario no ha reportado nada en la posición ${p.position}.`,
@@ -636,6 +720,7 @@ const fr: Catalog = {
     '"<position> <valeur>" ou /submit - signaler une valeur\n' +
     '"<position>" seule (sans valeur) - supprime votre signalement à cette position\n' +
     "/status - affiche le passcode actuel\n" +
+    "/photo [<position>] - reçoit la photo d'un portail, ou toutes\n" +
     "/resolve <position> [<valeur|@utilisateur>] - règle un désaccord, ou liste les valeurs signalées sous forme de boutons (administrateur)\n" +
     "/resolve - parcourt toutes les positions encore en désaccord, une par une (administrateur)\n" +
     "/unresolve <position> - rouvre une position résolue (administrateur)\n" +
@@ -745,6 +830,33 @@ const fr: Catalog = {
   "submit.confirmNoButton": () => "Ignorer",
   "submit.cancelled": () => "Ignoré — rien n'a été enregistré.",
 
+  "photo.caption": (p) => `Position ${p.position}`,
+  "photo.none": () =>
+    "Cet événement n'a pas encore de photos des portails. Son administrateur peut les ajouter en m'envoyant l'image qui les montre toutes.",
+  "photos.adminOnly": () => "Seul l'administrateur de l'événement peut envoyer l'image avec les photos des portails.",
+  "photos.notImage": () =>
+    "Ce fichier n'est pas une image. Envoyez l'image avec les photos des portails comme photo ou comme fichier image.",
+  "photos.tooBig": () => "Cette image est trop lourde : la limite est de 20 Mo.",
+  "photos.limitReached": () => "Vous avez atteint la limite d'images pour le moment.",
+  "photos.processing": () => "Bien reçue. Je cherche les photos des portails…",
+  "photos.confirm": (p) =>
+    `J'ai trouvé ${p.count} photos, une par position. Vérifiez qu'elles sont entières et dans le bon ordre. Les partager avec tout le monde ?`,
+  "photos.mismatch": (p) =>
+    `J'ai trouvé ${p.count} photos, mais le passcode a ${p.expected} positions : impossible de savoir laquelle est laquelle. Partager plutôt l'image entière ?`,
+  "photos.failed": () => "Je n'ai pas pu découper cette image. La partager entière ?",
+  "photos.confirmButton": () => "Oui, les partager",
+  "photos.wholeButton": () => "Partager l'image entière",
+  "photos.discardButton": () => "Abandonner",
+  "photos.shared": () =>
+    "Photos partagées. Chacun reçoit maintenant la première dont il a besoin, puis la suivante après chaque signalement.",
+  "photos.sharedWhole": () => "Image partagée avec tout le monde.",
+  "photos.discarded": () => "Abandonnée : rien n'a été partagé.",
+  "photos.alreadySettled": () => "Cette image a déjà été traitée.",
+  "join.photoHint": () =>
+    "Photos des portails : envoyez /photo 5 pour recevoir celle de la position 5, ou /photo pour les recevoir toutes. Après chaque signalement, je vous enverrai la suivante.",
+  "newevent.photoHint": () =>
+    "Vous avez l'image avec toutes les photos des portails ? Envoyez-la-moi ici, de préférence comme fichier pour garder sa qualité : je la découperai et je partagerai les photos avec tout le monde.",
+
   "resolve.usage": () =>
     "Utilisation : /resolve <position> <valeur>, /resolve <position> @utilisateur, /resolve <position> pour lister les valeurs signalées, ou /resolve seul pour parcourir toutes les positions en désaccord.",
   "resolve.userNoReport": (p) => `Cet utilisateur n'a rien signalé à la position ${p.position}.`,
@@ -844,6 +956,7 @@ const gl: Catalog = {
     '"<posición> <valor>" ou /submit - reporta un valor\n' +
     '"<posición>" soa (sen valor) - elimina o teu reporte nesa posición\n' +
     "/status - mostra o passcode actual\n" +
+    "/photo [<posición>] - recibe a foto dun portal, ou todas\n" +
     "/resolve <posición> [<valor|@usuario>] - resolve unha discrepancia, ou lista os valores reportados como botóns (administrador)\n" +
     "/resolve - repasa todas as posicións aínda en discrepancia, unha por unha (administrador)\n" +
     "/unresolve <posición> - reabre unha posición resolta (administrador)\n" +
@@ -950,6 +1063,33 @@ const gl: Catalog = {
   "submit.confirmNoButton": () => "Descartar",
   "submit.cancelled": () => "Descartado — non se rexistrou nada.",
 
+  "photo.caption": (p) => `Posición ${p.position}`,
+  "photo.none": () =>
+    "Este evento aínda non ten fotos dos portais. Quen o administra pode engadilas enviándome a imaxe na que saen todas.",
+  "photos.adminOnly": () => "Só quen administra o evento pode enviar a imaxe coas fotos dos portais.",
+  "photos.notImage": () =>
+    "Ese ficheiro non é unha imaxe. Envía a imaxe coas fotos dos portais como foto ou como ficheiro de imaxe.",
+  "photos.tooBig": () => "Esa imaxe é demasiado grande: o límite é de 20 MB.",
+  "photos.limitReached": () => "Chegaches ao límite de imaxes por agora.",
+  "photos.processing": () => "Recibida. Busco as fotos dos portais…",
+  "photos.confirm": (p) =>
+    `Atopei ${p.count} fotos, unha por posición. Comproba que estean completas e na orde correcta. Compártoas con todos?`,
+  "photos.mismatch": (p) =>
+    `Atopei ${p.count} fotos, pero o passcode ten ${p.expected} posicións e non podo saber cal é cal. Queres compartir a imaxe enteira?`,
+  "photos.failed": () => "Non puiden recortar esa imaxe. Queres compartila enteira?",
+  "photos.confirmButton": () => "Si, compárteas",
+  "photos.wholeButton": () => "Compartir a imaxe enteira",
+  "photos.discardButton": () => "Descartar",
+  "photos.shared": () =>
+    "Fotos compartidas. Agora todos reciben a primeira que necesitan, e a seguinte despois de cada reporte.",
+  "photos.sharedWhole": () => "Imaxe compartida con todos.",
+  "photos.discarded": () => "Descartada: non se compartiu nada.",
+  "photos.alreadySettled": () => "Esa imaxe xa está xestionada.",
+  "join.photoHint": () =>
+    "Fotos dos portais: envía /photo 5 para recibir a da posición 5, ou /photo para recibilas todas. Despois de cada reporte enviareiche a seguinte.",
+  "newevent.photoHint": () =>
+    "Tes a imaxe con todas as fotos dos portais? Envíama aquí, mellor como ficheiro para que non perda calidade, e recortareina e compartirei as fotos con todos.",
+
   "resolve.usage": () =>
     "Uso: /resolve <posición> <valor>, /resolve <posición> @usuario, /resolve <posición> para listar os valores reportados, ou /resolve só para repasar todas as posicións en discrepancia.",
   "resolve.userNoReport": (p) => `Ese usuario non reportou nada na posición ${p.position}.`,
@@ -1048,6 +1188,7 @@ const eu: Catalog = {
     '"<posizioa> <balioa>" edo /submit - balio bat jakinarazten du\n' +
     '"<posizioa>" bakarrik (balio gabe) - posizio horretan zure jakinarazpena kentzen du\n' +
     "/status - uneko pasakodea erakusten du\n" +
+    "/photo [<posizioa>] - jaso portal baten argazkia, edo guztiak\n" +
     "/resolve <posizioa> [<balioa|@erabiltzailea>] - desadostasun bat ebazten du, edo jakinarazitako balioak botoi gisa zerrendatzen ditu (administratzailea)\n" +
     "/resolve - desadostasunean dauden posizio guztiak banan-banan errepasatzen ditu (administratzailea)\n" +
     "/unresolve <posizioa> - ebatzitako posizio bat berrirekitzen du (administratzailea)\n" +
@@ -1154,6 +1295,33 @@ const eu: Catalog = {
   "submit.confirmNoButton": () => "Baztertu",
   "submit.cancelled": () => "Baztertuta — ez da ezer erregistratu.",
 
+  "photo.caption": (p) => `${p.position}. posizioa`,
+  "photo.none": () =>
+    "Ekitaldi honek ez du oraindik portalen argazkirik. Administratzaileak gehi ditzake, guztiak agertzen diren irudia niri bidaliz.",
+  "photos.adminOnly": () => "Ekitaldiaren administratzaileak bakarrik bidal dezake portalen argazkiak dituen irudia.",
+  "photos.notImage": () =>
+    "Fitxategi hori ez da irudi bat. Bidali portalen argazkiak dituen irudia argazki gisa edo irudi-fitxategi gisa.",
+  "photos.tooBig": () => "Irudi hori handiegia da: muga 20 MB da.",
+  "photos.limitReached": () => "Oraingoz irudien mugara iritsi zara.",
+  "photos.processing": () => "Jasota. Portalen argazkiak bilatzen…",
+  "photos.confirm": (p) =>
+    `${p.count} argazki aurkitu ditut, posizio bakoitzeko bat. Egiaztatu osorik eta ordena egokian daudela. Guztiekin partekatu?`,
+  "photos.mismatch": (p) =>
+    `${p.count} argazki aurkitu ditut, baina pasakodeak ${p.expected} posizio ditu, eta ezin dut jakin zein den zein. Irudi osoa partekatu nahi duzu?`,
+  "photos.failed": () => "Ezin izan dut irudi hori moztu. Osorik partekatu nahi duzu?",
+  "photos.confirmButton": () => "Bai, partekatu",
+  "photos.wholeButton": () => "Partekatu irudi osoa",
+  "photos.discardButton": () => "Baztertu",
+  "photos.shared": () =>
+    "Argazkiak partekatuta. Orain bakoitzak behar duen lehena jasoko du, eta hurrengoa jakinarazpen bakoitzaren ondoren.",
+  "photos.sharedWhole": () => "Irudia guztiekin partekatuta.",
+  "photos.discarded": () => "Baztertuta: ez da ezer partekatu.",
+  "photos.alreadySettled": () => "Irudi hori dagoeneko kudeatuta dago.",
+  "join.photoHint": () =>
+    "Portalen argazkiak: bidali /photo 5 5. posizioko argazkia jasotzeko, edo /photo guztiak jasotzeko. Jakinarazpen bakoitzaren ondoren hurrengoa bidaliko dizut.",
+  "newevent.photoHint": () =>
+    "Portal guztien argazkiak dituen irudia duzu? Bidali hona, hobe fitxategi gisa kalitaterik gal ez dezan, eta moztu eta argazkiak guztiekin partekatuko ditut.",
+
   "resolve.usage": () =>
     "Erabilera: /resolve <posizioa> <balioa>, /resolve <posizioa> @erabiltzailea, /resolve <posizioa> jakinarazitako balioak zerrendatzeko, edo /resolve bakarrik desadostasunean dauden posizio guztiak errepasatzeko.",
   "resolve.userNoReport": (p) => `Erabiltzaile horrek ez du ezer jakinarazi ${p.position} posizioan.`,
@@ -1252,6 +1420,7 @@ const pt: Catalog = {
     '"<posição> <valor>" ou /submit - reporta um valor\n' +
     '"<posição>" sozinha (sem valor) - remove seu próprio report nessa posição\n' +
     "/status - mostra o passcode atual\n" +
+    "/photo [<posição>] - recebe a foto de um portal, ou todas\n" +
     "/resolve <posição> [<valor|@usuário>] - resolve uma discrepância, ou lista os valores reportados como botões (administrador)\n" +
     "/resolve - percorre todas as posições ainda em discrepância, uma a uma (administrador)\n" +
     "/unresolve <posição> - reabre uma posição resolvida (administrador)\n" +
@@ -1358,6 +1527,33 @@ const pt: Catalog = {
   "submit.confirmNoButton": () => "Descartar",
   "submit.cancelled": () => "Descartado — nada foi registrado.",
 
+  "photo.caption": (p) => `Posição ${p.position}`,
+  "photo.none": () =>
+    "Este evento ainda não tem fotos dos portais. Quem o administra pode adicioná-las me enviando a imagem em que todas aparecem.",
+  "photos.adminOnly": () => "Só quem administra o evento pode enviar a imagem com as fotos dos portais.",
+  "photos.notImage": () =>
+    "Esse arquivo não é uma imagem. Envie a imagem com as fotos dos portais como foto ou como arquivo de imagem.",
+  "photos.tooBig": () => "Essa imagem é grande demais: o limite é de 20 MB.",
+  "photos.limitReached": () => "Você atingiu o limite de imagens por enquanto.",
+  "photos.processing": () => "Recebida. Procurando as fotos dos portais…",
+  "photos.confirm": (p) =>
+    `Encontrei ${p.count} fotos, uma por posição. Confira se estão completas e na ordem certa. Compartilho com todos?`,
+  "photos.mismatch": (p) =>
+    `Encontrei ${p.count} fotos, mas o passcode tem ${p.expected} posições e não consigo saber qual é qual. Quer compartilhar a imagem inteira?`,
+  "photos.failed": () => "Não consegui recortar essa imagem. Quer compartilhá-la inteira?",
+  "photos.confirmButton": () => "Sim, compartilhar",
+  "photos.wholeButton": () => "Compartilhar a imagem inteira",
+  "photos.discardButton": () => "Descartar",
+  "photos.shared": () =>
+    "Fotos compartilhadas. Agora todos recebem a primeira de que precisam, e a seguinte depois de cada report.",
+  "photos.sharedWhole": () => "Imagem compartilhada com todos.",
+  "photos.discarded": () => "Descartada: nada foi compartilhado.",
+  "photos.alreadySettled": () => "Essa imagem já foi tratada.",
+  "join.photoHint": () =>
+    "Fotos dos portais: envie /photo 5 para receber a da posição 5, ou /photo para receber todas. Depois de cada report, eu envio a seguinte.",
+  "newevent.photoHint": () =>
+    "Você tem a imagem com todas as fotos dos portais? Envie aqui, de preferência como arquivo para não perder qualidade, e eu a recorto e compartilho as fotos com todos.",
+
   "resolve.usage": () =>
     "Uso: /resolve <posição> <valor>, /resolve <posição> @usuário, /resolve <posição> para listar os valores reportados, ou /resolve sozinho para percorrer todas as posições em discrepância.",
   "resolve.userNoReport": (p) => `Esse usuário não reportou nada na posição ${p.position}.`,
@@ -1456,6 +1652,7 @@ const it: Catalog = {
     '"<posizione> <valore>" oppure /submit - segnala un valore\n' +
     '"<posizione>" da sola (senza valore) - rimuove la tua segnalazione a quella posizione\n' +
     "/status - mostra il passcode attuale\n" +
+    "/photo [<posizione>] - ricevi la foto di un portale, o tutte\n" +
     "/resolve <posizione> [<valore|@utente>] - risolve un disaccordo, o elenca i valori segnalati come pulsanti (amministratore)\n" +
     "/resolve - ripercorre tutte le posizioni ancora in disaccordo, una alla volta (amministratore)\n" +
     "/unresolve <posizione> - riapre una posizione risolta (amministratore)\n" +
@@ -1562,6 +1759,33 @@ const it: Catalog = {
   "submit.confirmNoButton": () => "Scarta",
   "submit.cancelled": () => "Scartato — non è stato registrato nulla.",
 
+  "photo.caption": (p) => `Posizione ${p.position}`,
+  "photo.none": () =>
+    "Questo evento non ha ancora foto dei portali. Chi lo amministra può aggiungerle inviandomi l'immagine che le mostra tutte.",
+  "photos.adminOnly": () => "Solo chi amministra l'evento può inviare l'immagine con le foto dei portali.",
+  "photos.notImage": () =>
+    "Quel file non è un'immagine. Invia l'immagine con le foto dei portali come foto o come file immagine.",
+  "photos.tooBig": () => "Quell'immagine è troppo grande: il limite è di 20 MB.",
+  "photos.limitReached": () => "Hai raggiunto il limite di immagini per ora.",
+  "photos.processing": () => "Ricevuta. Cerco le foto dei portali…",
+  "photos.confirm": (p) =>
+    `Ho trovato ${p.count} foto, una per posizione. Controlla che siano complete e nell'ordine giusto. Le condivido con tutti?`,
+  "photos.mismatch": (p) =>
+    `Ho trovato ${p.count} foto, ma il passcode ha ${p.expected} posizioni e non posso sapere quale sia quale. Vuoi condividere l'immagine intera?`,
+  "photos.failed": () => "Non sono riuscito a ritagliare quell'immagine. Vuoi condividerla intera?",
+  "photos.confirmButton": () => "Sì, condividile",
+  "photos.wholeButton": () => "Condividi l'immagine intera",
+  "photos.discardButton": () => "Scarta",
+  "photos.shared": () =>
+    "Foto condivise. Ora ognuno riceve la prima che gli serve, e la successiva dopo ogni segnalazione.",
+  "photos.sharedWhole": () => "Immagine condivisa con tutti.",
+  "photos.discarded": () => "Scartata: non è stato condiviso nulla.",
+  "photos.alreadySettled": () => "Quell'immagine è già stata gestita.",
+  "join.photoHint": () =>
+    "Foto dei portali: invia /photo 5 per ricevere quella della posizione 5, o /photo per riceverle tutte. Dopo ogni segnalazione ti invierò la successiva.",
+  "newevent.photoHint": () =>
+    "Hai l'immagine con tutte le foto dei portali? Inviamela qui, meglio come file per non perdere qualità: la ritaglierò e condividerò le foto con tutti.",
+
   "resolve.usage": () =>
     "Uso: /resolve <posizione> <valore>, /resolve <posizione> @utente, /resolve <posizione> per elencare i valori segnalati, oppure /resolve da solo per ripercorrere tutte le posizioni in disaccordo.",
   "resolve.userNoReport": (p) => `Quell'utente non ha segnalato nulla alla posizione ${p.position}.`,
@@ -1660,6 +1884,7 @@ const de: Catalog = {
     '"<Position> <Wert>" oder /submit - einen Wert melden\n' +
     '"<Position>" allein (ohne Wert) - entfernt deine eigene Meldung an dieser Position\n' +
     "/status - zeigt den aktuellen Passcode\n" +
+    "/photo [<Position>] - das Foto eines Portals erhalten, oder alle\n" +
     "/resolve <Position> [<Wert|@Nutzer>] - klärt eine Uneinigkeit, oder listet gemeldete Werte als Buttons auf (Administrator)\n" +
     "/resolve - geht alle Positionen mit Uneinigkeit einzeln durch (Administrator)\n" +
     "/unresolve <Position> - öffnet eine geklärte Position wieder (Administrator)\n" +
@@ -1765,6 +1990,32 @@ const de: Catalog = {
   "submit.confirmYesButton": () => "Ja, erfassen",
   "submit.confirmNoButton": () => "Verwerfen",
   "submit.cancelled": () => "Verworfen — nichts wurde erfasst.",
+
+  "photo.caption": (p) => `Position ${p.position}`,
+  "photo.none": () =>
+    "Für dieses Event gibt es noch keine Portalfotos. Der Administrator kann sie hinzufügen, indem er mir das Bild schickt, auf dem alle zu sehen sind.",
+  "photos.adminOnly": () => "Nur der Administrator des Events kann das Bild mit den Portalfotos senden.",
+  "photos.notImage": () => "Diese Datei ist kein Bild. Sende das Bild mit den Portalfotos als Foto oder als Bilddatei.",
+  "photos.tooBig": () => "Dieses Bild ist zu groß: Das Limit liegt bei 20 MB.",
+  "photos.limitReached": () => "Du hast das Bilderlimit vorerst erreicht.",
+  "photos.processing": () => "Erhalten. Ich suche die Portalfotos…",
+  "photos.confirm": (p) =>
+    `Ich habe ${p.count} Fotos gefunden, eines pro Position. Prüfe, ob sie vollständig und in der richtigen Reihenfolge sind. Mit allen teilen?`,
+  "photos.mismatch": (p) =>
+    `Ich habe ${p.count} Fotos gefunden, aber der Passcode hat ${p.expected} Positionen, daher kann ich sie nicht zuordnen. Stattdessen das ganze Bild teilen?`,
+  "photos.failed": () => "Ich konnte dieses Bild nicht zuschneiden. Stattdessen ganz teilen?",
+  "photos.confirmButton": () => "Ja, teilen",
+  "photos.wholeButton": () => "Ganzes Bild teilen",
+  "photos.discardButton": () => "Verwerfen",
+  "photos.shared": () =>
+    "Fotos geteilt. Alle erhalten jetzt das erste, das sie brauchen, und nach jeder Meldung das nächste.",
+  "photos.sharedWhole": () => "Bild mit allen geteilt.",
+  "photos.discarded": () => "Verworfen: Es wurde nichts geteilt.",
+  "photos.alreadySettled": () => "Dieses Bild wurde bereits bearbeitet.",
+  "join.photoHint": () =>
+    "Portalfotos: Sende /photo 5 für das Foto von Position 5 oder /photo für alle. Nach jeder Meldung schicke ich dir das nächste.",
+  "newevent.photoHint": () =>
+    "Hast du das Bild mit allen Portalfotos? Schick es mir hier, am besten als Datei, damit die Qualität erhalten bleibt. Ich schneide es zu und teile die Fotos mit allen.",
 
   "resolve.usage": () =>
     "Verwendung: /resolve <Position> <Wert>, /resolve <Position> @Nutzer, /resolve <Position> um gemeldete Werte aufzulisten, oder /resolve allein, um alle Positionen mit Uneinigkeit durchzugehen.",

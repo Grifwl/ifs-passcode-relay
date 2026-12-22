@@ -20,5 +20,11 @@ database_name = "ifs-passcode-relay"
 database_id = "d8aca9d6-3878-4063-be2b-778e4f504141"
 migrations_dir = "migrations"
 
+# Cuts up the image with the portal photos (see src/services/photoSheet.ts).
+# The free plan includes 5,000 transformations a month; an image with 11
+# photos uses 12.
+[images]
+binding = "IMAGES"
+
 [observability]
 enabled = true

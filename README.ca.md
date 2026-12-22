@@ -126,6 +126,23 @@ recollir captures de pantalla manualment en un grup de xat.
    — perquè a ningú se li escapi encara que no hagi estat seguint-ho
    activament.
 
+### Fotos dels portals
+
+Qui organitza l'IFS sol publicar una sola imatge gran amb una foto
+numerada de cada portal. Qui administra l'esdeveniment pot enviar aquesta
+imatge al bot, millor com a fitxer perquè no perdi qualitat. El bot la
+retalla, li ensenya les fotos i, quan les confirma, les comparteix:
+
+- Tothom rep la primera foto que li cal, també qui s'uneix més tard.
+- Després de cada report, el bot envia la foto de la posició següent que
+  aquella persona encara no ha reportat. Corregir o eliminar un report
+  no n'envia cap.
+- `/photo 5` torna a enviar la foto de la posició 5, i `/photo` les envia
+  totes.
+
+Si el nombre de fotos trobades no coincideix amb les posicions del
+passcode, qui administra l'esdeveniment pot compartir la imatge sencera.
+
 ### Referència de comandes
 
 | Comanda | Qui la pot fer servir | Què fa |
@@ -140,6 +157,7 @@ recollir captures de pantalla manualment en un grup de xat.
 | `<posició> <valor>` (o `/submit <posició> <valor>`) | participant | Reporta el valor trobat en una posició. |
 | `<posició>` sola (o `/submit <posició>`) | participant | Elimina el teu propi report en aquella posició, si n'hi ha. |
 | `/status` | participant | Mostra l'estat actual del passcode quan ho vulguis; també trasllada les properes actualitzacions en directe a aquest nou missatge, per si l'anterior ha quedat molt amunt a la conversa. |
+| `/photo [posició]` | participant | Torna a rebre la foto d'una posició, o totes si no n'indiques cap. |
 | `/resolve <posició> [<valor \| @usuari>]` | administrador/a de l'esdeveniment | Tria el valor correcte quan hi ha discrepància; sense valor, llista els valors reportats (amb el desglossament de suports de confiança) com a botons per resoldre. |
 | `/resolve` (sense arguments) | administrador/a de l'esdeveniment | Repassa totes les posicions encara en discrepància, una per una; quan ja no en queda cap, remet a `/verify` — el consens per si sol mai tanca l'esdeveniment. |
 | `/unresolve <posició>` | administrador/a de l'esdeveniment | Reobre una posició resolta. |
