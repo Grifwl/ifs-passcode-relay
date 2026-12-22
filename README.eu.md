@@ -178,6 +178,8 @@ administratzaileak irudi osoa parteka dezake.
 | `/claim` | partaidea | Unekoa 30+ minutu inaktibo egon bada, administratzaile kargua hartzen saiatzen da; 5 minutu ditu onartzeko, ukatzeko edo ez erantzuteko, hori gauzatu aurretik. |
 | `/verify <passcode>` | ekitaldiaren administratzailea | Ekitaldi bat ixteko modu bakarra: jokoaren trukatze-pantailan zuzentzat berretsi den pasakode bat itsasten du; hortik posizio guztiak batera ebazten ditu, ekitaldia izoztu eta azken pasakodea guztiei iragartzen die. |
 | `/events` | edonork | Parte hartu duzun ekitaldi guztiak zerrendatzen ditu, unekoak zein iraganekoak. |
+| `/privacy` | edonork | Botak zuri buruz zer gordetzen duen eta nola ezabatu. |
+| `/delete` | edonork | Ezabatu zure datuak eta irten uneko ekitalditik, berretsi ondoren. Jakinarazi dituzun balioak geratzen dira, zure izenik gabe. |
 
 Jokalari bakoitzak botaren mezuak bere hizkuntzan ikusten ditu,
 `/language` bidez behin ezarrita eta hortik aurrera gogoratuta.

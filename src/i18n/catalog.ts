@@ -34,7 +34,9 @@ const en = {
     "/promote <@user> - hand the administrator role to another participant (administrator)\n" +
     "/claim - take over as administrator if the current one has been inactive a while\n" +
     "/verify <passcode> - confirm a store-validated passcode, resolve every position from it and close the event (administrator)\n" +
-    "/events - list every event you've been part of, current or past",
+    "/events - list every event you've been part of, current or past\n" +
+    "/privacy - what the bot stores about you\n" +
+    "/delete - delete your data",
 
   "language.usage": () => "Usage: /language <code>. Supported: en, ca, es, fr, gl, eu, pt, it, de.",
   "language.invalid": (p) => `"${p.code}" isn't a supported language. Supported: en, ca, es, fr, gl, eu, pt, it, de.`,
@@ -224,6 +226,14 @@ const en = {
   "verify.overwhelmed": () =>
     "There are too many open possibilities to check right now. Resolve some positions manually first, then try /verify again.",
 
+  "privacy.link": (p) => `What I store about you, who can see it and how to delete it: ${p.url}`,
+  "delete.confirm": () =>
+    "Delete your data? I'll take you out of your current event and delete your account, username, language and history. If you're its administrator, someone else will take over, or it will be closed if nobody can.\n\nThe values you reported stay, without your name. This can't be undone.",
+  "delete.confirmYesButton": () => "Yes, delete it",
+  "delete.confirmNoButton": () => "Cancel",
+  "delete.cancelled": () => "Cancelled — nothing was deleted.",
+  "delete.done": () => "Done: your data has been deleted. If you write to me again, I'll start from scratch.",
+
   "events.none": () => "You haven't participated in any event yet.",
   "events.list": (p) => `Your events:\n${p.items}`,
   "events.itemLine": (p) => {
@@ -271,7 +281,9 @@ const ca: Catalog = {
     "/promote <@usuari> - cedeix el rol d'administrador a un altre participant (administrador)\n" +
     "/claim - assumeix el càrrec d'administrador si l'actual fa temps que és inactiu\n" +
     "/verify <passcode> - confirma un passcode validat a la botiga, resol totes les posicions a partir d'ell i tanca l'esdeveniment (administrador)\n" +
-    "/events - llista tots els esdeveniments en què has participat, actuals o passats",
+    "/events - llista tots els esdeveniments en què has participat, actuals o passats\n" +
+    "/privacy - què desa el bot sobre tu\n" +
+    "/delete - esborra les teves dades",
 
   "language.usage": () => "Ús: /language <codi>. Suportats: en, ca, es, fr, gl, eu, pt, it, de.",
   "language.invalid": (p) => `"${p.code}" no és un idioma suportat. Suportats: en, ca, es, fr, gl, eu, pt, it, de.`,
@@ -462,6 +474,14 @@ const ca: Catalog = {
   "verify.overwhelmed": () =>
     "Hi ha massa possibilitats obertes per comprovar-ho ara mateix. Resol algunes posicions manualment primer i torna a provar /verify.",
 
+  "privacy.link": (p) => `Què deso sobre tu, qui ho pot veure i com esborrar-ho: ${p.url}`,
+  "delete.confirm": () =>
+    "Vols esborrar les teves dades? Et trauré de l'esdeveniment actual i esborraré el compte, el nom d'usuari, l'idioma i l'historial. Si l'administres, algú altre n'assumirà el rol, o es tancarà si ningú no pot.\n\nEls valors que has reportat es queden, sense el teu nom. No es pot desfer.",
+  "delete.confirmYesButton": () => "Sí, esborra-les",
+  "delete.confirmNoButton": () => "Cancel·la",
+  "delete.cancelled": () => "Cancel·lat: no s'ha esborrat res.",
+  "delete.done": () => "Fet: s'han esborrat les teves dades. Si em tornes a escriure, començaré de zero.",
+
   "events.none": () => "Encara no has participat en cap esdeveniment.",
   "events.list": (p) => `Els teus esdeveniments:\n${p.items}`,
   "events.itemLine": (p) => {
@@ -506,7 +526,9 @@ const es: Catalog = {
     "/promote <@usuario> - cede el rol de administrador a otro participante (administrador)\n" +
     "/claim - asume el cargo de administrador si el actual lleva tiempo inactivo\n" +
     "/verify <passcode> - confirma un passcode validado en la tienda, resuelve todas las posiciones a partir de él y cierra el evento (administrador)\n" +
-    "/events - lista todos los eventos en los que has participado, actuales o pasados",
+    "/events - lista todos los eventos en los que has participado, actuales o pasados\n" +
+    "/privacy - qué guarda el bot sobre ti\n" +
+    "/delete - borra tus datos",
 
   "language.usage": () => "Uso: /language <código>. Soportados: en, ca, es, fr, gl, eu, pt, it, de.",
   "language.invalid": (p) => `"${p.code}" no es un idioma soportado. Soportados: en, ca, es, fr, gl, eu, pt, it, de.`,
@@ -697,6 +719,14 @@ const es: Catalog = {
   "verify.overwhelmed": () =>
     "Hay demasiadas posibilidades abiertas para comprobarlo ahora mismo. Resuelve antes algunas posiciones manualmente y vuelve a intentar /verify.",
 
+  "privacy.link": (p) => `Qué guardo sobre ti, quién puede verlo y cómo borrarlo: ${p.url}`,
+  "delete.confirm": () =>
+    "¿Quieres borrar tus datos? Te sacaré del evento actual y borraré la cuenta, el nombre de usuario, el idioma y el historial. Si lo administras, otra persona asumirá el rol, o se cerrará si nadie puede.\n\nLos valores que has reportado se quedan, sin tu nombre. No se puede deshacer.",
+  "delete.confirmYesButton": () => "Sí, bórralos",
+  "delete.confirmNoButton": () => "Cancelar",
+  "delete.cancelled": () => "Cancelado: no se ha borrado nada.",
+  "delete.done": () => "Hecho: tus datos se han borrado. Si me vuelves a escribir, empezaré de cero.",
+
   "events.none": () => "Todavía no has participado en ningún evento.",
   "events.list": (p) => `Tus eventos:\n${p.items}`,
   "events.itemLine": (p) => {
@@ -741,7 +771,9 @@ const fr: Catalog = {
     "/promote <@utilisateur> - transfère le rôle d'administrateur à un autre participant (administrateur)\n" +
     "/claim - reprend le rôle d'administrateur si l'actuel est inactif depuis un moment\n" +
     "/verify <passcode> - confirme un passcode validé en boutique, résout toutes les positions à partir de lui et clôture l'événement (administrateur)\n" +
-    "/events - liste tous les événements auxquels vous avez participé, actuels ou passés",
+    "/events - liste tous les événements auxquels vous avez participé, actuels ou passés\n" +
+    "/privacy - ce que le bot conserve à votre sujet\n" +
+    "/delete - supprimer vos données",
 
   "language.usage": () => "Utilisation : /language <code>. Langues gérées : en, ca, es, fr, gl, eu, pt, it, de.",
   "language.invalid": (p) => `"${p.code}" n'est pas une langue gérée. Langues gérées : en, ca, es, fr, gl, eu, pt, it, de.`,
@@ -936,6 +968,14 @@ const fr: Catalog = {
   "verify.overwhelmed": () =>
     "Il y a trop de possibilités ouvertes pour vérifier cela maintenant. Résolvez d'abord certaines positions manuellement, puis réessayez /verify.",
 
+  "privacy.link": (p) => `Ce que je conserve à votre sujet, qui peut le voir et comment le supprimer : ${p.url}`,
+  "delete.confirm": () =>
+    "Supprimer vos données ? Je vous retirerai de l'événement actuel et supprimerai votre compte, votre nom d'utilisateur, votre langue et votre historique. Si vous l'administrez, quelqu'un d'autre prendra le relais, ou il sera fermé si personne ne le peut.\n\nLes valeurs que vous avez signalées restent, sans votre nom. C'est irréversible.",
+  "delete.confirmYesButton": () => "Oui, les supprimer",
+  "delete.confirmNoButton": () => "Annuler",
+  "delete.cancelled": () => "Annulé : rien n'a été supprimé.",
+  "delete.done": () => "C'est fait : vos données ont été supprimées. Si vous m'écrivez à nouveau, je repartirai de zéro.",
+
   "events.none": () => "Vous n'avez encore participé à aucun événement.",
   "events.list": (p) => `Vos événements :\n${p.items}`,
   "events.itemLine": (p) => {
@@ -980,7 +1020,9 @@ const gl: Catalog = {
     "/promote <@usuario> - cede o rol de administrador a outro participante (administrador)\n" +
     "/claim - asume o cargo de administrador se o actual leva tempo inactivo\n" +
     "/verify <passcode> - confirma un passcode validado na tenda, resolve todas as posicións a partir del e pecha o evento (administrador)\n" +
-    "/events - lista todos os eventos nos que participaches, actuais ou pasados",
+    "/events - lista todos os eventos nos que participaches, actuais ou pasados\n" +
+    "/privacy - que garda o bot sobre ti\n" +
+    "/delete - borra os teus datos",
 
   "language.usage": () => "Uso: /language <código>. Soportados: en, ca, es, fr, gl, eu, pt, it, de.",
   "language.invalid": (p) => `"${p.code}" non é un idioma soportado. Soportados: en, ca, es, fr, gl, eu, pt, it, de.`,
@@ -1171,6 +1213,14 @@ const gl: Catalog = {
   "verify.overwhelmed": () =>
     "Hai demasiadas posibilidades abertas para comprobalo agora mesmo. Resolve antes algunhas posicións manualmente e volve tentar /verify.",
 
+  "privacy.link": (p) => `Que gardo sobre ti, quen pode velo e como borralo: ${p.url}`,
+  "delete.confirm": () =>
+    "Queres borrar os teus datos? Sacareite do evento actual e borrarei a conta, o nome de usuario, o idioma e o historial. Se o administras, outra persoa asumirá o rol, ou pecharase se ninguén pode.\n\nOs valores que reportaches quedan, sen o teu nome. Non se pode desfacer.",
+  "delete.confirmYesButton": () => "Si, bórraos",
+  "delete.confirmNoButton": () => "Cancelar",
+  "delete.cancelled": () => "Cancelado: non se borrou nada.",
+  "delete.done": () => "Feito: os teus datos borráronse. Se me volves escribir, comezarei de cero.",
+
   "events.none": () => "Aínda non participaches en ningún evento.",
   "events.list": (p) => `Os teus eventos:\n${p.items}`,
   "events.itemLine": (p) => {
@@ -1215,7 +1265,9 @@ const eu: Catalog = {
     "/promote <@erabiltzailea> - administratzaile rola beste partaide bati ematen dio (administratzailea)\n" +
     "/claim - administratzaile kargua hartzen du, unekoa denbora batez inaktibo egon bada\n" +
     "/verify <passcode> - dendan balioztatutako pasakode bat berresten du, hortik posizio guztiak ebatzi eta ekitaldia ixten du (administratzailea)\n" +
-    "/events - parte hartu duzun ekitaldi guztiak zerrendatzen ditu, unekoak zein iraganekoak",
+    "/events - parte hartu duzun ekitaldi guztiak zerrendatzen ditu, unekoak zein iraganekoak\n" +
+    "/privacy - botak zuri buruz zer gordetzen duen\n" +
+    "/delete - zure datuak ezabatzen ditu",
 
   "language.usage": () => "Erabilera: /language <kodea>. Onartuak: en, ca, es, fr, gl, eu, pt, it, de.",
   "language.invalid": (p) => `"${p.code}" ez da onartutako hizkuntza bat. Onartuak: en, ca, es, fr, gl, eu, pt, it, de.`,
@@ -1406,6 +1458,14 @@ const eu: Catalog = {
   "verify.overwhelmed": () =>
     "Orain gehiegi dira aukera irekiak hori egiaztatzeko. Ebatzi lehenengo posizio batzuk eskuz, eta saiatu berriro /verify-rekin.",
 
+  "privacy.link": (p) => `Zuri buruz zer gordetzen dudan, nork ikus dezakeen eta nola ezabatu: ${p.url}`,
+  "delete.confirm": () =>
+    "Zure datuak ezabatu nahi dituzu? Uneko ekitalditik aterako zaitut eta kontua, erabiltzaile-izena, hizkuntza eta historia ezabatuko ditut. Administratzailea bazara, beste norbaitek hartuko du rola, edo itxi egingo da inork ezin badu.\n\nJakinarazi dituzun balioak geratzen dira, zure izenik gabe. Ezin da desegin.",
+  "delete.confirmYesButton": () => "Bai, ezabatu",
+  "delete.confirmNoButton": () => "Utzi",
+  "delete.cancelled": () => "Bertan behera utzita: ez da ezer ezabatu.",
+  "delete.done": () => "Eginda: zure datuak ezabatu dira. Berriro idazten badidazu, hutsetik hasiko naiz.",
+
   "events.none": () => "Oraindik ez duzu ekitaldi batean ere parte hartu.",
   "events.list": (p) => `Zure ekitaldiak:\n${p.items}`,
   "events.itemLine": (p) => {
@@ -1450,7 +1510,9 @@ const pt: Catalog = {
     "/promote <@usuário> - passa o papel de administrador a outro participante (administrador)\n" +
     "/claim - assume o papel de administrador se o atual estiver inativo há um tempo\n" +
     "/verify <passcode> - confirma um passcode validado na loja, resolve todas as posições a partir dele e encerra o evento (administrador)\n" +
-    "/events - lista todos os eventos dos quais você participou, atuais ou passados",
+    "/events - lista todos os eventos dos quais você participou, atuais ou passados\n" +
+    "/privacy - o que o bot guarda sobre você\n" +
+    "/delete - apaga seus dados",
 
   "language.usage": () => "Uso: /language <código>. Suportados: en, ca, es, fr, gl, eu, pt, it, de.",
   "language.invalid": (p) => `"${p.code}" não é um idioma suportado. Suportados: en, ca, es, fr, gl, eu, pt, it, de.`,
@@ -1641,6 +1703,14 @@ const pt: Catalog = {
   "verify.overwhelmed": () =>
     "Há possibilidades demais em aberto para verificar isso agora. Resolva algumas posições manualmente primeiro e tente /verify de novo.",
 
+  "privacy.link": (p) => `O que guardo sobre você, quem pode ver e como apagar: ${p.url}`,
+  "delete.confirm": () =>
+    "Quer apagar seus dados? Vou tirar você do evento atual e apagar a conta, o nome de usuário, o idioma e o histórico. Se você o administra, outra pessoa assumirá a função, ou ele será encerrado se ninguém puder.\n\nOs valores que você reportou ficam, sem seu nome. Não é possível desfazer.",
+  "delete.confirmYesButton": () => "Sim, apagar",
+  "delete.confirmNoButton": () => "Cancelar",
+  "delete.cancelled": () => "Cancelado: nada foi apagado.",
+  "delete.done": () => "Pronto: seus dados foram apagados. Se você me escrever de novo, começarei do zero.",
+
   "events.none": () => "Você ainda não participou de nenhum evento.",
   "events.list": (p) => `Seus eventos:\n${p.items}`,
   "events.itemLine": (p) => {
@@ -1685,7 +1755,9 @@ const it: Catalog = {
     "/promote <@utente> - cede il ruolo di amministratore a un altro partecipante (amministratore)\n" +
     "/claim - assume il ruolo di amministratore se quello attuale è inattivo da un po'\n" +
     "/verify <passcode> - conferma un passcode convalidato nel negozio, risolve tutte le posizioni a partire da esso e chiude l'evento (amministratore)\n" +
-    "/events - elenca tutti gli eventi a cui hai partecipato, attuali o passati",
+    "/events - elenca tutti gli eventi a cui hai partecipato, attuali o passati\n" +
+    "/privacy - che cosa conserva il bot su di te\n" +
+    "/delete - cancella i tuoi dati",
 
   "language.usage": () => "Uso: /language <codice>. Supportate: en, ca, es, fr, gl, eu, pt, it, de.",
   "language.invalid": (p) => `"${p.code}" non è una lingua supportata. Supportate: en, ca, es, fr, gl, eu, pt, it, de.`,
@@ -1876,6 +1948,14 @@ const it: Catalog = {
   "verify.overwhelmed": () =>
     "Ci sono troppe possibilità aperte per verificarlo ora. Risolvi prima alcune posizioni manualmente, poi riprova /verify.",
 
+  "privacy.link": (p) => `Che cosa conservo su di te, chi può vederlo e come cancellarlo: ${p.url}`,
+  "delete.confirm": () =>
+    "Vuoi cancellare i tuoi dati? Ti toglierò dall'evento attuale e cancellerò l'account, il nome utente, la lingua e la cronologia. Se lo amministri, qualcun altro prenderà il ruolo, oppure verrà chiuso se nessuno può farlo.\n\nI valori che hai segnalato restano, senza il tuo nome. Non si può annullare.",
+  "delete.confirmYesButton": () => "Sì, cancellali",
+  "delete.confirmNoButton": () => "Annulla",
+  "delete.cancelled": () => "Annullato: non è stato cancellato nulla.",
+  "delete.done": () => "Fatto: i tuoi dati sono stati cancellati. Se mi scrivi di nuovo, ricomincerò da zero.",
+
   "events.none": () => "Non hai ancora partecipato a nessun evento.",
   "events.list": (p) => `I tuoi eventi:\n${p.items}`,
   "events.itemLine": (p) => {
@@ -1920,7 +2000,9 @@ const de: Catalog = {
     "/promote <@Nutzer> - überträgt die Administratorrolle an einen anderen Teilnehmer (Administrator)\n" +
     "/claim - übernimmt die Administratorrolle, wenn der aktuelle Administrator länger inaktiv war\n" +
     "/verify <passcode> - bestätigt einen im Shop validierten Passcode, klärt daraus alle Positionen und schließt das Event ab (Administrator)\n" +
-    "/events - listet alle Events auf, an denen du teilgenommen hast, aktuelle und vergangene",
+    "/events - listet alle Events auf, an denen du teilgenommen hast, aktuelle und vergangene\n" +
+    "/privacy - was der Bot über dich speichert\n" +
+    "/delete - deine Daten löschen",
 
   "language.usage": () => "Verwendung: /language <Code>. Unterstützt: en, ca, es, fr, gl, eu, pt, it, de.",
   "language.invalid": (p) => `"${p.code}" ist keine unterstützte Sprache. Unterstützt: en, ca, es, fr, gl, eu, pt, it, de.`,
@@ -2109,6 +2191,14 @@ const de: Catalog = {
     "Dieser Passcode stimmt mit mehr als einer möglichen Kombination der aktuell gemeldeten Werte überein, daher lässt sich nicht automatisch feststellen, welche richtig ist. Klär zuerst manuell einige Positionen.",
   "verify.overwhelmed": () =>
     "Es gibt gerade zu viele offene Möglichkeiten, um das zu prüfen. Klär zuerst manuell einige Positionen und versuch /verify erneut.",
+
+  "privacy.link": (p) => `Was ich über dich speichere, wer es sehen kann und wie du es löschst: ${p.url}`,
+  "delete.confirm": () =>
+    "Deine Daten löschen? Ich nehme dich aus dem aktuellen Event und lösche dein Konto, deinen Benutzernamen, deine Sprache und deinen Verlauf. Wenn du es verwaltest, übernimmt jemand anderes, oder es wird geschlossen, falls niemand übernehmen kann.\n\nDie von dir gemeldeten Werte bleiben, ohne deinen Namen. Das lässt sich nicht rückgängig machen.",
+  "delete.confirmYesButton": () => "Ja, löschen",
+  "delete.confirmNoButton": () => "Abbrechen",
+  "delete.cancelled": () => "Abgebrochen: Es wurde nichts gelöscht.",
+  "delete.done": () => "Erledigt: Deine Daten wurden gelöscht. Wenn du mir wieder schreibst, fange ich von vorn an.",
 
   "events.none": () => "Du hast noch an keinem Event teilgenommen.",
   "events.list": (p) => `Deine Events:\n${p.items}`,

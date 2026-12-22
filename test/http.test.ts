@@ -22,6 +22,21 @@ describe("unofficial notice", () => {
   });
 });
 
+describe("privacy page", () => {
+  it("exists in every language and is linked from the landing page", async () => {
+    const titles = new Set<string>();
+    for (const lang of ["en", "ca", "es", "fr", "gl", "eu", "pt", "it", "de"]) {
+      const html = await (await app.request(`/privacy?lang=${lang}`, {}, env)).text();
+      expect(html).toContain(`<html lang="${lang}"`);
+      expect(html).toContain("<code>/delete</code>");
+      expect(html.match(/<h2>/g)).toHaveLength(7);
+      titles.add(/<h2>(.*?)<\/h2>/.exec(html)![1]!);
+      expect(await (await app.request(`/?lang=${lang}`, {}, env)).text()).toContain(`href="/privacy?lang=${lang}"`);
+    }
+    expect(titles.size).toBe(9);
+  });
+});
+
 describe("webhook", () => {
   it("rejects requests without the secret token", async () => {
     const response = await app.request("/telegram/webhook", { method: "POST", body: "{}" }, env);

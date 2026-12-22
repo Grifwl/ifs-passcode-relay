@@ -20,6 +20,7 @@ import { handleEvents } from "./handlers/events.js";
 import { handleClaim, handleClaimCallback } from "./handlers/claim.js";
 import { handlePhoto, handlePhotosCallback, handlePhotoSheet } from "./handlers/photos.js";
 import { batchingDatabase } from "./db/batching.js";
+import { handleDelete, handleDeleteCallback, handlePrivacy } from "./handlers/privacy.js";
 import { touchParticipantActivity } from "./db/participants.js";
 import { botInfoFromToken } from "./domain/botInfo.js";
 import { resolveLanguage, t } from "./i18n/index.js";
@@ -92,6 +93,8 @@ export function createBot(workerEnv: Env): Bot {
   bot.command("events", (ctx) => handleEvents(ctx, env));
   bot.command("claim", (ctx) => handleClaim(ctx, env));
   bot.command("photo", (ctx) => handlePhoto(ctx, env));
+  bot.command("privacy", (ctx) => handlePrivacy(ctx, env));
+  bot.command("delete", (ctx) => handleDelete(ctx, env));
 
   // Plain-text "<position> <value>" submissions, for players who'd
   // rather not type /submit every time. Registered after every
@@ -111,6 +114,7 @@ export function createBot(workerEnv: Env): Bot {
     if (data.startsWith("resolve:") || data.startsWith("resolveall:")) return handleResolveCallback(ctx, env);
     if (data.startsWith("claimresolve:")) return handleClaimCallback(ctx, env);
     if (data.startsWith("photos:")) return handlePhotosCallback(ctx, env);
+    if (data.startsWith("delete:")) return handleDeleteCallback(ctx, env);
     return ctx.answerCallbackQuery();
   });
 

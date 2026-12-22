@@ -181,6 +181,8 @@ passt, kann der Administrator stattdessen das ganze Bild teilen.
 | `/claim` | Teilnehmer | Versucht, die Administratorrolle zu übernehmen, wenn der aktuelle Administrator seit 30+ Minuten ruhig ist; er hat 5 Minuten Zeit, zuzustimmen, abzulehnen oder nicht zu reagieren, bevor es vollzogen wird. |
 | `/verify <passcode>` | Administrator des Events | Der einzige Weg, ein Event zu schließen: füge einen am Einlöse-Bildschirm des Spiels als korrekt bestätigten Passcode ein; klärt daraus alle Positionen auf einmal, friert das Event ein und verkündet allen den finalen Passcode. |
 | `/events` | jeder | Listet alle Events auf, an denen du teilgenommen hast, aktuelle oder vergangene. |
+| `/privacy` | jeder | Was der Bot über dich speichert und wie du es löschst. |
+| `/delete` | jeder | Lösche deine Daten und verlasse das aktuelle Event, nach einer Bestätigung. Die von dir gemeldeten Werte bleiben, ohne deinen Namen. |
 
 Jeder Spieler sieht die Nachrichten des Bots in seiner eigenen Sprache,
 einmal mit `/language` festgelegt und ab dann gemerkt.

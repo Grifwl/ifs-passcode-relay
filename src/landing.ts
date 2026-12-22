@@ -1,5 +1,7 @@
 import { t } from "./i18n/index.js";
-import { SUPPORTED_LANGUAGES, type SupportedLanguage } from "./domain/language.js";
+import type { SupportedLanguage } from "./domain/language.js";
+import { escapeHtml, renderFooterLanguages, renderPage } from "./page.js";
+import { privacyLinkText } from "./privacy.js";
 import { BOT_URL } from "./domain/botInfo.js";
 import { DEFAULT_PATTERN } from "./domain/pattern.js";
 
@@ -33,7 +35,6 @@ interface Step {
 }
 
 interface LandingContent {
-  htmlLang: string;
   metaDescription: string;
   eyebrow: string;
   title: string;
@@ -53,7 +54,6 @@ interface LandingContent {
 }
 
 const en: LandingContent = {
-  htmlLang: "en",
   metaDescription:
     "A Telegram bot that lets Ingress First Saturday attendees collaboratively assemble their event's passcode in real time.",
   eyebrow: "For Ingress First Saturday",
@@ -106,6 +106,8 @@ const en: LandingContent = {
         { command: "/current", description: "Show your current event, its administrator and participant count." },
         { command: "/sharetext [code] [lang]", description: "(Re)get the invite message, defaulting to your current event and own language." },
         { command: "/events", description: "List every event you've been part of, current or past." },
+        { command: "/privacy", description: "What the bot stores about you, and how to delete it." },
+        { command: "/delete", description: "Delete your data and leave your current event, after confirming. The values you reported stay, without your name." },
       ],
     },
     {
@@ -138,7 +140,6 @@ const en: LandingContent = {
 };
 
 const ca: LandingContent = {
-  htmlLang: "ca",
   metaDescription:
     "Un bot de Telegram que permet als assistents a un Ingress First Saturday construir el passcode de l'esdeveniment en temps real.",
   eyebrow: "Per a l'Ingress First Saturday",
@@ -191,6 +192,8 @@ const ca: LandingContent = {
         { command: "/current", description: "Mostra l'esdeveniment actual, qui l'administra i el nombre de participants." },
         { command: "/sharetext [codi] [idioma]", description: "(Re)obté el text d'invitació, per defecte del teu esdeveniment actual i el teu idioma." },
         { command: "/events", description: "Llista tots els esdeveniments en què has participat, actuals o passats." },
+        { command: "/privacy", description: "Què desa el bot sobre tu i com esborrar-ho." },
+        { command: "/delete", description: "Esborra les teves dades i surt de l'esdeveniment actual, després de confirmar-ho. Els valors que has reportat es queden, sense el teu nom." },
       ],
     },
     {
@@ -223,7 +226,6 @@ const ca: LandingContent = {
 };
 
 const es: LandingContent = {
-  htmlLang: "es",
   metaDescription:
     "Un bot de Telegram que permite a los asistentes a un Ingress First Saturday construir el passcode del evento en tiempo real.",
   eyebrow: "Para el Ingress First Saturday",
@@ -276,6 +278,8 @@ const es: LandingContent = {
         { command: "/current", description: "Muestra el evento actual, quién lo administra y el número de participantes." },
         { command: "/sharetext [código] [idioma]", description: "(Re)obtén el texto de invitación, por defecto de tu evento actual y tu idioma." },
         { command: "/events", description: "Lista todos los eventos en los que has participado, actuales o pasados." },
+        { command: "/privacy", description: "Qué guarda el bot sobre ti y cómo borrarlo." },
+        { command: "/delete", description: "Borra tus datos y sal del evento actual, tras confirmarlo. Los valores que has reportado se quedan, sin tu nombre." },
       ],
     },
     {
@@ -308,7 +312,6 @@ const es: LandingContent = {
 };
 
 const fr: LandingContent = {
-  htmlLang: "fr",
   metaDescription:
     "Un bot Telegram qui permet aux participants d'un Ingress First Saturday de construire le passcode de l'événement en temps réel.",
   eyebrow: "Pour l'Ingress First Saturday",
@@ -361,6 +364,8 @@ const fr: LandingContent = {
         { command: "/current", description: "Affiche l'événement actuel, son administrateur et le nombre de participants." },
         { command: "/sharetext [code] [langue]", description: "(Re)obtient le texte d'invitation, par défaut de votre événement actuel et de votre langue." },
         { command: "/events", description: "Liste tous les événements auxquels vous avez participé, actuels ou passés." },
+        { command: "/privacy", description: "Ce que le bot conserve à votre sujet et comment le supprimer." },
+        { command: "/delete", description: "Supprimez vos données et quittez l'événement actuel, après confirmation. Les valeurs que vous avez signalées restent, sans votre nom." },
       ],
     },
     {
@@ -393,7 +398,6 @@ const fr: LandingContent = {
 };
 
 const gl: LandingContent = {
-  htmlLang: "gl",
   metaDescription:
     "Un bot de Telegram que permite aos asistentes a un Ingress First Saturday construír o passcode do evento en tempo real.",
   eyebrow: "Para o Ingress First Saturday",
@@ -446,6 +450,8 @@ const gl: LandingContent = {
         { command: "/current", description: "Mostra o evento actual, quen o administra e o número de participantes." },
         { command: "/sharetext [código] [idioma]", description: "(Re)obtén o texto de convite, por defecto do teu evento actual e o teu idioma." },
         { command: "/events", description: "Lista todos os eventos nos que participaches, actuais ou pasados." },
+        { command: "/privacy", description: "Que garda o bot sobre ti e como borralo." },
+        { command: "/delete", description: "Borra os teus datos e sae do evento actual, tras confirmalo. Os valores que reportaches quedan, sen o teu nome." },
       ],
     },
     {
@@ -478,7 +484,6 @@ const gl: LandingContent = {
 };
 
 const eu: LandingContent = {
-  htmlLang: "eu",
   metaDescription:
     "Ingress First Saturday bateko partaideei ekitaldiaren pasakodea denbora errealean elkarlanean osatzen laguntzen dien Telegram bot bat.",
   eyebrow: "Ingress First Saturday-rako",
@@ -531,6 +536,8 @@ const eu: LandingContent = {
         { command: "/current", description: "Uneko ekitaldia, nork administratzen duen eta partaide kopurua erakusten ditu." },
         { command: "/sharetext [kodea] [hizkuntza]", description: "Gonbidapen-testua (berr)eskuratzen du, lehenetsita zure uneko ekitaldia eta zure hizkuntza." },
         { command: "/events", description: "Parte hartu duzun ekitaldi guztiak zerrendatzen ditu, unekoak zein iraganekoak." },
+        { command: "/privacy", description: "Botak zuri buruz zer gordetzen duen eta nola ezabatu." },
+        { command: "/delete", description: "Ezabatu zure datuak eta irten uneko ekitalditik, berretsi ondoren. Jakinarazi dituzun balioak geratzen dira, zure izenik gabe." },
       ],
     },
     {
@@ -563,7 +570,6 @@ const eu: LandingContent = {
 };
 
 const pt: LandingContent = {
-  htmlLang: "pt",
   metaDescription:
     "Um bot de Telegram que permite aos participantes de um Ingress First Saturday montar o passcode do evento em tempo real, de forma colaborativa.",
   eyebrow: "Para o Ingress First Saturday",
@@ -616,6 +622,8 @@ const pt: LandingContent = {
         { command: "/current", description: "Mostra o evento atual, seu administrador e o número de participantes." },
         { command: "/sharetext [código] [idioma]", description: "(Re)obtém a mensagem de convite, por padrão do seu evento atual e do seu idioma." },
         { command: "/events", description: "Lista todos os eventos dos quais você participou, atuais ou passados." },
+        { command: "/privacy", description: "O que o bot guarda sobre você e como apagar." },
+        { command: "/delete", description: "Apague seus dados e saia do evento atual, após confirmar. Os valores que você reportou ficam, sem seu nome." },
       ],
     },
     {
@@ -648,7 +656,6 @@ const pt: LandingContent = {
 };
 
 const it: LandingContent = {
-  htmlLang: "it",
   metaDescription:
     "Un bot Telegram che permette ai partecipanti a un Ingress First Saturday di costruire insieme il passcode dell'evento in tempo reale.",
   eyebrow: "Per l'Ingress First Saturday",
@@ -701,6 +708,8 @@ const it: LandingContent = {
         { command: "/current", description: "Mostra l'evento attuale, il suo amministratore e il numero di partecipanti." },
         { command: "/sharetext [codice] [lingua]", description: "(Ri)ottiene il messaggio di invito, di default per il tuo evento attuale e la tua lingua." },
         { command: "/events", description: "Elenca tutti gli eventi a cui hai partecipato, attuali o passati." },
+        { command: "/privacy", description: "Che cosa conserva il bot su di te e come cancellarlo." },
+        { command: "/delete", description: "Cancella i tuoi dati ed esci dall'evento attuale, dopo la conferma. I valori che hai segnalato restano, senza il tuo nome." },
       ],
     },
     {
@@ -733,7 +742,6 @@ const it: LandingContent = {
 };
 
 const de: LandingContent = {
-  htmlLang: "de",
   metaDescription:
     "Ein Telegram-Bot, mit dem Teilnehmer eines Ingress First Saturday den Passcode ihres Events gemeinsam in Echtzeit zusammensetzen.",
   eyebrow: "Für den Ingress First Saturday",
@@ -786,6 +794,8 @@ const de: LandingContent = {
         { command: "/current", description: "Zeigt das aktuelle Event, seinen Administrator und die Teilnehmerzahl." },
         { command: "/sharetext [Code] [Sprache]", description: "Holt den Einladungstext (erneut), standardmäßig für dein aktuelles Event und deine Sprache." },
         { command: "/events", description: "Listet alle Events auf, an denen du teilgenommen hast, aktuelle oder vergangene." },
+        { command: "/privacy", description: "Was der Bot über dich speichert und wie du es löschst." },
+        { command: "/delete", description: "Lösche deine Daten und verlasse das aktuelle Event, nach einer Bestätigung. Die von dir gemeldeten Werte bleiben, ohne deinen Namen." },
       ],
     },
     {
@@ -818,70 +828,6 @@ const de: LandingContent = {
 };
 
 const content: Record<SupportedLanguage, LandingContent> = { en, ca, es, fr, gl, eu, pt, it, de };
-
-/**
- * For each display language, the name of every supported language as it
- * reads inside that language's own footer sentence (see
- * `FOOTER_LANGUAGES_TEXT` below) — case and, for `eu`, grammatical suffix
- * included, since these strings are reused verbatim as link text.
- */
-const LANGUAGE_NAMES: Record<SupportedLanguage, Record<SupportedLanguage, string>> = {
-  en: { en: "English", ca: "Català", es: "Castellano", fr: "Français", gl: "Galego", eu: "Euskara", pt: "Português", it: "Italiano", de: "Deutsch" },
-  ca: { ca: "català", en: "anglès", es: "castellà", fr: "francès", gl: "gallec", eu: "basc", pt: "portuguès", it: "italià", de: "alemany" },
-  es: { es: "español", en: "inglés", ca: "catalán", fr: "francés", gl: "gallego", eu: "euskera", pt: "portugués", it: "italiano", de: "alemán" },
-  fr: { fr: "français", en: "anglais", ca: "catalan", es: "espagnol", gl: "galicien", eu: "basque", pt: "portugais", it: "italien", de: "allemand" },
-  gl: { gl: "galego", en: "inglés", ca: "catalán", es: "castelán", fr: "francés", eu: "éuscaro", pt: "portugués", it: "italiano", de: "alemán" },
-  eu: { eu: "Euskaraz", en: "ingelesez", ca: "katalanez", es: "gaztelaniaz", fr: "frantsesez", gl: "galizieraz", pt: "portugesez", it: "italieraz", de: "alemanez" },
-  pt: { pt: "português", en: "inglês", ca: "catalão", es: "castelhano", fr: "francês", gl: "galego", eu: "basco", it: "italiano", de: "alemão" },
-  it: { it: "italiano", en: "inglese", ca: "catalano", es: "spagnolo", fr: "francese", gl: "galiziano", eu: "basco", pt: "portoghese", de: "tedesco" },
-  de: { de: "Deutsch", en: "Englisch", ca: "Katalanisch", es: "Spanisch", fr: "Französisch", gl: "Galicisch", eu: "Baskisch", pt: "Portugiesisch", it: "Italienisch" },
-};
-
-/**
- * The fixed sentence wrapped around the language-name links in the
- * footer, per display language: `lead` + comma-joined links + `conjunction`
- * + final link + `trail`. `eu` has no `lead` since Basque's verb ("available")
- * comes at the very end of the sentence instead of the start.
- */
-const FOOTER_LANGUAGES_TEXT: Record<SupportedLanguage, { lead: string; conjunction: string; trail: string }> = {
-  en: { lead: "Available in ", conjunction: " and ", trail: "." },
-  ca: { lead: "Disponible en ", conjunction: " i ", trail: "." },
-  es: { lead: "Disponible en ", conjunction: " y ", trail: "." },
-  fr: { lead: "Disponible en ", conjunction: " et ", trail: "." },
-  gl: { lead: "Dispoñible en ", conjunction: " e ", trail: "." },
-  eu: { lead: "", conjunction: " eta ", trail: " eskuragarri." },
-  pt: { lead: "Disponível em ", conjunction: " e ", trail: "." },
-  it: { lead: "Disponibile in ", conjunction: " e ", trail: "." },
-  de: { lead: "Verfügbar auf ", conjunction: " und ", trail: "." },
-};
-
-function escapeHtml(text: string): string {
-  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-}
-
-/**
- * Renders the footer's language-availability sentence with every language
- * name — other than the one currently displayed — as a `?lang=<code>`
- * link, so a visitor whose browser reports a generic Accept-Language (and
- * who is therefore not seeing the landing page in their actual language)
- * can switch with a single click, the same way `/language` lets them do
- * in the bot itself. The current language's own name is shown but left
- * unlinked, mirroring the bot's language-switch keyboard (see
- * `domain/shareText.ts`), which never offers a button for the language a
- * message is already written in.
- */
-function renderFooterLanguages(lang: SupportedLanguage): string {
-  const { lead, conjunction, trail } = FOOTER_LANGUAGES_TEXT[lang];
-  const names = LANGUAGE_NAMES[lang];
-  const order: SupportedLanguage[] = [lang, ...SUPPORTED_LANGUAGES.filter((code) => code !== lang)];
-  const links = order.map((code) => {
-    const name = escapeHtml(names[code]);
-    return code === lang ? name : `<a class="lang-link" href="?lang=${code}" hreflang="${code}">${name}</a>`;
-  });
-  const head = links.slice(0, -1).join(", ");
-  const last = links[links.length - 1];
-  return `${escapeHtml(lead)}${head}${escapeHtml(conjunction)}${last}${escapeHtml(trail)}`;
-}
 
 function renderCommand(command: string): string {
   // The literal "<position> <value>" rows use angle brackets as part of
@@ -925,191 +871,11 @@ export function renderLandingPage(lang: SupportedLanguage): string {
 
   const aboutHtml = c.aboutBody.map((p) => `<p>${escapeHtml(p)}</p>`).join("\n");
 
-  return `<!doctype html>
-<html lang="${c.htmlLang}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${escapeHtml(c.title)}</title>
-<meta name="description" content="${escapeHtml(c.metaDescription)}">
-<link rel="icon" type="image/png" href="/logo.png">
-<style>
-  :root {
-    --bg: #f7f5f2;
-    --bg-alt: #ffffff;
-    --text: #1c1a17;
-    --text-muted: #63594d;
-    --accent: #0f7a5c;
-    --accent-contrast: #ffffff;
-    --border: #e4ddd3;
-    --code-bg: #efe9e0;
-    --shadow: 0 1px 3px rgba(28, 26, 23, 0.06), 0 8px 24px rgba(28, 26, 23, 0.05);
-    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #171512;
-      --bg-alt: #201d19;
-      --text: #f3efe9;
-      --text-muted: #ab9f8e;
-      --accent: #35c990;
-      --accent-contrast: #0c1512;
-      --border: #332e28;
-      --code-bg: #2a251f;
-      --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.35);
-    }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font-sans);
-    line-height: 1.6;
-  }
-  a { color: var(--accent); }
-  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
-  header.hero {
-    padding: 64px 0 48px;
-    text-align: center;
-  }
-  header.hero img.logo {
-    width: 96px;
-    height: 96px;
-    border-radius: 24px;
-    box-shadow: var(--shadow);
-    margin-bottom: 20px;
-  }
-  .eyebrow {
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--accent);
-    margin: 0 0 8px;
-  }
-  h1 {
-    font-size: clamp(1.8rem, 4vw, 2.6rem);
-    margin: 0 0 12px;
-    letter-spacing: -0.01em;
-  }
-  .tagline {
-    font-size: 1.15rem;
-    color: var(--text-muted);
-    max-width: 46ch;
-    margin: 0 auto 28px;
-  }
-  .cta {
-    display: inline-block;
-    background: var(--accent);
-    color: var(--accent-contrast);
-    text-decoration: none;
-    font-weight: 600;
-    padding: 12px 24px;
-    border-radius: 999px;
-    box-shadow: var(--shadow);
-  }
-  nav.toc {
-    display: flex;
-    justify-content: center;
-    gap: 24px;
-    padding: 8px 0 40px;
-    font-size: 0.95rem;
-  }
-  nav.toc a { text-decoration: none; color: var(--text-muted); }
-  nav.toc a:hover { color: var(--accent); }
-  section { padding: 40px 0; border-top: 1px solid var(--border); }
-  section h2 { font-size: 1.5rem; margin: 0 0 20px; }
-  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
-  .steps > li {
-    display: grid;
-    grid-template-columns: 32px 1fr;
-    gap: 14px;
-    align-items: start;
-    background: var(--bg-alt);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px 16px;
-    box-shadow: var(--shadow);
-  }
-  .step-num {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    border-radius: 50%;
-    background: var(--accent);
-    color: var(--accent-contrast);
-    font-weight: 700;
-    font-size: 0.9rem;
-  }
-  .substeps {
-    list-style: disc;
-    margin: 10px 0 0;
-    padding-left: 20px;
-    display: grid;
-    gap: 6px;
-    color: var(--text-muted);
-    font-size: 0.95rem;
-  }
-  .commands-intro { color: var(--text-muted); margin-top: -8px; }
-  .command-group { margin-top: 28px; }
-  .command-group h3 {
-    font-size: 0.85rem;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--text-muted);
-    margin: 0 0 12px;
-  }
-  .command-group dl { margin: 0; }
-  .command-row {
-    display: grid;
-    grid-template-columns: minmax(140px, 260px) 1fr;
-    gap: 12px 20px;
-    padding: 10px 0;
-    border-top: 1px solid var(--border);
-  }
-  .command-row:first-of-type { border-top: none; }
-  .command-row dt, .command-row dd { margin: 0; }
-  .command-row code {
-    font-family: var(--font-mono);
-    background: var(--code-bg);
-    padding: 2px 8px;
-    border-radius: 6px;
-    font-size: 0.85rem;
-    white-space: nowrap;
-  }
-  .command-row dd { color: var(--text-muted); }
-  @media (max-width: 520px) {
-    .command-row { grid-template-columns: 1fr; }
-    .command-row code { white-space: normal; }
-  }
-  .unofficial {
-    margin: -16px 0 28px;
-    color: var(--text-muted);
-    font-size: 0.9rem;
-  }
-  footer {
-    padding: 32px 0 64px;
-    text-align: center;
-    color: var(--text-muted);
-    font-size: 0.9rem;
-  }
-  footer a { color: var(--text-muted); }
-  .lang-link { text-decoration: none; }
-  .lang-link:hover { text-decoration: underline; }
-  .gh-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .gh-icon { flex: none; }
-</style>
-</head>
-<body>
-  <div class="wrap">
+  return renderPage({
+    lang,
+    title: c.title,
+    description: c.metaDescription,
+    body: `
     <header class="hero">
       <img class="logo" src="/logo.png" alt="${escapeHtml(c.title)}">
       <p class="eyebrow">${escapeHtml(c.eyebrow)}</p>
@@ -1146,10 +912,8 @@ export function renderLandingPage(lang: SupportedLanguage): string {
     <footer>
       <p>${renderFooterLanguages(lang)}</p>
       <p><a class="gh-link" href="${REPO_URL}">${GITHUB_ICON}${escapeHtml(c.footerSource)}</a></p>
+      <p><a href="/privacy?lang=${lang}">${escapeHtml(privacyLinkText(lang))}</a></p>
       <p>${escapeHtml(t(lang, "notice.trademark"))}</p>
-    </footer>
-  </div>
-</body>
-</html>
-`;
+    </footer>`,
+  });
 }

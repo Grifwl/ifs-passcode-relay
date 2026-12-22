@@ -179,6 +179,8 @@ chi amministra l'evento può condividere l'immagine intera.
 | `/claim` | partecipante | Prova ad assumere il ruolo di amministratore se quello attuale è silenzioso da 30+ minuti; ha 5 minuti per accettare, rifiutare o non rispondere prima che avvenga. |
 | `/verify <passcode>` | amministratore dell'evento | L'unico modo per chiudere un evento: incolla un passcode confermato corretto nella schermata di riscatto del gioco; risolve tutte le posizioni a partire da esso in una volta, blocca l'evento e annuncia il passcode finale a tutti. |
 | `/events` | chiunque | Elenca tutti gli eventi a cui hai partecipato, attuali o passati. |
+| `/privacy` | chiunque | Che cosa conserva il bot su di te e come cancellarlo. |
+| `/delete` | chiunque | Cancella i tuoi dati ed esci dall'evento attuale, dopo la conferma. I valori che hai segnalato restano, senza il tuo nome. |
 
 Ogni giocatore vede i messaggi del bot nella propria lingua, impostata
 una volta con `/language` e ricordata da quel momento in poi.
