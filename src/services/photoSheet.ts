@@ -16,6 +16,23 @@ function open(image: ArrayBuffer): ReadableStream<Uint8Array> {
   return new Blob([image]).stream() as ReadableStream<Uint8Array>;
 }
 
+/** Sheets larger than this, in bytes, are compressed before anything else. Those Telegram has already compressed are smaller. */
+const MAX_SHEET_BYTES = 500_000;
+
+/**
+ * Compresses a large sheet as a JPEG of the same dimensions; smaller ones
+ * are returned as they are.
+ *
+ * The whole sheet is sent to Cloudflare Images once per photo, and most
+ * of the CPU time of cutting it up goes into that, so its size matters
+ * more than the additional operation.
+ */
+export async function compressSheet(images: ImagesBinding, sheet: ArrayBuffer): Promise<ArrayBuffer> {
+  if (sheet.byteLength <= MAX_SHEET_BYTES) return sheet;
+  const result = await images.input(open(sheet)).output({ format: "image/jpeg", quality: 90 });
+  return result.response().arrayBuffer();
+}
+
 /**
  * Finds the portal photos on a sheet, as rectangles of the original
  * image in position order. The heavy work (decoding and scaling down the

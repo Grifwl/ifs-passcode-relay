@@ -16,7 +16,7 @@ import { MAX_IMAGE_BYTES, MAX_UPLOADS_PER_EVENT, MAX_UPLOADS_PER_USER_PER_DAY } 
 import type { Rectangle } from "../domain/photoDetection.js";
 import { t } from "../i18n/index.js";
 import { announcePhotos, sendRequestedPhotos, uploadPhotos } from "../services/photos.js";
-import { cutPhotos, findPhotos } from "../services/photoSheet.js";
+import { compressSheet, cutPhotos, findPhotos } from "../services/photoSheet.js";
 import { ensureUser } from "../session.js";
 
 const CALLBACK_PATTERN = /^photos:(cut|whole|discarded):(\d+)$/;
@@ -112,7 +112,7 @@ export async function handlePhotoSheet(ctx: Context, env: Env): Promise<void> {
   let found: Rectangle[] | null = null;
   let photos: Uint8Array[] | null = null;
   try {
-    const sheet = await downloadFile(ctx, env, file.file_id);
+    const sheet = await compressSheet(env.IMAGES, await downloadFile(ctx, env, file.file_id));
     found = await findPhotos(env.IMAGES, sheet);
     if (found.length === expected) photos = await cutPhotos(env.IMAGES, sheet, found);
   } catch (err) {

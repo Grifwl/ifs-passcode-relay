@@ -39,6 +39,15 @@ describe("uploading the sheet", () => {
     expect(images.transforms[1]!.trim).toEqual({ left: 100, top: 200, width: 400, height: 450 });
   });
 
+  it("compresses a large sheet once, and works on the result", async () => {
+    await telegram.sendFile(anna, SHEET);
+    expect(images.inputSizes).toEqual(Array(6).fill(5));
+    images.inputSizes.length = 0;
+    const calls = await telegram.sendFile(anna, { document: { ...SHEET.document, file_id: "large-sheet" } });
+    expect(images.inputSizes).toEqual([600_000, ...Array(6).fill(10)]);
+    expect(calls.some((c) => c.method === "sendMediaGroup")).toBe(true);
+  });
+
   it("splits 11 photos into albums Telegram accepts, in order", async () => {
     images = fakeImages(11);
     telegram = new FakeTelegram({ ...env, IMAGES: images.binding });

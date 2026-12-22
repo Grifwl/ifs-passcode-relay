@@ -31,6 +31,13 @@ describe("detectPhotos", () => {
     expect(detectPhotos(drawPage(200, 200, pieces))).toEqual([rect(20, 20, 60, 60)]);
   });
 
+  it("joins a photo split by a white band, but not two photos in a column", () => {
+    // The band leaves nothing overlapping: just two pieces, 3 rows apart.
+    const column = [rect(20, 20, 60, 22), rect(20, 45, 60, 40), rect(20, 100, 60, 40)];
+    const label = rect(20, 91, 25, 5);
+    expect(detectPhotos(drawPage(240, 339, [...column, label]))).toEqual([rect(20, 20, 60, 65), rect(20, 100, 60, 40)]);
+  });
+
   it("finds nothing on a blank page", () => {
     expect(detectPhotos(drawPage(50, 50, []))).toEqual([]);
   });
