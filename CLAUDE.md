@@ -851,6 +851,13 @@ accepted in any case and normalized on the way in.
   try/catch instead — that's where `handleUpdate()`'s rejection actually
   surfaces — and still return 200 from the catch branch so Telegram
   doesn't retry the same failing update forever.
+- **Tests** live in `test/` and run with `npm test` (Vitest, inside the
+  Workers runtime, on a throwaway D1 database built from the real
+  migrations). Tests under `test/bot/` drive the real bot through
+  `test/telegram.ts`, which replaces only the Telegram API. They never
+  read `.dev.vars` or reach the network. Every behavior change comes
+  with a test, and `npm run typecheck` and `npm test` must both pass;
+  GitHub runs them on every push (`.github/workflows/test.yml`).
 - D1 schema changes go through `wrangler d1 migrations` files under
   `migrations/`, never hand-edited against a live database.
 - `scripts/reset-db.sql` (`npm run db:reset:local` / `:remote`) wipes
