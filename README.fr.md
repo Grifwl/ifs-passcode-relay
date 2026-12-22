@@ -183,6 +183,8 @@ passcode, l'administrateur peut partager l'image entière.
 | `/claim` | participant | Tente de reprendre le rôle d'administrateur si l'actuel est inactif depuis 30+ minutes ; il a 5 minutes pour accepter, refuser ou ne pas répondre avant que ça se fasse. |
 | `/verify <passcode>` | administrateur de l'événement | La seule façon de clôturer un événement : colle un passcode confirmé correct à l'écran d'échange du jeu ; résout toutes les positions à partir de lui d'un coup, fige l'événement et annonce le passcode final à tout le monde. |
 | `/events` | tout le monde | Liste tous les événements auxquels vous avez participé, actuels ou passés. |
+| `/privacy` | tout le monde | Ce que le bot conserve à votre sujet et comment le supprimer. |
+| `/delete` | tout le monde | Supprimez vos données et quittez l'événement actuel, après confirmation. Les valeurs que vous avez signalées restent, sans votre nom. Vous ne pourrez plus utiliser le bot pendant 24 heures. |
 
 Chaque joueur voit les messages du bot dans sa propre langue, définie une
 fois avec `/language` et mémorisée par la suite.

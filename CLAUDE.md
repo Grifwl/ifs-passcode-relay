@@ -232,6 +232,8 @@ is ever supplied.
   before confirming just overwrites it; confirming or cancelling
   deletes it.
 
+- **`deleted_users`** — who deleted their data in the last 24 hours (see
+  "Personal data"). `user_id` (PK), `blocked_until` (Unix seconds).
 - **`daily_usage`** — D1 rows read and written by the bot per UTC day
   (see "Database usage").
   `day` (PK, `YYYY-MM-DD`), `rows_read`, `rows_written`, `alerted`.
@@ -912,6 +914,8 @@ word too.
 | `/promote <user>` | administrator | Hand the administrator role to another participant, who must already be in the event; marks them trusted the same way `/newevent` does for its own administrator. |
 | `/claim` | participant | Try to take over as administrator; only works once the current one has been inactive 30+ minutes, and gives them 5 minutes to accept, decline, or say nothing (see Administrator succession). |
 | `/verify <passcode>` | administrator | The only way to complete and close an event: match a store-confirmed passcode against current candidates to resolve every position at once, then push a **new** message (not an edit) with the final passcode to every participant and freeze the event; reports back instead if no combination matches or more than one does (see "Confirming a store-validated passcode with `/verify`"). |
+| `/privacy` | anyone | Link to the privacy page (see Personal data). |
+| `/delete` | anyone | Delete the caller's data, after confirming, and block them for 24 hours (see Personal data). |
 | `/events` | anyone | List every event the caller has ever been a participant of — current one first, then past ones most-recently-left first — each tagged with whether it's their current one and whether they're its administrator (see `participant_history`). Not the same as who currently holds `admin_user_id`: that field survives a closure untouched, so it can keep naming someone long after they've moved on. |
 
 Letters and word slots are always **displayed uppercase**; input is
@@ -967,6 +971,32 @@ accepted in any case and normalized on the way in.
   page (`src/landing.ts`). None of
   these are optional follow-ups; a behavior change isn't done until all
   of them agree with the code.
+
+## Personal data
+
+- `/privacy` (`src/privacy.ts`) tells users what is stored, who sees it,
+  for how long and how to delete it. Any change to that must update the
+  page in every language, and its date.
+- `/delete` (`db/privacy.ts`) deletes a user after they confirm it. If
+  they administer an active event, succession runs first, as on `/leave`.
+  The reports, trust flags, resolutions and uploads that an event needs
+  move to a random negative user id with no name, so support counts and
+  discarded contributions don't change.
+- **A new table or column that identifies a user must be handled in
+  `deleteUserData`.** `test/bot/privacy.test.ts` looks for traces of the
+  user in every table, so add the new data to its scenario too.
+- **24-hour block**: whoever deletes their data can't use the bot for
+  `DELETION_BLOCK_HOURS`, so nobody can use `/delete` to get rid of a
+  `troll` flag and rejoin the same event, or any other that Saturday.
+  `/delete` says so before asking to confirm. `getOrCreateUser` throws
+  `DeletedUserError` instead of creating them, and `bot.ts` replies with
+  the hours left. Every handler must therefore go through `ensureUser`.
+- The block keeps only the Telegram id and when it ends, in
+  `deleted_users`. Never add anything there that links it to the
+  anonymous user, not even a matching timestamp. An hourly cron trigger
+  deletes the expired rows.
+- After that, they are a new user: trust flags and the daily upload count
+  start from scratch.
 
 ## Trademark notice
 

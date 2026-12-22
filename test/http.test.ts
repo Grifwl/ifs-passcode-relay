@@ -1,7 +1,7 @@
 import { env } from "cloudflare:test";
 import { describe, expect, it } from "vitest";
 import { t } from "../src/i18n/index.js";
-import app from "../src/index.js";
+import { app } from "../src/index.js";
 
 /** Rows recorded in `daily_usage` so far. */
 const usageRows = async () => (await env.DB.prepare("SELECT * FROM daily_usage").all()).results;
@@ -19,6 +19,22 @@ describe("unofficial notice", () => {
     const html = (await (await app.request(`/?lang=${lang}`, {}, env)).text()).replaceAll("&#39;", "'");
     expect(html).toContain(t(lang, "notice.unofficial"));
     expect(html).toContain(t(lang, "notice.trademark"));
+  });
+});
+
+describe("privacy page", () => {
+  it("exists in every language and is linked from the landing page", async () => {
+    const titles = new Set<string>();
+    for (const lang of ["en", "ca", "es", "fr", "gl", "eu", "pt", "it", "de"]) {
+      const html = await (await app.request(`/privacy?lang=${lang}`, {}, env)).text();
+      expect(html).toContain(`<html lang="${lang}"`);
+      expect(html).toContain("<code>/delete</code>");
+      expect(html).toMatch(/<strong>[^<]*24/);
+      expect(html.match(/<h2>/g)).toHaveLength(7);
+      titles.add(/<h2>(.*?)<\/h2>/.exec(html)![1]!);
+      expect(await (await app.request(`/?lang=${lang}`, {}, env)).text()).toContain(`href="/privacy?lang=${lang}"`);
+    }
+    expect(titles.size).toBe(9);
   });
 });
 

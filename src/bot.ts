@@ -20,7 +20,9 @@ import { handleEvents } from "./handlers/events.js";
 import { handleClaim, handleClaimCallback } from "./handlers/claim.js";
 import { handlePhoto, handlePhotosCallback, handlePhotoSheet } from "./handlers/photos.js";
 import { batchingDatabase } from "./db/batching.js";
+import { handleDelete, handleDeleteCallback, handlePrivacy } from "./handlers/privacy.js";
 import { touchParticipantActivity } from "./db/participants.js";
+import { DeletedUserError } from "./domain/deletedUser.js";
 import { botInfoFromToken } from "./domain/botInfo.js";
 import { resolveLanguage, t } from "./i18n/index.js";
 
@@ -50,6 +52,12 @@ export function createBot(workerEnv: Env): Bot {
     try {
       await next();
     } catch (err) {
+      // Not a failure: they deleted their data and can't come back yet.
+      if (err instanceof DeletedUserError) {
+        if (ctx.callbackQuery) await ctx.answerCallbackQuery();
+        await ctx.reply(t(resolveLanguage(ctx.from?.language_code), "delete.blocked", { hours: err.hoursLeft }));
+        return;
+      }
       if (ctx.chat) {
         try {
           await ctx.reply(t(resolveLanguage(ctx.from?.language_code), "common.genericError"));
@@ -92,6 +100,8 @@ export function createBot(workerEnv: Env): Bot {
   bot.command("events", (ctx) => handleEvents(ctx, env));
   bot.command("claim", (ctx) => handleClaim(ctx, env));
   bot.command("photo", (ctx) => handlePhoto(ctx, env));
+  bot.command("privacy", (ctx) => handlePrivacy(ctx, env));
+  bot.command("delete", (ctx) => handleDelete(ctx, env));
 
   // Plain-text "<position> <value>" submissions, for players who'd
   // rather not type /submit every time. Registered after every
@@ -111,6 +121,7 @@ export function createBot(workerEnv: Env): Bot {
     if (data.startsWith("resolve:") || data.startsWith("resolveall:")) return handleResolveCallback(ctx, env);
     if (data.startsWith("claimresolve:")) return handleClaimCallback(ctx, env);
     if (data.startsWith("photos:")) return handlePhotosCallback(ctx, env);
+    if (data.startsWith("delete:")) return handleDeleteCallback(ctx, env);
     return ctx.answerCallbackQuery();
   });
 

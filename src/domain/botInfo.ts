@@ -9,6 +9,9 @@ import type { UserFromGetMe } from "grammy/types";
 export const BOT_USERNAME = "@ifs_relay_bot";
 export const BOT_URL = "https://t.me/ifs_relay_bot";
 
+/** Where the landing and privacy pages are served, for messages that link to them. */
+export const SITE_URL = "https://ifspasscoderelay.grifwl.blue";
+
 /**
  * The bot's own account, as Telegram's `getMe` would describe it. A bot
  * token always starts with the bot's user id.

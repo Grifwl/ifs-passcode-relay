@@ -169,6 +169,8 @@ administrator can share the whole image instead.
 | `/claim` | participant | Try to take over as administrator if the current one has gone quiet for 30+ minutes; they get 5 minutes to accept, decline, or not respond before it goes through. |
 | `/verify <passcode>` | event administrator | The only way to close an event: paste a passcode confirmed correct at the game's redeem screen; resolves every position from it at once, freezes the event and announces the final passcode to everyone. |
 | `/events` | anyone | List every event you've been part of, current or past. |
+| `/privacy` | anyone | What the bot stores about you, and how to delete it. |
+| `/delete` | anyone | Delete your data and leave your current event, after confirming. The values you reported stay, without your name. You can't use the bot again for 24 hours. |
 
 Every player sees the bot's messages in their own language, set once with
 `/language` and remembered from then on.
