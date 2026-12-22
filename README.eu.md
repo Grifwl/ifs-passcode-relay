@@ -320,6 +320,20 @@ duzunean berriro kontsultatzeko eguneratze-botoi eskuzko batekin.
 2. Garapen lokalerako, gehitu bi balio berdinak `.dev.vars`-i
    `ADMIN_DASHBOARD_PASSWORD=...` eta `ADMIN_SESSION_SECRET=...` gisa.
 
+### 7. Jaso abisu bat datu-basearen mugara iritsi aurretik (aukerakoa)
+
+Cloudflareren doako planak mugatu egiten du egunean datu-basearen zenbat
+errenkada irakur eta idatz daitezkeen. Muga gaindituz gero, bota
+guztientzat gelditzen da 00:00 UTC arte. %50era iristean Telegram bidez
+abisatu zaitzake, ordainpeko planera pasatzeko denborarekin.
+
+1. Bidali `/start` zure botari, zuri idatzi ahal izateko.
+2. Bilatu zure Telegram erabiltzaile-ida, adibidez `/admin` paneleko
+   `users` taulan, eta argitaratu `wrangler secret put
+   OPERATOR_CHAT_ID` erabiliz.
+
+Eguneko guztizkoak paneleko `daily_usage` taulan ere badaude.
+
 ## Lizentzia
 
 MIT.

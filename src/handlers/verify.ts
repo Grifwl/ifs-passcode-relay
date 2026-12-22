@@ -3,13 +3,13 @@ import type { Env } from "../env.js";
 import type { SupportedLanguage } from "../i18n/index.js";
 import { ensureUser } from "../session.js";
 import { t } from "../i18n/index.js";
-import { getParticipant, listParticipants } from "../db/participants.js";
+import { getParticipant } from "../db/participants.js";
 import { getEventById, closeEvent } from "../db/events.js";
-import { getCandidates, getEventTrustMap, getResolutions, setResolution } from "../db/passcode.js";
-import { getUser } from "../db/users.js";
+import { getCandidates, getResolutions, setResolution } from "../db/passcode.js";
 import { parsePattern } from "../domain/pattern.js";
 import { buildSlotStates, buildCombinations, getUnresolvedPositions, matchPasscode } from "../domain/passcode.js";
 import { escapeHtml } from "../domain/html.js";
+import { forEachRecipient } from "../services/broadcast.js";
 import type { IfsEvent } from "../domain/types.js";
 
 /**
@@ -47,17 +47,10 @@ async function closeVerifiedEvent(
 
   await closeEvent(env.DB, event.id);
 
-  const [participants, trustMap] = await Promise.all([
-    listParticipants(env.DB, event.id),
-    getEventTrustMap(env.DB, event.id),
-  ]);
-  for (const p of participants) {
-    if (trustMap.get(p.userId) === "troll") continue;
-    const participantUser = await getUser(env.DB, p.userId);
-    const participantLang = participantUser?.language ?? "en";
+  await forEachRecipient(env.DB, event, async (participant, participantLang) => {
     const text = `${escapeHtml(t(participantLang, "verify.finalMessage", { name: event.name }))}\n<code>${escapeHtml(finalPasscode)}</code>`;
-    await ctx.api.sendMessage(p.chatId, text, { parse_mode: "HTML" });
-  }
+    await ctx.api.sendMessage(participant.chatId, text, { parse_mode: "HTML" });
+  });
 
   await ctx.reply(t(lang, "verify.closed"));
 }

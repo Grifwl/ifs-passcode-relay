@@ -8,9 +8,8 @@ import { defineConfig } from "vitest/config";
  * The bindings are declared here instead of being read from
  * `wrangler.toml`, because that would also load `.dev.vars`, and with it
  * the real bot token. `outboundService` answers every network request
- * locally for the same reason: no test can ever reach Telegram. The only
- * request it accepts is `getMe`, which grammY sends on every webhook call
- * before it even checks the secret token.
+ * locally with an error for the same reason: no test can ever reach
+ * Telegram.
  */
 export default defineConfig({
   plugins: [
@@ -26,10 +25,7 @@ export default defineConfig({
           ADMIN_SESSION_SECRET: "test-session-secret",
           TEST_MIGRATIONS: await readD1Migrations("./migrations"),
         },
-        outboundService: (request: { url: string }) =>
-          request.url.endsWith("/getMe")
-            ? Response.json({ ok: true, result: { id: 1, is_bot: true, first_name: "Relay", username: "ifs_relay_bot" } })
-            : new Response("Network access is disabled in tests", { status: 503 }),
+        outboundService: () => new Response("Network access is disabled in tests", { status: 503 }),
       },
     })),
   ],

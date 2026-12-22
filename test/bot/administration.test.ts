@@ -107,6 +107,14 @@ describe("/verify", () => {
     expect(messagesTo(calls, carla)).toEqual([]);
   });
 
+  it("reaches everyone else when a participant has blocked the bot", async () => {
+    await reportConflicts();
+    telegram.blockedBy.add(biel.id);
+    const calls = await telegram.send(anna, "/verify A1GLYPH");
+    expect(messagesTo(calls, carla)).toEqual([expect.stringContaining("<code>A1GLYPH</code>")]);
+    expect(messagesTo(calls, anna).at(-1)).toContain("Event closed");
+  });
+
   it("changes nothing when the passcode does not match", async () => {
     await reportConflicts();
     await telegram.send(anna, "/verify C1GLYPH");

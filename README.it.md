@@ -325,6 +325,21 @@ interrogare di nuovo su richiesta.
    `.dev.vars` come `ADMIN_DASHBOARD_PASSWORD=...` e
    `ADMIN_SESSION_SECRET=...`.
 
+### 7. Ricevere un avviso prima del limite del database (facoltativo)
+
+Il piano gratuito di Cloudflare limita quante righe del database si
+possono leggere e scrivere ogni giorno. Oltre il limite, il bot smette di
+funzionare per tutti fino alle 00:00 UTC. Può avvisarti su Telegram
+quando arriva al 50%, in tempo per passare al piano a pagamento.
+
+1. Invia `/start` al tuo bot, così potrà scriverti.
+2. Trova il tuo id utente di Telegram, per esempio nella tabella `users`
+   della dashboard `/admin`, e pubblicalo con `wrangler secret put
+   OPERATOR_CHAT_ID`.
+
+I totali giornalieri sono anche nella tabella `daily_usage` della
+dashboard.
+
 ## Licenza
 
 MIT.

@@ -2,6 +2,9 @@ import { env } from "cloudflare:test";
 import { describe, expect, it } from "vitest";
 import app from "../src/index.js";
 
+/** Rows recorded in `daily_usage` so far. */
+const usageRows = async () => (await env.DB.prepare("SELECT * FROM daily_usage").all()).results;
+
 describe("landing page", () => {
   it("follows the browser language unless ?lang= overrides it", async () => {
     const headers = { "Accept-Language": "ca-ES,ca;q=0.9" };
@@ -14,6 +17,21 @@ describe("webhook", () => {
   it("rejects requests without the secret token", async () => {
     const response = await app.request("/telegram/webhook", { method: "POST", body: "{}" }, env);
     expect(response.status).toBe(401);
+    expect(await usageRows()).toEqual([]);
+  });
+
+  it("records the database usage of an accepted update", async () => {
+    const response = await app.request(
+      "/telegram/webhook",
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Telegram-Bot-Api-Secret-Token": "test-webhook-secret" },
+        body: JSON.stringify({ update_id: 1, message: { message_id: 1, date: 0, chat: { id: 1, type: "private" }, from: { id: 1, first_name: "Anna", is_bot: false }, photo: [] } }),
+      },
+      env
+    );
+    expect(response.status).toBe(200);
+    expect(await usageRows()).toHaveLength(1);
   });
 });
 
