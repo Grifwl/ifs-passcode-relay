@@ -20,7 +20,8 @@ codebase, and any conversation about the project must keep them distinct:
   position from what agents report (see "Passcode pattern" below). This
   is what `/verify` matches against, what `/status` renders, and
   what the final message contains. Always call this the **passcode** —
-  untranslated, in every language (see Internationalization) — never
+  untranslated, in every language except Basque, which uses "pasakode"
+  (see Internationalization) — never
   "the code" / "el codi" / "el código" / "le code".
 - **join code** — `events.code`, the short, random string (e.g.
   `7KPQ2M`) an event is created with, used only with `/join <code>`,
