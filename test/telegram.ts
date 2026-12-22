@@ -61,7 +61,7 @@ export class FakeTelegram {
     if (method === "sendMessage" || method === "sendDocument") return { message_id: this.nextMessageId++ };
     if (method === "sendPhoto") return photo();
     if (method === "sendMediaGroup") return payload.media.map(photo);
-    if (method === "getFile") return { file_id: payload.file_id, file_path: "sheet" };
+    if (method === "getFile") return { file_id: payload.file_id, file_path: payload.file_id };
     return true;
   }
 

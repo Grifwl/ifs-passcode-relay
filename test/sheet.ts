@@ -52,10 +52,17 @@ export async function encodePng({ width, height, data }: RgbImage): Promise<Uint
 
 /**
  * Stands in for Cloudflare Images, for a 2400-pixel-wide sheet with
- * `photos` photos in rows of four. Records every transformation asked for.
+ * `photos` photos in rows of four. Records every transformation asked for,
+ * and the size of the image each one was given. Compressing an image
+ * without transforming it always results in 10 bytes.
  */
-export function fakeImages(photos: number): { binding: ImagesBinding; transforms: ImageTransform[] } {
+export function fakeImages(photos: number): {
+  binding: ImagesBinding;
+  transforms: ImageTransform[];
+  inputSizes: number[];
+} {
   const transforms: ImageTransform[] = [];
+  const inputSizes: number[] = [];
   const rects = Array.from({ length: photos }, (_, i) => ({
     left: 10 + (i % 4) * 55,
     top: 20 + Math.floor(i / 4) * 60,
@@ -64,11 +71,15 @@ export function fakeImages(photos: number): { binding: ImagesBinding; transforms
   }));
   const binding = {
     info: async () => ({ format: "image/png", fileSize: 5, width: 2400, height: 3000 }),
-    input: () => ({
+    input: (stream: ReadableStream) => ({
+      output: async () => {
+        inputSizes.push((await new Response(stream).arrayBuffer()).byteLength);
+        return { response: () => new Response(new Uint8Array(10)) };
+      },
       transform: (transform: ImageTransform) => {
         transforms.push(transform);
         return {
-          output: async () => ({
+          output: async () => (inputSizes.push((await new Response(stream).arrayBuffer()).byteLength), {
             response: () =>
               new Response(
                 new ReadableStream({
@@ -83,5 +94,5 @@ export function fakeImages(photos: number): { binding: ImagesBinding; transforms
       },
     }),
   };
-  return { binding: binding as unknown as ImagesBinding, transforms };
+  return { binding: binding as unknown as ImagesBinding, transforms, inputSizes };
 }

@@ -20,6 +20,11 @@ const MIN_WIDTH_SHARE = 0.08;
 const MIN_HEIGHT_SHARE = 0.04;
 /** How far apart, as a share of the sheet, two edges can be and still belong to the same row or column. */
 const ALIGNMENT_SHARE = 0.03;
+/**
+ * The tallest gap, as a share of the sheet's height, between two pieces of
+ * one photo. Different photos are further apart, with a label in between.
+ */
+const MAX_SPLIT_SHARE = 0.015;
 
 /** A rectangle as inclusive edges, which is easier to grow and compare. */
 interface Box {
@@ -40,9 +45,12 @@ interface Box {
  */
 export function detectPhotos(image: RgbImage): Rectangle[] {
   const { width, height } = image;
-  const photos = mergeOverlapping(findGroups(image)).filter(
+  const large = mergeOverlapping(findGroups(image)).filter(
     (b) => b.x1 - b.x0 + 1 >= width * MIN_WIDTH_SHARE && b.y1 - b.y0 + 1 >= height * MIN_HEIGHT_SHARE
   );
+  // A white band across a photo, such as a wall, splits it in two. Only
+  // done once the labels are gone, since they are just as close.
+  const photos = mergeOverlapping(large, height * MAX_SPLIT_SHARE);
 
   // Photos in a row hang from the same line, and photos in a column share
   // their sides. Restoring that recovers the edges of a photo with, for
@@ -95,16 +103,22 @@ function findGroups({ width, height, data }: RgbImage): Box[] {
   return boxes;
 }
 
-/** Joins boxes that overlap: pieces of one photo separated by white areas inside it. */
-function mergeOverlapping(boxes: Box[]): Box[] {
+/**
+ * Joins boxes that overlap: pieces of one photo separated by white areas
+ * inside it. Boxes one above the other are also joined if the empty rows
+ * between them are at most `maxGap`.
+ */
+function mergeOverlapping(boxes: Box[], maxGap = 0): Box[] {
   const merged: Box[] = [];
+  // Edges are inclusive, so boxes with no empty rows between them are 1 apart.
+  const reach = maxGap > 0 ? maxGap + 1 : 0;
   for (const box of boxes) {
     let current = box;
     // Growing the box can make it reach others already checked, so search
     // again after every merge.
     for (;;) {
       const i = merged.findIndex(
-        (m) => m.x0 <= current.x1 && current.x0 <= m.x1 && m.y0 <= current.y1 && current.y0 <= m.y1
+        (m) => m.x0 <= current.x1 && current.x0 <= m.x1 && m.y0 - current.y1 <= reach && current.y0 - m.y1 <= reach
       );
       if (i === -1) break;
       const [other] = merged.splice(i, 1);
