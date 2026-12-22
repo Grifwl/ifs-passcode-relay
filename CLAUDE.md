@@ -279,6 +279,9 @@ not into the bot's own logic.
 IFS organizers publish one large image (the **sheet**) with a numbered
 photo of each portal. The event's administrator sends it to the bot, as a
 photo or an image file, and the bot cuts it into one photo per position.
+Only the organizers have the original; anyone else forwards the message
+from the event's Telegram group, so an image already compressed by
+Telegram, possibly with a caption, is the usual case.
 
 - **Finding the photos** (`domain/photoDetection.ts`): the page is white
   and the photos sit in a grid, so no AI is involved. Touching non-white

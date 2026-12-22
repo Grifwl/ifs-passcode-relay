@@ -134,9 +134,10 @@ screenshot in una chat di gruppo.
 ### Foto dei portali
 
 Chi organizza l'IFS di solito pubblica un'unica immagine grande con una
-foto numerata di ogni portale. Chi amministra l'evento può inviarla al
-bot, meglio come file per non perdere qualità. Il bot la ritaglia, gli
-mostra le foto e, una volta confermate, le condivide:
+foto numerata di ogni portale. Chi amministra l'evento può inoltrare al
+bot il messaggio che la contiene, o inviare l'originale come file se ce
+l'ha. Il bot la ritaglia, gli mostra le foto e, una volta confermate, le
+condivide:
 
 - Ognuno riceve la prima foto che gli serve, anche chi si unisce più tardi.
 - Dopo ogni segnalazione, il bot invia la foto della posizione successiva

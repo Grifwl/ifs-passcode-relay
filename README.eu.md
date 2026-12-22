@@ -132,9 +132,9 @@ ahala — talde-txat batean eskuz pantaila-argazkiak bildu beharrik gabe.
 ### Portalen argazkiak
 
 Antolatzaileek irudi handi bakarra argitaratu ohi dute, portal bakoitzaren
-argazki zenbakitu batekin. Ekitaldiaren administratzaileak irudi hori
-botari bidal diezaioke, hobe fitxategi gisa kalitaterik gal ez dezan.
-Botak moztu, argazkiak erakutsi eta, berretsi ondoren, partekatu egiten
+argazki zenbakitu batekin. Ekitaldiaren administratzaileak irudi hori duen
+mezua birbidal diezaioke botari, edo jatorrizkoa fitxategi gisa bidali,
+baldin badu. Botak moztu, argazkiak erakutsi eta, berretsi ondoren, partekatu egiten
 ditu:
 
 - Guztiek behar duten lehen argazkia jasotzen dute, baita geroago batzen
