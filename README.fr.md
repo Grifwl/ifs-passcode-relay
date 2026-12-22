@@ -138,9 +138,9 @@ dans un groupe de discussion.
 
 Les organisateurs publient en général une seule grande image avec une
 photo numérotée de chaque portail. L'administrateur de l'événement peut
-l'envoyer au bot, de préférence comme fichier pour garder sa qualité. Le
-bot la découpe, lui montre les photos et, une fois confirmées, les
-partage :
+transférer au bot le message qui la contient, ou envoyer l'original comme
+fichier s'il l'a. Le bot la découpe, lui montre les photos et, une fois
+confirmées, les partage :
 
 - Chacun reçoit la première photo dont il a besoin, y compris ceux qui
   rejoignent l'événement plus tard.

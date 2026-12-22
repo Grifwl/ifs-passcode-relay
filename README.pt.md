@@ -130,9 +130,9 @@ manualmente em um grupo de chat.
 ### Fotos dos portais
 
 Quem organiza o IFS costuma publicar uma única imagem grande com uma foto
-numerada de cada portal. Quem administra o evento pode enviar essa imagem
-ao bot, de preferência como arquivo para não perder qualidade. O bot a
-recorta, mostra as fotos e, depois da confirmação, as compartilha:
+numerada de cada portal. Quem administra o evento pode encaminhar ao bot a
+mensagem com essa imagem, ou enviar o original como arquivo, se o tiver. O
+bot a recorta, mostra as fotos e, depois da confirmação, as compartilha:
 
 - Todos recebem a primeira foto de que precisam, inclusive quem entra mais
   tarde.
