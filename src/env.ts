@@ -4,6 +4,8 @@
  */
 export interface Env {
   DB: D1Database;
+  /** Cloudflare Images, used to cut up the image with the portal photos (see src/services/photoSheet.ts). */
+  IMAGES: ImagesBinding;
   BOT_TOKEN: string;
   TELEGRAM_WEBHOOK_SECRET: string;
   /** Login password for the private, read-only admin dashboard at /admin. */

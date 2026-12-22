@@ -256,6 +256,42 @@ until 00:00 UTC, so an event in progress would simply stop.
   `common.genericError` (see `bot.ts`), so a report that couldn't be
   saved never goes unnoticed.
 
+## Portal photos
+
+IFS organizers publish one large image (the **sheet**) with a numbered
+photo of each portal. The event's administrator sends it to the bot, as a
+photo or an image file, and the bot cuts it into one photo per position.
+
+- **Finding the photos** (`domain/photoDetection.ts`): the page is white
+  and the photos sit in a grid, so no AI is involved. Touching non-white
+  pixels are grouped, groups too small to be a photo (the labels) are
+  dropped, and the rest are aligned by row and column. Reading order is
+  position order.
+- **Free-plan limits**: a request has 10 ms of CPU, far too little to
+  decode the sheet. Cloudflare Images (`IMAGES` binding) scales it down
+  to a 240-pixel PNG, which the Worker decodes and searches, and then cuts
+  the original (`services/photoSheet.ts`). Each sheet uses one
+  transformation per photo plus one, out of 5,000 free ones a month. Since
+  the bot is public, uploads are limited per event and per user
+  (`domain/photos.ts`).
+- **Nothing is shared before the administrator confirms** the photos they
+  are shown. If the count doesn't match the pattern, or the image can't be
+  processed, they are offered to share it whole. A later upload replaces
+  an earlier one.
+- **Storage**: `photo_uploads` (one row per sheet, with its `status`:
+  `pending`, `cut`, `whole` or `discarded`) and `portal_photos` (one
+  Telegram `file_id` per position). The images themselves stay on
+  Telegram. A `file_id` only works for the bot that received it.
+- **Who gets what**: on confirming, everyone gets the first photo they
+  haven't reported; so does anyone joining later. They don't get all of
+  them, since the event's own channel already has the sheet. After a
+  *first* report at a position (never a correction, repetition or
+  removal), its author gets the photo of the next position they haven't
+  reported, wrapping around to earlier ones at the end
+  (`nextPhotoPosition`). Reporting 3 and then 2 sends photo 4.
+- Sending the next photo must never make the report itself look failed:
+  `sendNextPhoto` logs its errors and carries on.
+
 ## Conflict handling
 
 Submissions are **never overwritten**: if two agents report different
@@ -840,6 +876,8 @@ word too.
 | `/current` | anyone | Show the current event: its name, join code, pattern, participant count and current administrator (`@username`, or a placeholder if they have none set — plus a marker if that's you). |
 | `<position> <value>` or `/submit <position> <value>` | participant | Report a slot's value; may trigger a Sí/No confirmation (see Conflict handling). |
 | `<position>` alone or `/submit <position>` (no value) | participant | Remove your own report at that position, if any; no confirmation, the response names the value removed. |
+| `/photo [<position>]` | participant | Send the photo of a position again, or all of them (see Portal photos). |
+| *(an image)* | administrator | Sent as a photo or an image file: cut it into portal photos and, once confirmed, share them. |
 | `/status` | participant | On-demand snapshot (progress + variant passcode blocks/conflicts); also relocates the live-update target to this new message. |
 | `/resolve <position> [<value \| @user>]` | administrator | Fix the canonical value for a position, optionally by pointing at who reported it; with no value, lists current candidates as tap-to-resolve buttons. |
 | `/resolve` (no arguments) | administrator | Walk through every position still in disagreement, one at a time, resolving each via its buttons before moving to the next; once none are left, points the administrator at `/verify` — full consensus alone never closes the event. |

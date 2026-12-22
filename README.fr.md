@@ -134,6 +134,25 @@ dans un groupe de discussion.
    participants — pas seulement une modification — pour que personne ne
    le rate même sans avoir suivi activement.
 
+### Photos des portails
+
+Les organisateurs publient en général une seule grande image avec une
+photo numérotée de chaque portail. L'administrateur de l'événement peut
+l'envoyer au bot, de préférence comme fichier pour garder sa qualité. Le
+bot la découpe, lui montre les photos et, une fois confirmées, les
+partage :
+
+- Chacun reçoit la première photo dont il a besoin, y compris ceux qui
+  rejoignent l'événement plus tard.
+- Après chaque signalement, le bot envoie la photo de la position suivante
+  que cette personne n'a pas encore signalée. Corriger ou supprimer un
+  signalement n'en envoie aucune.
+- `/photo 5` renvoie la photo de la position 5, et `/photo` les envoie
+  toutes.
+
+Si le nombre de photos trouvées ne correspond pas aux positions du
+passcode, l'administrateur peut partager l'image entière.
+
 ### Référence des commandes
 
 | Commande | Qui peut l'utiliser | Ce qu'elle fait |
@@ -148,6 +167,7 @@ dans un groupe de discussion.
 | `<position> <valeur>` (ou `/submit <position> <valeur>`) | participant | Signale la valeur trouvée à une position. |
 | `<position>` seule (ou `/submit <position>`) | participant | Supprime votre propre signalement à cette position, s'il existe. |
 | `/status` | participant | Affiche l'état actuel du passcode à la demande ; déplace aussi les prochaines mises à jour en direct vers ce nouveau message, au cas où le précédent aurait trop remonté dans la conversation. |
+| `/photo [position]` | participant | Recevoir à nouveau la photo d'une position, ou toutes sans position. |
 | `/resolve <position> [<valeur \| @utilisateur>]` | administrateur de l'événement | Choisit la valeur correcte en cas de désaccord ; sans valeur, liste les valeurs signalées (avec la répartition des soutiens fiables) sous forme de boutons à résoudre. |
 | `/resolve` (sans argument) | administrateur de l'événement | Parcourt toutes les positions encore en désaccord, une par une ; une fois qu'il n'en reste plus, renvoie vers `/verify` — le consensus seul ne clôture jamais l'événement. |
 | `/unresolve <position>` | administrateur de l'événement | Rouvre une position résolue. |

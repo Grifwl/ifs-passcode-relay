@@ -26,6 +26,11 @@ export const EVENT_TABLES: TableDef[] = [
   { name: "passcode_candidates", sql: "SELECT * FROM passcode_candidates WHERE event_id = ? ORDER BY position, value" },
   { name: "passcode_resolutions", sql: "SELECT * FROM passcode_resolutions WHERE event_id = ? ORDER BY position" },
   { name: "event_trust", sql: "SELECT * FROM event_trust WHERE event_id = ? ORDER BY user_id" },
+  { name: "photo_uploads", sql: "SELECT * FROM photo_uploads WHERE event_id = ? ORDER BY id" },
+  {
+    name: "portal_photos",
+    sql: "SELECT p.* FROM portal_photos p JOIN photo_uploads u ON u.id = p.upload_id WHERE u.event_id = ? ORDER BY p.upload_id, p.position",
+  },
   { name: "admin_claims", sql: "SELECT * FROM admin_claims WHERE event_id = ?" },
   { name: "admin_claim_candidates", sql: "SELECT * FROM admin_claim_candidates WHERE event_id = ? ORDER BY user_id" },
 ];

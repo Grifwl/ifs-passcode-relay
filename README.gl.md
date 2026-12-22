@@ -121,6 +121,23 @@ que recompilar capturas de pantalla manualmente nun grupo de chat.
    para que a ninguén se lle escape aínda que non o estivese seguindo
    activamente.
 
+### Fotos dos portais
+
+Quen organiza o IFS adoita publicar unha soa imaxe grande cunha foto
+numerada de cada portal. Quen administra o evento pode enviar esa imaxe
+ao bot, mellor como ficheiro para que non perda calidade. O bot
+recórtaa, amósalle as fotos e, cando as confirma, compárteas:
+
+- Todos reciben a primeira foto que necesitan, tamén quen se une máis
+  tarde.
+- Despois de cada reporte, o bot envía a foto da seguinte posición que esa
+  persoa aínda non reportou. Corrixir ou eliminar un reporte non envía
+  ningunha.
+- `/photo 5` volve enviar a foto da posición 5, e `/photo` envíaas todas.
+
+Se o número de fotos atopadas non coincide coas posicións do passcode,
+quen administra o evento pode compartir a imaxe enteira.
+
 ### Referencia de comandos
 
 | Comando | Quen o pode usar | Que fai |
@@ -135,6 +152,7 @@ que recompilar capturas de pantalla manualmente nun grupo de chat.
 | `<posición> <valor>` (ou `/submit <posición> <valor>`) | participante | Reporta o valor atopado nunha posición. |
 | `<posición>` soa (ou `/submit <posición>`) | participante | Elimina o teu propio reporte nesa posición, se existe. |
 | `/status` | participante | Mostra o estado actual do passcode cando queiras; ademais traslada as próximas actualizacións en directo a esta nova mensaxe, por se a anterior quedou moi arriba na conversa. |
+| `/photo [posición]` | participante | Volve recibir a foto dunha posición, ou todas se non indicas ningunha. |
 | `/resolve <posición> [<valor \| @usuario>]` | administrador do evento | Escolle o valor correcto cando hai discrepancia; sen valor, lista os valores reportados (co desglose de apoios de confianza) como botóns para resolver. |
 | `/resolve` (sen argumentos) | administrador do evento | Repasa todas as posicións aínda en discrepancia, unha por unha; cando xa non queda ningunha, remite a `/verify` — o consenso por si só nunca pecha o evento. |
 | `/unresolve <posición>` | administrador do evento | Reabre unha posición resolta. |

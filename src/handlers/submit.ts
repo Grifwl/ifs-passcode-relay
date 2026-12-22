@@ -17,6 +17,7 @@ import { parsePattern, valueMatchesSlotType, normalizeValue } from "../domain/pa
 import { parseSubmissionText } from "../domain/submitParser.js";
 import { formatDisplayName } from "../domain/displayName.js";
 import { broadcastPasscodeUpdate } from "../services/broadcast.js";
+import { sendNextPhoto } from "../services/photos.js";
 import type { IfsEvent } from "../domain/types.js";
 
 const CALLBACK_CANCEL = "submit:cancel";
@@ -75,16 +76,19 @@ export async function handleSubmit(ctx: Context, env: Env, rawText: string): Pro
 
   const value = normalizeValue(parsed.value);
   const displayName = formatDisplayName(user.username, ctx.from!.first_name);
+  const recipient = { userId: user.userId, chatId: ctx.chat!.id, lang: user.language };
 
   const resolutions = await getResolutions(env.DB, event.id);
   const resolution = resolutions.find((r) => r.position === parsed.position);
   if (resolution) {
+    const previous = await getOwnReport(env.DB, event.id, parsed.position, user.userId);
     // Still replaces the user's own previous report, as at any other
     // position: otherwise /unresolve would bring back both values as if
     // two different people disagreed.
     await deleteOwnReports(env.DB, event.id, parsed.position, user.userId);
     await insertReport(env.DB, { eventId: event.id, position: parsed.position, value, userId: user.userId, displayName });
     await ctx.reply(t(user.language, "submit.positionResolvedNotice", { position: parsed.position, value: resolution.value }));
+    if (!previous) await sendNextPhoto(ctx.api, env.DB, event, recipient, parsed.position);
     return;
   }
 
@@ -132,6 +136,8 @@ export async function handleSubmit(ctx: Context, env: Env, rawText: string): Pro
       ? t(user.language, "submit.selfCorrected", { position: parsed.position, value, previous: own.value })
       : t(user.language, "submit.recorded", { position: parsed.position, value })
   );
+  // Only a first report moves on to the next portal, not a correction.
+  if (!own) await sendNextPhoto(ctx.api, env.DB, event, recipient, parsed.position);
 }
 
 /**
@@ -198,4 +204,8 @@ export async function handleSubmitCallback(ctx: Context, env: Env): Promise<void
       ? t(user.language, "submit.selfCorrected", { position, value, previous: own.value })
       : t(user.language, "submit.recorded", { position, value })
   );
+  if (!own && ctx.chat) {
+    const recipient = { userId: user.userId, chatId: ctx.chat.id, lang: user.language };
+    await sendNextPhoto(ctx.api, env.DB, event, recipient, position);
+  }
 }
