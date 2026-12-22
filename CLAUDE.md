@@ -232,6 +232,30 @@ is ever supplied.
   before confirming just overwrites it; confirming or cancelling
   deletes it.
 
+- **`daily_usage`** — D1 rows read and written by the bot per UTC day
+  (see "Database usage").
+  `day` (PK, `YYYY-MM-DD`), `rows_read`, `rows_written`, `alerted`.
+
+### Database usage
+
+D1's free plan allows 5 million rows read and 100,000 written per UTC
+day, shared by every event in the world. Past that, every query fails
+until 00:00 UTC, so an event in progress would simply stop.
+
+- **Never read event state inside a loop over participants.** The
+  passcode is the same for everyone: `broadcastPasscodeUpdate` loads it
+  once and renders it once per language. `test/bot/database.test.ts`
+  guards this.
+- `trackUsage` (`src/services/usage.ts`) wraps `env.DB` for the webhook
+  and `/admin` routes, counts the rows each request uses and adds them
+  to `daily_usage`. A new route that uses the database needs it too.
+- The first time in a day that either total reaches 50% of its limit, the
+  chat in the optional `OPERATOR_CHAT_ID` secret gets a message, in time
+  to upgrade the Cloudflare plan.
+- An error while handling an update is answered with
+  `common.genericError` (see `bot.ts`), so a report that couldn't be
+  saved never goes unnoticed.
+
 ## Conflict handling
 
 Submissions are **never overwritten**: if two agents report different
@@ -728,6 +752,10 @@ edits *that* message from then on. The old message is left as it was
 status message — it doesn't just show the state, it relocates where
 future updates land.
 
+Deliveries to a whole event go through `forEachRecipient`
+(`services/broadcast.ts`), which skips trolls and carries on when a
+single delivery fails, e.g. because that participant blocked the bot.
+
 ## Internationalization
 
 Every user has an independent, persistent language preference
@@ -851,6 +879,13 @@ accepted in any case and normalized on the way in.
   try/catch instead — that's where `handleUpdate()`'s rejection actually
   surfaces — and still return 200 from the catch branch so Telegram
   doesn't retry the same failing update forever.
+- **Tests** live in `test/` and run with `npm test` (Vitest, inside the
+  Workers runtime, on a throwaway D1 database built from the real
+  migrations). Tests under `test/bot/` drive the real bot through
+  `test/telegram.ts`, which replaces only the Telegram API. They never
+  read `.dev.vars` or reach the network. Every behavior change comes
+  with a test, and `npm run typecheck` and `npm test` must both pass;
+  GitHub runs them on every push (`.github/workflows/test.yml`).
 - D1 schema changes go through `wrangler d1 migrations` files under
   `migrations/`, never hand-edited against a live database.
 - `scripts/reset-db.sql` (`npm run db:reset:local` / `:remote`) wipes

@@ -16,6 +16,7 @@ export const GLOBAL_TABLES: TableDef[] = [
   { name: "users", sql: "SELECT * FROM users ORDER BY user_id" },
   { name: "known_words", sql: "SELECT * FROM known_words ORDER BY word" },
   { name: "pending_newevents", sql: "SELECT * FROM pending_newevents ORDER BY user_id" },
+  { name: "daily_usage", sql: "SELECT * FROM daily_usage ORDER BY day DESC LIMIT 60" },
 ];
 
 export const EVENT_TABLES: TableDef[] = [

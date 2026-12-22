@@ -1,3 +1,4 @@
+import type { SupportedLanguage } from "../domain/language.js";
 import type { Participant } from "../domain/types.js";
 
 interface ParticipantRow {
@@ -92,6 +93,22 @@ export async function listParticipants(db: D1Database, eventId: number): Promise
     .bind(eventId)
     .all<ParticipantRow>();
   return results.map(fromRow);
+}
+
+/** Lists every current participant of an event along with their language, in a single query. */
+export async function listParticipantsWithLanguage(
+  db: D1Database,
+  eventId: number
+): Promise<{ participant: Participant; language: SupportedLanguage }[]> {
+  const { results } = await db
+    .prepare(
+      `SELECT p.*, COALESCE(u.language, 'en') AS language
+       FROM participants p LEFT JOIN users u ON u.user_id = p.user_id
+       WHERE p.event_id = ?`
+    )
+    .bind(eventId)
+    .all<ParticipantRow & { language: string }>();
+  return results.map((row) => ({ participant: fromRow(row), language: row.language as SupportedLanguage }));
 }
 
 /**

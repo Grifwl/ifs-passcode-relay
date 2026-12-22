@@ -19,6 +19,8 @@ import { handleVerify } from "./handlers/verify.js";
 import { handleEvents } from "./handlers/events.js";
 import { handleClaim, handleClaimCallback } from "./handlers/claim.js";
 import { touchParticipantActivity } from "./db/participants.js";
+import { botInfoFromToken } from "./domain/botInfo.js";
+import { resolveLanguage, t } from "./i18n/index.js";
 
 /**
  * Builds a fresh Bot instance bound to this request's environment.
@@ -26,7 +28,7 @@ import { touchParticipantActivity } from "./db/participants.js";
  * process to cache it in between invocations anyway.
  */
 export function createBot(env: Env): Bot {
-  const bot = new Bot(env.BOT_TOKEN);
+  const bot = new Bot(env.BOT_TOKEN, { botInfo: botInfoFromToken(env.BOT_TOKEN) });
 
   // No bot.catch() here: it only ever fires for long polling (see
   // bot.handleUpdates in grammY's source) and is silently a no-op for
@@ -35,6 +37,26 @@ export function createBot(env: Env): Bot {
   // BotError.ctx.api never gets dumped raw — lives in src/index.ts's
   // webhook route instead, since that's where handleUpdate()'s
   // rejection actually surfaces.
+
+  // Outermost, so it covers everything below: without a reply, a report
+  // lost to an error looks to its sender just like a slow one. The
+  // language comes from the update itself, since the database may be
+  // exactly what is failing. The error is rethrown for src/index.ts to
+  // log.
+  bot.use(async (ctx, next) => {
+    try {
+      await next();
+    } catch (err) {
+      if (ctx.chat) {
+        try {
+          await ctx.reply(t(resolveLanguage(ctx.from?.language_code), "common.genericError"));
+        } catch {
+          // Telegram may be what is failing; the original error matters more.
+        }
+      }
+      throw err;
+    }
+  });
 
   // Runs for every update — a command, a plain-text report, or a
   // button tap alike — before any routing below, so /claim's

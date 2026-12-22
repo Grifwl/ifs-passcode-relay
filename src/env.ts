@@ -10,4 +10,6 @@ export interface Env {
   ADMIN_DASHBOARD_PASSWORD: string;
   /** Random key used to sign the admin dashboard's session cookie (see src/admin/auth.ts). */
   ADMIN_SESSION_SECRET: string;
+  /** Telegram chat to warn when the daily database usage gets high (see src/services/usage.ts). Optional. */
+  OPERATOR_CHAT_ID?: string;
 }
