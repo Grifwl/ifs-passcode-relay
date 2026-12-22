@@ -1,5 +1,6 @@
 import { env } from "cloudflare:test";
 import { describe, expect, it } from "vitest";
+import { t } from "../src/i18n/index.js";
 import app from "../src/index.js";
 
 /** Rows recorded in `daily_usage` so far. */
@@ -10,6 +11,14 @@ describe("landing page", () => {
     const headers = { "Accept-Language": "ca-ES,ca;q=0.9" };
     expect(await (await app.request("/", { headers }, env)).text()).toContain('<html lang="ca"');
     expect(await (await app.request("/?lang=eu", { headers }, env)).text()).toContain('<html lang="eu"');
+  });
+});
+
+describe("unofficial notice", () => {
+  it.each(["en", "ca", "es", "fr", "gl", "eu", "pt", "it", "de"] as const)("is on the landing page in %s", async (lang) => {
+    const html = (await (await app.request(`/?lang=${lang}`, {}, env)).text()).replaceAll("&#39;", "'");
+    expect(html).toContain(t(lang, "notice.unofficial"));
+    expect(html).toContain(t(lang, "notice.trademark"));
   });
 });
 

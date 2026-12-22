@@ -6,6 +6,10 @@ Un bot de Telegram que permite aos asistentes a un evento
 **Ingress First Saturday (IFS)** construír colaborativamente, en tempo
 real, o passcode canxeable do evento.
 
+*Proxecto de fans non oficial. Ingress é unha marca de Niantic Spatial.
+Este proxecto non está afiliado a Niantic Spatial nin conta co seu
+respaldo.*
+
 **Idiomas:** [English](README.md) · [Català](README.ca.md) · [Castellano](README.es.md) · [Français](README.fr.md) · Galego · [Euskara](README.eu.md) · [Português](README.pt.md) · [Italiano](README.it.md) · [Deutsch](README.de.md)
 
 ## Que é isto?

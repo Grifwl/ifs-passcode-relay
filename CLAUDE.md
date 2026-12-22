@@ -968,6 +968,15 @@ accepted in any case and normalized on the way in.
   these are optional follow-ups; a behavior change isn't done until all
   of them agree with the code.
 
+## Trademark notice
+
+The logo contains the Ingress emblem, which
+[Ingress's fan-site guidelines](https://support.ingress.com/hc/en-us/articles/41140416541851-Brand-and-Fan-site-Guidelines)
+allow only on non-commercial sites that say at once that they are
+unofficial. So the landing page (header and footer), every README and
+`/start` carry the notice (`notice.*` in the translation catalog); keep it,
+and don't add advertising.
+
 ## Status
 
 Deployed and live at `@ifs_relay_bot`, running on the
