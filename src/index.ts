@@ -6,9 +6,10 @@ import { renderLandingPage } from "./landing.js";
 import { renderPrivacyPage } from "./privacy.js";
 import { resolveLanguage, isSupportedLanguage, type SupportedLanguage } from "./domain/language.js";
 import { adminApp } from "./admin/routes.js";
+import { deleteExpiredBlocks } from "./db/privacy.js";
 import { trackUsage } from "./services/usage.js";
 
-const app = new Hono<{ Bindings: Env }>();
+export const app = new Hono<{ Bindings: Env }>();
 
 // Every route that uses the database, so the daily total covers them all.
 app.use("/telegram/webhook", trackUsage);
@@ -60,4 +61,10 @@ app.post("/telegram/webhook", async (c) => {
   }
 });
 
-export default app;
+export default {
+  fetch: app.fetch,
+  /** Runs every hour (see wrangler.toml's [triggers]). */
+  async scheduled(_controller, env) {
+    await deleteExpiredBlocks(env.DB);
+  },
+} satisfies ExportedHandler<Env>;

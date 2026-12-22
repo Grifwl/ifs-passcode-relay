@@ -228,11 +228,12 @@ const en = {
 
   "privacy.link": (p) => `What I store about you, who can see it and how to delete it: ${p.url}`,
   "delete.confirm": () =>
-    "Delete your data? I'll take you out of your current event and delete your account, username, language and history. If you're its administrator, someone else will take over, or it will be closed if nobody can.\n\nThe values you reported stay, without your name. This can't be undone.",
+    "Delete your data? I'll take you out of your current event and delete your account, username, language and history. If you're its administrator, someone else will take over, or it will be closed if nobody can.\n\nThe values you reported stay, without your name. This can't be undone.\n\n⚠️ You won't be able to use me again for 24 hours: you can't rejoin this event or join another one, and you won't receive the passcode. During that time I keep only your Telegram id, to apply the block, and then I delete it too.",
   "delete.confirmYesButton": () => "Yes, delete it",
   "delete.confirmNoButton": () => "Cancel",
   "delete.cancelled": () => "Cancelled — nothing was deleted.",
-  "delete.done": () => "Done: your data has been deleted. If you write to me again, I'll start from scratch.",
+  "delete.done": () => "Done: your data has been deleted. You'll be able to use me again in 24 hours, starting from scratch.",
+  "delete.blocked": (p) => `You deleted your data, so you can't use me for now. You can come back in ${p.hours} h, starting from scratch.`,
 
   "events.none": () => "You haven't participated in any event yet.",
   "events.list": (p) => `Your events:\n${p.items}`,
@@ -476,11 +477,12 @@ const ca: Catalog = {
 
   "privacy.link": (p) => `Què deso sobre tu, qui ho pot veure i com esborrar-ho: ${p.url}`,
   "delete.confirm": () =>
-    "Vols esborrar les teves dades? Et trauré de l'esdeveniment actual i esborraré el compte, el nom d'usuari, l'idioma i l'historial. Si l'administres, algú altre n'assumirà el rol, o es tancarà si ningú no pot.\n\nEls valors que has reportat es queden, sense el teu nom. No es pot desfer.",
+    "Vols esborrar les teves dades? Et trauré de l'esdeveniment actual i esborraré el compte, el nom d'usuari, l'idioma i l'historial. Si l'administres, algú altre n'assumirà el rol, o es tancarà si ningú no pot.\n\nEls valors que has reportat es queden, sense el teu nom. No es pot desfer.\n\n⚠️ Durant 24 hores no em podràs tornar a fer servir: no podràs tornar a entrar en aquest esdeveniment ni en cap altre, ni rebràs el passcode. Durant aquest temps només conservo el teu identificador de Telegram, per aplicar el bloqueig, i després també l'esborro.",
   "delete.confirmYesButton": () => "Sí, esborra-les",
   "delete.confirmNoButton": () => "Cancel·la",
   "delete.cancelled": () => "Cancel·lat: no s'ha esborrat res.",
-  "delete.done": () => "Fet: s'han esborrat les teves dades. Si em tornes a escriure, començaré de zero.",
+  "delete.done": () => "Fet: s'han esborrat les teves dades. Em podràs tornar a fer servir d'aquí a 24 hores, començant de zero.",
+  "delete.blocked": (p) => `Vas esborrar les teves dades i ara mateix no em pots fer servir. Podràs tornar d'aquí a ${p.hours} h, començant de zero.`,
 
   "events.none": () => "Encara no has participat en cap esdeveniment.",
   "events.list": (p) => `Els teus esdeveniments:\n${p.items}`,
@@ -721,11 +723,12 @@ const es: Catalog = {
 
   "privacy.link": (p) => `Qué guardo sobre ti, quién puede verlo y cómo borrarlo: ${p.url}`,
   "delete.confirm": () =>
-    "¿Quieres borrar tus datos? Te sacaré del evento actual y borraré la cuenta, el nombre de usuario, el idioma y el historial. Si lo administras, otra persona asumirá el rol, o se cerrará si nadie puede.\n\nLos valores que has reportado se quedan, sin tu nombre. No se puede deshacer.",
+    "¿Quieres borrar tus datos? Te sacaré del evento actual y borraré la cuenta, el nombre de usuario, el idioma y el historial. Si lo administras, otra persona asumirá el rol, o se cerrará si nadie puede.\n\nLos valores que has reportado se quedan, sin tu nombre. No se puede deshacer.\n\n⚠️ Durante 24 horas no podrás volver a usarme: no podrás volver a entrar en este evento ni en ningún otro, ni recibirás el passcode. Durante ese tiempo solo conservo tu identificador de Telegram, para aplicar el bloqueo, y después también lo borro.",
   "delete.confirmYesButton": () => "Sí, bórralos",
   "delete.confirmNoButton": () => "Cancelar",
   "delete.cancelled": () => "Cancelado: no se ha borrado nada.",
-  "delete.done": () => "Hecho: tus datos se han borrado. Si me vuelves a escribir, empezaré de cero.",
+  "delete.done": () => "Hecho: tus datos se han borrado. Podrás volver a usarme dentro de 24 horas, empezando de cero.",
+  "delete.blocked": (p) => `Borraste tus datos y ahora mismo no puedes usarme. Podrás volver dentro de ${p.hours} h, empezando de cero.`,
 
   "events.none": () => "Todavía no has participado en ningún evento.",
   "events.list": (p) => `Tus eventos:\n${p.items}`,
@@ -970,11 +973,12 @@ const fr: Catalog = {
 
   "privacy.link": (p) => `Ce que je conserve à votre sujet, qui peut le voir et comment le supprimer : ${p.url}`,
   "delete.confirm": () =>
-    "Supprimer vos données ? Je vous retirerai de l'événement actuel et supprimerai votre compte, votre nom d'utilisateur, votre langue et votre historique. Si vous l'administrez, quelqu'un d'autre prendra le relais, ou il sera fermé si personne ne le peut.\n\nLes valeurs que vous avez signalées restent, sans votre nom. C'est irréversible.",
+    "Supprimer vos données ? Je vous retirerai de l'événement actuel et supprimerai votre compte, votre nom d'utilisateur, votre langue et votre historique. Si vous l'administrez, quelqu'un d'autre prendra le relais, ou il sera fermé si personne ne le peut.\n\nLes valeurs que vous avez signalées restent, sans votre nom. C'est irréversible.\n\n⚠️ Vous ne pourrez plus m'utiliser pendant 24 heures : vous ne pourrez rejoindre ni cet événement ni un autre, et vous ne recevrez pas le passcode. Pendant ce temps, je conserve uniquement votre identifiant Telegram, pour appliquer le blocage, puis je le supprime aussi.",
   "delete.confirmYesButton": () => "Oui, les supprimer",
   "delete.confirmNoButton": () => "Annuler",
   "delete.cancelled": () => "Annulé : rien n'a été supprimé.",
-  "delete.done": () => "C'est fait : vos données ont été supprimées. Si vous m'écrivez à nouveau, je repartirai de zéro.",
+  "delete.done": () => "C'est fait : vos données ont été supprimées. Vous pourrez m'utiliser à nouveau dans 24 heures, en repartant de zéro.",
+  "delete.blocked": (p) => `Vous avez supprimé vos données et ne pouvez pas m'utiliser pour le moment. Vous pourrez revenir dans ${p.hours} h, en repartant de zéro.`,
 
   "events.none": () => "Vous n'avez encore participé à aucun événement.",
   "events.list": (p) => `Vos événements :\n${p.items}`,
@@ -1215,11 +1219,12 @@ const gl: Catalog = {
 
   "privacy.link": (p) => `Que gardo sobre ti, quen pode velo e como borralo: ${p.url}`,
   "delete.confirm": () =>
-    "Queres borrar os teus datos? Sacareite do evento actual e borrarei a conta, o nome de usuario, o idioma e o historial. Se o administras, outra persoa asumirá o rol, ou pecharase se ninguén pode.\n\nOs valores que reportaches quedan, sen o teu nome. Non se pode desfacer.",
+    "Queres borrar os teus datos? Sacareite do evento actual e borrarei a conta, o nome de usuario, o idioma e o historial. Se o administras, outra persoa asumirá o rol, ou pecharase se ninguén pode.\n\nOs valores que reportaches quedan, sen o teu nome. Non se pode desfacer.\n\n⚠️ Durante 24 horas non poderás volver usarme: non poderás volver entrar neste evento nin en ningún outro, nin recibirás o passcode. Durante ese tempo só conservo o teu identificador de Telegram, para aplicar o bloqueo, e despois tamén o borro.",
   "delete.confirmYesButton": () => "Si, bórraos",
   "delete.confirmNoButton": () => "Cancelar",
   "delete.cancelled": () => "Cancelado: non se borrou nada.",
-  "delete.done": () => "Feito: os teus datos borráronse. Se me volves escribir, comezarei de cero.",
+  "delete.done": () => "Feito: os teus datos borráronse. Poderás volver usarme dentro de 24 horas, comezando de cero.",
+  "delete.blocked": (p) => `Borraches os teus datos e agora mesmo non podes usarme. Poderás volver dentro de ${p.hours} h, comezando de cero.`,
 
   "events.none": () => "Aínda non participaches en ningún evento.",
   "events.list": (p) => `Os teus eventos:\n${p.items}`,
@@ -1460,11 +1465,12 @@ const eu: Catalog = {
 
   "privacy.link": (p) => `Zuri buruz zer gordetzen dudan, nork ikus dezakeen eta nola ezabatu: ${p.url}`,
   "delete.confirm": () =>
-    "Zure datuak ezabatu nahi dituzu? Uneko ekitalditik aterako zaitut eta kontua, erabiltzaile-izena, hizkuntza eta historia ezabatuko ditut. Administratzailea bazara, beste norbaitek hartuko du rola, edo itxi egingo da inork ezin badu.\n\nJakinarazi dituzun balioak geratzen dira, zure izenik gabe. Ezin da desegin.",
+    "Zure datuak ezabatu nahi dituzu? Uneko ekitalditik aterako zaitut eta kontua, erabiltzaile-izena, hizkuntza eta historia ezabatuko ditut. Administratzailea bazara, beste norbaitek hartuko du rola, edo itxi egingo da inork ezin badu.\n\nJakinarazi dituzun balioak geratzen dira, zure izenik gabe. Ezin da desegin.\n\n⚠️ 24 orduz ezin izango nauzu berriro erabili: ezin izango zara ekitaldi honetara itzuli ez beste batean sartu, eta ez duzu pasakodea jasoko. Denbora horretan zure Telegram identifikatzailea bakarrik gordetzen dut, blokeoa aplikatzeko, eta gero hori ere ezabatzen dut.",
   "delete.confirmYesButton": () => "Bai, ezabatu",
   "delete.confirmNoButton": () => "Utzi",
   "delete.cancelled": () => "Bertan behera utzita: ez da ezer ezabatu.",
-  "delete.done": () => "Eginda: zure datuak ezabatu dira. Berriro idazten badidazu, hutsetik hasiko naiz.",
+  "delete.done": () => "Eginda: zure datuak ezabatu dira. 24 ordu barru erabili ahal izango nauzu berriro, hutsetik hasita.",
+  "delete.blocked": (p) => `Zure datuak ezabatu zenituen eta oraingoz ezin nauzu erabili. ${p.hours} h barru itzuli ahal izango zara, hutsetik hasita.`,
 
   "events.none": () => "Oraindik ez duzu ekitaldi batean ere parte hartu.",
   "events.list": (p) => `Zure ekitaldiak:\n${p.items}`,
@@ -1705,11 +1711,12 @@ const pt: Catalog = {
 
   "privacy.link": (p) => `O que guardo sobre você, quem pode ver e como apagar: ${p.url}`,
   "delete.confirm": () =>
-    "Quer apagar seus dados? Vou tirar você do evento atual e apagar a conta, o nome de usuário, o idioma e o histórico. Se você o administra, outra pessoa assumirá a função, ou ele será encerrado se ninguém puder.\n\nOs valores que você reportou ficam, sem seu nome. Não é possível desfazer.",
+    "Quer apagar seus dados? Vou tirar você do evento atual e apagar a conta, o nome de usuário, o idioma e o histórico. Se você o administra, outra pessoa assumirá a função, ou ele será encerrado se ninguém puder.\n\nOs valores que você reportou ficam, sem seu nome. Não é possível desfazer.\n\n⚠️ Durante 24 horas você não poderá me usar de novo: não poderá voltar a este evento nem entrar em outro, e não receberá o passcode. Durante esse tempo guardo apenas seu identificador do Telegram, para aplicar o bloqueio, e depois também o apago.",
   "delete.confirmYesButton": () => "Sim, apagar",
   "delete.confirmNoButton": () => "Cancelar",
   "delete.cancelled": () => "Cancelado: nada foi apagado.",
-  "delete.done": () => "Pronto: seus dados foram apagados. Se você me escrever de novo, começarei do zero.",
+  "delete.done": () => "Pronto: seus dados foram apagados. Você poderá me usar de novo daqui a 24 horas, começando do zero.",
+  "delete.blocked": (p) => `Você apagou seus dados e não pode me usar por enquanto. Poderá voltar daqui a ${p.hours} h, começando do zero.`,
 
   "events.none": () => "Você ainda não participou de nenhum evento.",
   "events.list": (p) => `Seus eventos:\n${p.items}`,
@@ -1950,11 +1957,12 @@ const it: Catalog = {
 
   "privacy.link": (p) => `Che cosa conservo su di te, chi può vederlo e come cancellarlo: ${p.url}`,
   "delete.confirm": () =>
-    "Vuoi cancellare i tuoi dati? Ti toglierò dall'evento attuale e cancellerò l'account, il nome utente, la lingua e la cronologia. Se lo amministri, qualcun altro prenderà il ruolo, oppure verrà chiuso se nessuno può farlo.\n\nI valori che hai segnalato restano, senza il tuo nome. Non si può annullare.",
+    "Vuoi cancellare i tuoi dati? Ti toglierò dall'evento attuale e cancellerò l'account, il nome utente, la lingua e la cronologia. Se lo amministri, qualcun altro prenderà il ruolo, oppure verrà chiuso se nessuno può farlo.\n\nI valori che hai segnalato restano, senza il tuo nome. Non si può annullare.\n\n⚠️ Per 24 ore non potrai più usarmi: non potrai rientrare in questo evento né entrare in un altro, e non riceverai il passcode. In questo periodo conservo solo il tuo identificativo Telegram, per applicare il blocco, e poi cancello anche quello.",
   "delete.confirmYesButton": () => "Sì, cancellali",
   "delete.confirmNoButton": () => "Annulla",
   "delete.cancelled": () => "Annullato: non è stato cancellato nulla.",
-  "delete.done": () => "Fatto: i tuoi dati sono stati cancellati. Se mi scrivi di nuovo, ricomincerò da zero.",
+  "delete.done": () => "Fatto: i tuoi dati sono stati cancellati. Potrai usarmi di nuovo tra 24 ore, ricominciando da zero.",
+  "delete.blocked": (p) => `Hai cancellato i tuoi dati e per ora non puoi usarmi. Potrai tornare tra ${p.hours} h, ricominciando da zero.`,
 
   "events.none": () => "Non hai ancora partecipato a nessun evento.",
   "events.list": (p) => `I tuoi eventi:\n${p.items}`,
@@ -2194,11 +2202,12 @@ const de: Catalog = {
 
   "privacy.link": (p) => `Was ich über dich speichere, wer es sehen kann und wie du es löschst: ${p.url}`,
   "delete.confirm": () =>
-    "Deine Daten löschen? Ich nehme dich aus dem aktuellen Event und lösche dein Konto, deinen Benutzernamen, deine Sprache und deinen Verlauf. Wenn du es verwaltest, übernimmt jemand anderes, oder es wird geschlossen, falls niemand übernehmen kann.\n\nDie von dir gemeldeten Werte bleiben, ohne deinen Namen. Das lässt sich nicht rückgängig machen.",
+    "Deine Daten löschen? Ich nehme dich aus dem aktuellen Event und lösche dein Konto, deinen Benutzernamen, deine Sprache und deinen Verlauf. Wenn du es verwaltest, übernimmt jemand anderes, oder es wird geschlossen, falls niemand übernehmen kann.\n\nDie von dir gemeldeten Werte bleiben, ohne deinen Namen. Das lässt sich nicht rückgängig machen.\n\n⚠️ Du kannst mich danach 24 Stunden lang nicht nutzen: Du kannst weder diesem noch einem anderen Event beitreten und erhältst den Passcode nicht. In dieser Zeit behalte ich nur deine Telegram-ID, um die Sperre anzuwenden, und lösche sie dann ebenfalls.",
   "delete.confirmYesButton": () => "Ja, löschen",
   "delete.confirmNoButton": () => "Abbrechen",
   "delete.cancelled": () => "Abgebrochen: Es wurde nichts gelöscht.",
-  "delete.done": () => "Erledigt: Deine Daten wurden gelöscht. Wenn du mir wieder schreibst, fange ich von vorn an.",
+  "delete.done": () => "Erledigt: Deine Daten wurden gelöscht. In 24 Stunden kannst du mich wieder nutzen und fängst von vorn an.",
+  "delete.blocked": (p) => `Du hast deine Daten gelöscht und kannst mich deshalb gerade nicht nutzen. In ${p.hours} Std. kannst du zurückkommen und fängst von vorn an.`,
 
   "events.none": () => "Du hast noch an keinem Event teilgenommen.",
   "events.list": (p) => `Deine Events:\n${p.items}`,

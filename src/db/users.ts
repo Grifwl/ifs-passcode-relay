@@ -1,5 +1,7 @@
 import type { User } from "../domain/types.js";
 import type { SupportedLanguage } from "../domain/language.js";
+import { DeletedUserError } from "../domain/deletedUser.js";
+import { getDeletionBlock } from "./privacy.js";
 
 interface UserRow {
   user_id: number;
@@ -40,6 +42,10 @@ export async function getUserByUsername(db: D1Database, username: string): Promi
  * Fetches a user, creating them with the given default language if this
  * is their first interaction with the bot. Also refreshes their
  * username, which can change over time on Telegram.
+ *
+ * Throws `DeletedUserError` if they deleted their data too recently. Only
+ * new users need that check, since deleting the data deletes the user, so
+ * it costs nothing to everyone else.
  */
 export async function getOrCreateUser(
   db: D1Database,
@@ -55,6 +61,9 @@ export async function getOrCreateUser(
     }
     return existing;
   }
+
+  const hoursLeft = await getDeletionBlock(db, userId);
+  if (hoursLeft !== null) throw new DeletedUserError(hoursLeft);
 
   await db
     .prepare("INSERT INTO users (user_id, language, username) VALUES (?, ?, ?) ON CONFLICT (user_id) DO NOTHING")

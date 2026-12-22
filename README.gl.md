@@ -169,7 +169,7 @@ quen administra o evento pode compartir a imaxe enteira.
 | `/verify <passcode>` | administrador do evento | A única forma de pechar un evento: pega un passcode confirmado correcto na pantalla de canxeo do xogo; resolve todas as posicións a partir del á vez, conxela o evento e anuncia o passcode final a todos. |
 | `/events` | calquera | Lista todos os eventos nos que participaches, actuais ou pasados. |
 | `/privacy` | calquera | Que garda o bot sobre ti e como borralo. |
-| `/delete` | calquera | Borra os teus datos e sae do evento actual, tras confirmalo. Os valores que reportaches quedan, sen o teu nome. |
+| `/delete` | calquera | Borra os teus datos e sae do evento actual, tras confirmalo. Os valores que reportaches quedan, sen o teu nome. Non se pode volver usar o bot durante 24 horas. |
 
 Cada xogador ve as mensaxes do bot no seu propio idioma, establecido
 unha vez con `/language` e lembrado a partir de entón.

@@ -107,7 +107,7 @@ const en: LandingContent = {
         { command: "/sharetext [code] [lang]", description: "(Re)get the invite message, defaulting to your current event and own language." },
         { command: "/events", description: "List every event you've been part of, current or past." },
         { command: "/privacy", description: "What the bot stores about you, and how to delete it." },
-        { command: "/delete", description: "Delete your data and leave your current event, after confirming. The values you reported stay, without your name." },
+        { command: "/delete", description: "Delete your data and leave your current event, after confirming. The values you reported stay, without your name. You can't use the bot again for 24 hours." },
       ],
     },
     {
@@ -193,7 +193,7 @@ const ca: LandingContent = {
         { command: "/sharetext [codi] [idioma]", description: "(Re)obté el text d'invitació, per defecte del teu esdeveniment actual i el teu idioma." },
         { command: "/events", description: "Llista tots els esdeveniments en què has participat, actuals o passats." },
         { command: "/privacy", description: "Què desa el bot sobre tu i com esborrar-ho." },
-        { command: "/delete", description: "Esborra les teves dades i surt de l'esdeveniment actual, després de confirmar-ho. Els valors que has reportat es queden, sense el teu nom." },
+        { command: "/delete", description: "Esborra les teves dades i surt de l'esdeveniment actual, després de confirmar-ho. Els valors que has reportat es queden, sense el teu nom. No es pot tornar a fer servir el bot durant 24 hores." },
       ],
     },
     {
@@ -279,7 +279,7 @@ const es: LandingContent = {
         { command: "/sharetext [código] [idioma]", description: "(Re)obtén el texto de invitación, por defecto de tu evento actual y tu idioma." },
         { command: "/events", description: "Lista todos los eventos en los que has participado, actuales o pasados." },
         { command: "/privacy", description: "Qué guarda el bot sobre ti y cómo borrarlo." },
-        { command: "/delete", description: "Borra tus datos y sal del evento actual, tras confirmarlo. Los valores que has reportado se quedan, sin tu nombre." },
+        { command: "/delete", description: "Borra tus datos y sal del evento actual, tras confirmarlo. Los valores que has reportado se quedan, sin tu nombre. No se puede volver a usar el bot durante 24 horas." },
       ],
     },
     {
@@ -365,7 +365,7 @@ const fr: LandingContent = {
         { command: "/sharetext [code] [langue]", description: "(Re)obtient le texte d'invitation, par défaut de votre événement actuel et de votre langue." },
         { command: "/events", description: "Liste tous les événements auxquels vous avez participé, actuels ou passés." },
         { command: "/privacy", description: "Ce que le bot conserve à votre sujet et comment le supprimer." },
-        { command: "/delete", description: "Supprimez vos données et quittez l'événement actuel, après confirmation. Les valeurs que vous avez signalées restent, sans votre nom." },
+        { command: "/delete", description: "Supprimez vos données et quittez l'événement actuel, après confirmation. Les valeurs que vous avez signalées restent, sans votre nom. Vous ne pourrez plus utiliser le bot pendant 24 heures." },
       ],
     },
     {
@@ -451,7 +451,7 @@ const gl: LandingContent = {
         { command: "/sharetext [código] [idioma]", description: "(Re)obtén o texto de convite, por defecto do teu evento actual e o teu idioma." },
         { command: "/events", description: "Lista todos os eventos nos que participaches, actuais ou pasados." },
         { command: "/privacy", description: "Que garda o bot sobre ti e como borralo." },
-        { command: "/delete", description: "Borra os teus datos e sae do evento actual, tras confirmalo. Os valores que reportaches quedan, sen o teu nome." },
+        { command: "/delete", description: "Borra os teus datos e sae do evento actual, tras confirmalo. Os valores que reportaches quedan, sen o teu nome. Non se pode volver usar o bot durante 24 horas." },
       ],
     },
     {
@@ -537,7 +537,7 @@ const eu: LandingContent = {
         { command: "/sharetext [kodea] [hizkuntza]", description: "Gonbidapen-testua (berr)eskuratzen du, lehenetsita zure uneko ekitaldia eta zure hizkuntza." },
         { command: "/events", description: "Parte hartu duzun ekitaldi guztiak zerrendatzen ditu, unekoak zein iraganekoak." },
         { command: "/privacy", description: "Botak zuri buruz zer gordetzen duen eta nola ezabatu." },
-        { command: "/delete", description: "Ezabatu zure datuak eta irten uneko ekitalditik, berretsi ondoren. Jakinarazi dituzun balioak geratzen dira, zure izenik gabe." },
+        { command: "/delete", description: "Ezabatu zure datuak eta irten uneko ekitalditik, berretsi ondoren. Jakinarazi dituzun balioak geratzen dira, zure izenik gabe. Ezin da bota berriro erabili 24 orduz." },
       ],
     },
     {
@@ -623,7 +623,7 @@ const pt: LandingContent = {
         { command: "/sharetext [código] [idioma]", description: "(Re)obtém a mensagem de convite, por padrão do seu evento atual e do seu idioma." },
         { command: "/events", description: "Lista todos os eventos dos quais você participou, atuais ou passados." },
         { command: "/privacy", description: "O que o bot guarda sobre você e como apagar." },
-        { command: "/delete", description: "Apague seus dados e saia do evento atual, após confirmar. Os valores que você reportou ficam, sem seu nome." },
+        { command: "/delete", description: "Apague seus dados e saia do evento atual, após confirmar. Os valores que você reportou ficam, sem seu nome. Não é possível usar o bot de novo durante 24 horas." },
       ],
     },
     {
@@ -709,7 +709,7 @@ const it: LandingContent = {
         { command: "/sharetext [codice] [lingua]", description: "(Ri)ottiene il messaggio di invito, di default per il tuo evento attuale e la tua lingua." },
         { command: "/events", description: "Elenca tutti gli eventi a cui hai partecipato, attuali o passati." },
         { command: "/privacy", description: "Che cosa conserva il bot su di te e come cancellarlo." },
-        { command: "/delete", description: "Cancella i tuoi dati ed esci dall'evento attuale, dopo la conferma. I valori che hai segnalato restano, senza il tuo nome." },
+        { command: "/delete", description: "Cancella i tuoi dati ed esci dall'evento attuale, dopo la conferma. I valori che hai segnalato restano, senza il tuo nome. Non si può usare di nuovo il bot per 24 ore." },
       ],
     },
     {
@@ -795,7 +795,7 @@ const de: LandingContent = {
         { command: "/sharetext [Code] [Sprache]", description: "Holt den Einladungstext (erneut), standardmäßig für dein aktuelles Event und deine Sprache." },
         { command: "/events", description: "Listet alle Events auf, an denen du teilgenommen hast, aktuelle oder vergangene." },
         { command: "/privacy", description: "Was der Bot über dich speichert und wie du es löschst." },
-        { command: "/delete", description: "Lösche deine Daten und verlasse das aktuelle Event, nach einer Bestätigung. Die von dir gemeldeten Werte bleiben, ohne deinen Namen." },
+        { command: "/delete", description: "Lösche deine Daten und verlasse das aktuelle Event, nach einer Bestätigung. Die von dir gemeldeten Werte bleiben, ohne deinen Namen. Der Bot lässt sich danach 24 Stunden lang nicht nutzen." },
       ],
     },
     {

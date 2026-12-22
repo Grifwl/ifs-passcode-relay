@@ -26,5 +26,10 @@ migrations_dir = "migrations"
 [images]
 binding = "IMAGES"
 
+# Every hour: deletes the ids kept for 24 hours after /delete (see
+# src/index.ts's scheduled handler).
+[triggers]
+crons = ["7 * * * *"]
+
 [observability]
 enabled = true

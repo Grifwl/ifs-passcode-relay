@@ -182,7 +182,7 @@ passt, kann der Administrator stattdessen das ganze Bild teilen.
 | `/verify <passcode>` | Administrator des Events | Der einzige Weg, ein Event zu schließen: füge einen am Einlöse-Bildschirm des Spiels als korrekt bestätigten Passcode ein; klärt daraus alle Positionen auf einmal, friert das Event ein und verkündet allen den finalen Passcode. |
 | `/events` | jeder | Listet alle Events auf, an denen du teilgenommen hast, aktuelle oder vergangene. |
 | `/privacy` | jeder | Was der Bot über dich speichert und wie du es löschst. |
-| `/delete` | jeder | Lösche deine Daten und verlasse das aktuelle Event, nach einer Bestätigung. Die von dir gemeldeten Werte bleiben, ohne deinen Namen. |
+| `/delete` | jeder | Lösche deine Daten und verlasse das aktuelle Event, nach einer Bestätigung. Die von dir gemeldeten Werte bleiben, ohne deinen Namen. Der Bot lässt sich danach 24 Stunden lang nicht nutzen. |
 
 Jeder Spieler sieht die Nachrichten des Bots in seiner eigenen Sprache,
 einmal mit `/language` festgelegt und ab dann gemerkt.

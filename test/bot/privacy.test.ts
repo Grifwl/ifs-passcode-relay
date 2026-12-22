@@ -1,5 +1,6 @@
 import { env } from "cloudflare:test";
 import { beforeEach, describe, expect, it } from "vitest";
+import worker from "../../src/index.js";
 import { getCandidates } from "../../src/db/passcode.js";
 import { fakeImages } from "../sheet.js";
 import { buttons, editsTo, FakeTelegram, messagesTo, startEvent, testUser } from "../telegram.js";
@@ -36,16 +37,26 @@ beforeEach(async () => {
   event = await startEvent(telegram, anna, [biel, carla], "XXX");
 });
 
+/** What is left of someone while their block lasts: their id, and nothing else about them. */
+const onlyBlock = (user: { id: number }) => [expect.stringMatching(new RegExp(`^deleted_users {"user_id":${user.id},"blocked_until":\\d+}$`))];
+
+/** Moves the end of every block, in seconds from now, and runs the hourly clean-up. */
+async function endBlocksIn(seconds: number): Promise<void> {
+  await env.DB.prepare("UPDATE deleted_users SET blocked_until = unixepoch() + ?").bind(seconds).run();
+  await worker.scheduled({} as ScheduledController, env);
+}
+
 describe("/delete", () => {
   it("asks first, and deletes nothing if cancelled", async () => {
     const before = await traces(biel);
     const calls = await telegram.send(biel, "/delete");
     expect(buttons(calls)).toEqual([YES, "delete:cancel"]);
+    expect(messagesTo(calls, biel)[0]).toContain("24 hours");
     expect(editsTo(await telegram.tap(biel, "delete:cancel"), biel)[0]).toContain("nothing was deleted");
     expect((await traces(biel)).length).toBe(before.length);
   });
 
-  it("leaves no trace of the user in any table", async () => {
+  it("leaves no trace of the user but their id, and not even that once the block ends", async () => {
     // Anna fills every table that can hold her id: an event left behind,
     // reports, trust flags, a resolution, photos, a claim against her and
     // one by her, and an event waiting to be confirmed.
@@ -66,6 +77,11 @@ describe("/delete", () => {
     ]);
 
     await telegram.tap(anna, YES);
+    expect(await traces(anna)).toEqual(onlyBlock(anna));
+    // Nothing tells which anonymous user the block belongs to.
+    const anonymous = await env.DB.prepare("SELECT created_at, username FROM users WHERE user_id < 0").all();
+    expect(anonymous.results).toEqual([{ created_at: "1970-01-01 00:00:00", username: null }]);
+    await endBlocksIn(0);
     expect(await traces(anna)).toEqual([]);
     expect(await traces(carla)).not.toEqual([]);
   });
@@ -76,7 +92,7 @@ describe("/delete", () => {
       env.DB.prepare("INSERT INTO admin_claim_candidates (event_id, user_id) VALUES (?, ?)").bind(event.id, biel.id),
     ]);
     await telegram.tap(biel, YES);
-    expect(await traces(biel)).toEqual([]);
+    expect(await traces(biel)).toEqual(onlyBlock(biel));
     expect(await env.DB.prepare("SELECT COUNT(*) AS n FROM admin_claims").first("n")).toBe(1);
   });
 
@@ -109,15 +125,44 @@ describe("/delete", () => {
     const state = () => env.DB.prepare("SELECT status, admin_user_id FROM events WHERE id = ?").bind(event.id).first();
     expect(await state()).toEqual({ status: "active", admin_user_id: biel.id });
 
+    // The handover must not tell which anonymous user the block belongs to.
+    const handover = await env.DB.prepare("SELECT set_at FROM event_trust WHERE user_id = ? AND set_by < 0").bind(biel.id).first("set_at");
+    expect(handover).toBe("1970-01-01 00:00:00");
+
     await telegram.send(carla, "/leave");
     await telegram.tap(biel, YES);
     expect(await state()).toMatchObject({ status: "closed" });
   });
 
-  it("lets the user start again as someone new", async () => {
+  it("blocks the user for 24 hours, whatever they send", async () => {
     await telegram.tap(biel, YES);
+    const attempts = [
+      () => telegram.send(biel, `/join ${event.code}`),
+      () => telegram.send(biel, "/start"),
+      () => telegram.send(biel, "/kick @carla"),
+      () => telegram.send(biel, "/promote @carla"),
+      () => telegram.send(biel, "1 A"),
+      () => telegram.tap(biel, `join:${event.id}`),
+      () => telegram.tap(biel, YES),
+    ];
+    for (const attempt of attempts) {
+      const calls = await attempt();
+      expect(messagesTo(calls, biel)).toEqual([expect.stringContaining("come back in 24 h")]);
+      expect(calls.filter((c) => c.payload.chat_id !== biel.id && c.method !== "answerCallbackQuery")).toEqual([]);
+    }
+    expect(await traces(biel)).toEqual(onlyBlock(biel));
+
+    await endBlocksIn(3601);
+    expect(messagesTo(await telegram.send(biel, "/start"), biel)[0]).toContain("in 2 h");
+  });
+
+  it("lets the user start again as someone new once the block ends", async () => {
+    await telegram.tap(biel, YES);
+    // Expired but not cleaned up yet.
+    await env.DB.prepare("UPDATE deleted_users SET blocked_until = unixepoch()").run();
     expect(messagesTo(await telegram.send(biel, "/events"), biel)[0]).toContain("haven't participated");
     await telegram.send(biel, `/join ${event.code}`);
+    await endBlocksIn(0);
     expect(await traces(biel)).toHaveLength(2);
   });
 });

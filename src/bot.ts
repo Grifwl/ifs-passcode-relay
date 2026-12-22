@@ -22,6 +22,7 @@ import { handlePhoto, handlePhotosCallback, handlePhotoSheet } from "./handlers/
 import { batchingDatabase } from "./db/batching.js";
 import { handleDelete, handleDeleteCallback, handlePrivacy } from "./handlers/privacy.js";
 import { touchParticipantActivity } from "./db/participants.js";
+import { DeletedUserError } from "./domain/deletedUser.js";
 import { botInfoFromToken } from "./domain/botInfo.js";
 import { resolveLanguage, t } from "./i18n/index.js";
 
@@ -51,6 +52,12 @@ export function createBot(workerEnv: Env): Bot {
     try {
       await next();
     } catch (err) {
+      // Not a failure: they deleted their data and can't come back yet.
+      if (err instanceof DeletedUserError) {
+        if (ctx.callbackQuery) await ctx.answerCallbackQuery();
+        await ctx.reply(t(resolveLanguage(ctx.from?.language_code), "delete.blocked", { hours: err.hoursLeft }));
+        return;
+      }
       if (ctx.chat) {
         try {
           await ctx.reply(t(resolveLanguage(ctx.from?.language_code), "common.genericError"));

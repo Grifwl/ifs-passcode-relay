@@ -67,9 +67,10 @@ const content: Record<SupportedLanguage, PrivacyContent> = {
       {
         heading: "How long it is kept, and how to delete it",
         paragraphs: [
-          "The data is kept until you delete it: send <code>/delete</code> to the bot. It takes you out of your current event and deletes your account, username, language and history. This can't be undone.",
+          "The data is kept until you delete it: send <code>/delete</code> to the bot. It takes you out of your current event and at once deletes your account, username, language and history. This can't be undone.",
           "The values you reported stay without your name or id, so that other people's passcode doesn't break. Messages already sent on Telegram aren't deleted, and Cloudflare's automatic backups can take up to 30 days to expire.",
-          "If you use the bot again, it starts storing your data from scratch.",
+          "<strong>24-hour block:</strong> after deleting your data you can't use the bot for 24 hours, so that nobody can come back to the same event as someone else. To apply it, only your Telegram id and the time the block ends are kept, with no link to your name, your events or what you reported. They are also deleted automatically, at most an hour after the block ends.",
+          "After that you can use the bot again, and it starts storing your data from scratch.",
         ],
       },
       {
@@ -116,9 +117,10 @@ const content: Record<SupportedLanguage, PrivacyContent> = {
       {
         heading: "Quant de temps es conserva i com esborrar-ho",
         paragraphs: [
-          "Les dades es conserven fins que les esborres: envia <code>/delete</code> al bot. Et treu de l'esdeveniment actual i esborra el compte, el nom d'usuari, l'idioma i l'historial. No es pot desfer.",
+          "Les dades es conserven fins que les esborres: envia <code>/delete</code> al bot. Et treu de l'esdeveniment actual i esborra al moment el compte, el nom d'usuari, l'idioma i l'historial. No es pot desfer.",
           "Els valors que has reportat es queden sense el teu nom ni identificador, perquè no es trenqui el passcode dels altres. Els missatges ja enviats a Telegram no s'esborren, i les còpies de seguretat automàtiques de Cloudflare poden trigar fins a 30 dies a caducar.",
-          "Si tornes a fer servir el bot, torna a desar les teves dades des de zero.",
+          "<strong>Bloqueig de 24 hores:</strong> després d'esborrar les dades no pots fer servir el bot durant 24 hores, perquè ningú no pugui tornar al mateix esdeveniment com si fos una altra persona. Per aplicar-lo només es conserven el teu identificador de Telegram i l'hora en què s'acaba el bloqueig, sense cap relació amb el teu nom, els teus esdeveniments ni el que has reportat. També s'esborren automàticament, com a molt una hora després que s'acabi el bloqueig.",
+          "Després pots tornar a fer servir el bot, que torna a desar les teves dades des de zero.",
         ],
       },
       {
@@ -165,9 +167,10 @@ const content: Record<SupportedLanguage, PrivacyContent> = {
       {
         heading: "Cuánto tiempo se conserva y cómo borrarlo",
         paragraphs: [
-          "Los datos se conservan hasta que los borras: envía <code>/delete</code> al bot. Te saca del evento actual y borra la cuenta, el nombre de usuario, el idioma y el historial. No se puede deshacer.",
+          "Los datos se conservan hasta que los borras: envía <code>/delete</code> al bot. Te saca del evento actual y borra al momento la cuenta, el nombre de usuario, el idioma y el historial. No se puede deshacer.",
           "Los valores que has reportado se quedan sin tu nombre ni identificador, para que no se rompa el passcode de los demás. Los mensajes ya enviados en Telegram no se borran, y las copias de seguridad automáticas de Cloudflare pueden tardar hasta 30 días en caducar.",
-          "Si vuelves a usar el bot, empieza a guardar tus datos desde cero.",
+          "<strong>Bloqueo de 24 horas:</strong> después de borrar los datos no puedes usar el bot durante 24 horas, para que nadie pueda volver al mismo evento como si fuera otra persona. Para aplicarlo solo se conservan tu identificador de Telegram y la hora en que termina el bloqueo, sin ninguna relación con tu nombre, tus eventos ni lo que has reportado. También se borran automáticamente, como mucho una hora después de que termine el bloqueo.",
+          "Después puedes volver a usar el bot, que empieza a guardar tus datos desde cero.",
         ],
       },
       {
@@ -214,9 +217,10 @@ const content: Record<SupportedLanguage, PrivacyContent> = {
       {
         heading: "Combien de temps, et comment tout supprimer",
         paragraphs: [
-          "Les données sont conservées jusqu'à ce que vous les supprimiez : envoyez <code>/delete</code> au bot. Il vous retire de l'événement actuel et supprime votre compte, votre nom d'utilisateur, votre langue et votre historique. C'est irréversible.",
+          "Les données sont conservées jusqu'à ce que vous les supprimiez : envoyez <code>/delete</code> au bot. Il vous retire de l'événement actuel et supprime immédiatement votre compte, votre nom d'utilisateur, votre langue et votre historique. C'est irréversible.",
           "Les valeurs que vous avez signalées restent, sans votre nom ni votre identifiant, pour ne pas casser le passcode des autres. Les messages déjà envoyés sur Telegram ne sont pas supprimés, et les sauvegardes automatiques de Cloudflare peuvent mettre jusqu'à 30 jours à expirer.",
-          "Si vous utilisez à nouveau le bot, il recommence à conserver vos données à partir de zéro.",
+          "<strong>Blocage de 24 heures :</strong> après avoir supprimé vos données, vous ne pouvez pas utiliser le bot pendant 24 heures, afin que personne ne puisse revenir dans le même événement en se faisant passer pour quelqu'un d'autre. Pour l'appliquer, seuls votre identifiant Telegram et l'heure de fin du blocage sont conservés, sans aucun lien avec votre nom, vos événements ou ce que vous avez signalé. Ils sont eux aussi supprimés automatiquement, au plus tard une heure après la fin du blocage.",
+          "Vous pouvez ensuite utiliser à nouveau le bot, qui recommence à conserver vos données à partir de zéro.",
         ],
       },
       {
@@ -263,9 +267,10 @@ const content: Record<SupportedLanguage, PrivacyContent> = {
       {
         heading: "Canto tempo se conserva e como borralo",
         paragraphs: [
-          "Os datos consérvanse ata que os borras: envíalle <code>/delete</code> ao bot. Sácate do evento actual e borra a conta, o nome de usuario, o idioma e o historial. Non se pode desfacer.",
+          "Os datos consérvanse ata que os borras: envíalle <code>/delete</code> ao bot. Sácate do evento actual e borra no momento a conta, o nome de usuario, o idioma e o historial. Non se pode desfacer.",
           "Os valores que reportaches quedan sen o teu nome nin identificador, para que non rompa o passcode dos demais. As mensaxes xa enviadas en Telegram non se borran, e as copias de seguridade automáticas de Cloudflare poden tardar ata 30 días en caducar.",
-          "Se volves usar o bot, comeza a gardar os teus datos desde cero.",
+          "<strong>Bloqueo de 24 horas:</strong> despois de borrar os datos non podes usar o bot durante 24 horas, para que ninguén poida volver ao mesmo evento coma se fose outra persoa. Para aplicalo só se conservan o teu identificador de Telegram e a hora na que remata o bloqueo, sen ningunha relación co teu nome, os teus eventos nin o que reportaches. Tamén se borran automaticamente, como moito unha hora despois de que remate o bloqueo.",
+          "Despois podes volver usar o bot, que comeza a gardar os teus datos desde cero.",
         ],
       },
       {
@@ -312,9 +317,10 @@ const content: Record<SupportedLanguage, PrivacyContent> = {
       {
         heading: "Zenbat denboraz gordetzen den eta nola ezabatu",
         paragraphs: [
-          "Datuak ezabatzen dituzun arte gordetzen dira: bidali <code>/delete</code> botari. Uneko ekitalditik ateratzen zaitu eta kontua, erabiltzaile-izena, hizkuntza eta historia ezabatzen ditu. Ezin da desegin.",
+          "Datuak ezabatzen dituzun arte gordetzen dira: bidali <code>/delete</code> botari. Uneko ekitalditik ateratzen zaitu eta berehala kontua, erabiltzaile-izena, hizkuntza eta historia ezabatzen ditu. Ezin da desegin.",
           "Jakinarazi dituzun balioak zure izenik eta identifikatzailerik gabe geratzen dira, besteen pasakodea hauts ez dadin. Telegramen jada bidalitako mezuak ez dira ezabatzen, eta Cloudflare-ren babeskopia automatikoek 30 egun arte behar izan ditzakete iraungitzeko.",
-          "Bota berriro erabiltzen baduzu, zure datuak hutsetik gordetzen hasiko da.",
+          "<strong>24 orduko blokeoa:</strong> datuak ezabatu ondoren ezin duzu bota erabili 24 orduz, inor ezin dadin ekitaldi berera beste norbait balitz bezala itzuli. Hori aplikatzeko, zure Telegram identifikatzailea eta blokeoa amaitzeko ordua bakarrik gordetzen dira, zure izenarekin, zure ekitaldiekin edo jakinarazi duzunarekin inolako loturarik gabe. Horiek ere automatikoki ezabatzen dira, blokeoa amaitu eta gehienez ordubetera.",
+          "Ondoren bota berriro erabil dezakezu, eta zure datuak hutsetik gordetzen hasiko da.",
         ],
       },
       {
@@ -361,9 +367,10 @@ const content: Record<SupportedLanguage, PrivacyContent> = {
       {
         heading: "Por quanto tempo é guardado e como apagar",
         paragraphs: [
-          "Os dados são guardados até que você os apague: envie <code>/delete</code> ao bot. Ele tira você do evento atual e apaga a conta, o nome de usuário, o idioma e o histórico. Não é possível desfazer.",
+          "Os dados são guardados até que você os apague: envie <code>/delete</code> ao bot. Ele tira você do evento atual e apaga na hora a conta, o nome de usuário, o idioma e o histórico. Não é possível desfazer.",
           "Os valores que você reportou ficam sem seu nome nem identificador, para não quebrar o passcode dos outros. As mensagens já enviadas no Telegram não são apagadas, e as cópias de segurança automáticas da Cloudflare podem levar até 30 dias para expirar.",
-          "Se você voltar a usar o bot, ele começa a guardar seus dados do zero.",
+          "<strong>Bloqueio de 24 horas:</strong> depois de apagar os dados, você não pode usar o bot durante 24 horas, para que ninguém possa voltar ao mesmo evento como se fosse outra pessoa. Para aplicá-lo, são guardados apenas seu identificador do Telegram e a hora em que o bloqueio termina, sem nenhuma relação com seu nome, seus eventos ou o que você reportou. Eles também são apagados automaticamente, no máximo uma hora depois do fim do bloqueio.",
+          "Depois você pode usar o bot de novo, e ele começa a guardar seus dados do zero.",
         ],
       },
       {
@@ -410,9 +417,10 @@ const content: Record<SupportedLanguage, PrivacyContent> = {
       {
         heading: "Per quanto tempo, e come cancellarlo",
         paragraphs: [
-          "I dati vengono conservati finché non li cancelli: invia <code>/delete</code> al bot. Ti toglie dall'evento attuale e cancella l'account, il nome utente, la lingua e la cronologia. Non si può annullare.",
+          "I dati vengono conservati finché non li cancelli: invia <code>/delete</code> al bot. Ti toglie dall'evento attuale e cancella subito l'account, il nome utente, la lingua e la cronologia. Non si può annullare.",
           "I valori che hai segnalato restano senza il tuo nome né identificativo, per non compromettere il passcode degli altri. I messaggi già inviati su Telegram non vengono cancellati, e i backup automatici di Cloudflare possono impiegare fino a 30 giorni per scadere.",
-          "Se usi di nuovo il bot, ricomincia a conservare i tuoi dati da zero.",
+          "<strong>Blocco di 24 ore:</strong> dopo aver cancellato i dati non puoi usare il bot per 24 ore, perché nessuno possa tornare nello stesso evento come se fosse un'altra persona. Per applicarlo si conservano solo il tuo identificativo Telegram e l'ora in cui finisce il blocco, senza alcun legame con il tuo nome, i tuoi eventi o ciò che hai segnalato. Anche questi vengono cancellati automaticamente, al massimo un'ora dopo la fine del blocco.",
+          "Dopo puoi usare di nuovo il bot, che ricomincia a conservare i tuoi dati da zero.",
         ],
       },
       {
@@ -459,9 +467,10 @@ const content: Record<SupportedLanguage, PrivacyContent> = {
       {
         heading: "Wie lange es gespeichert wird und wie du es löschst",
         paragraphs: [
-          "Die Daten bleiben gespeichert, bis du sie löschst: Sende <code>/delete</code> an den Bot. Er nimmt dich aus dem aktuellen Event und löscht dein Konto, deinen Benutzernamen, deine Sprache und deinen Verlauf. Das lässt sich nicht rückgängig machen.",
+          "Die Daten bleiben gespeichert, bis du sie löschst: Sende <code>/delete</code> an den Bot. Er nimmt dich aus dem aktuellen Event und löscht sofort dein Konto, deinen Benutzernamen, deine Sprache und deinen Verlauf. Das lässt sich nicht rückgängig machen.",
           "Die von dir gemeldeten Werte bleiben ohne deinen Namen und deine ID erhalten, damit der Passcode der anderen nicht unbrauchbar wird. Bereits auf Telegram gesendete Nachrichten werden nicht gelöscht, und es kann bis zu 30 Tage dauern, bis Cloudflares automatische Sicherungen ablaufen.",
-          "Wenn du den Bot wieder nutzt, speichert er deine Daten von vorn.",
+          "<strong>24-stündige Sperre:</strong> Nachdem du deine Daten gelöscht hast, kannst du den Bot 24 Stunden lang nicht nutzen, damit niemand als vermeintlich andere Person zum selben Event zurückkehren kann. Dafür werden nur deine Telegram-ID und das Ende der Sperre gespeichert, ohne Verbindung zu deinem Namen, deinen Events oder dem, was du gemeldet hast. Auch sie werden automatisch gelöscht, spätestens eine Stunde nach dem Ende der Sperre.",
+          "Danach kannst du den Bot wieder nutzen, und er speichert deine Daten von vorn.",
         ],
       },
       {

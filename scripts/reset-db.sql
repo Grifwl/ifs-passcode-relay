@@ -21,5 +21,6 @@ DELETE FROM participant_history;
 DELETE FROM participants;
 DELETE FROM events;
 DELETE FROM users;
+DELETE FROM deleted_users;
 DELETE FROM daily_usage;
 DELETE FROM sqlite_sequence WHERE name IN ('events', 'passcode_reports', 'participant_history', 'photo_uploads');

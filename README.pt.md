@@ -174,7 +174,7 @@ quem administra o evento pode compartilhar a imagem inteira.
 | `/verify <passcode>` | administrador do evento | A única forma de encerrar um evento: cole um passcode confirmado correto na tela de resgate do jogo; resolve todas as posições a partir dele de uma vez, congela o evento e anuncia o passcode final a todos. |
 | `/events` | qualquer um | Lista todos os eventos dos quais você participou, atuais ou passados. |
 | `/privacy` | qualquer um | O que o bot guarda sobre você e como apagar. |
-| `/delete` | qualquer um | Apague seus dados e saia do evento atual, após confirmar. Os valores que você reportou ficam, sem seu nome. |
+| `/delete` | qualquer um | Apague seus dados e saia do evento atual, após confirmar. Os valores que você reportou ficam, sem seu nome. Não é possível usar o bot de novo durante 24 horas. |
 
 Cada jogador vê as mensagens do bot em seu próprio idioma, definido uma
 vez com `/language` e lembrado a partir de então.
