@@ -1,4 +1,22 @@
 import { SUPPORTED_LANGUAGES, type SupportedLanguage } from "./domain/language.js";
+import { t } from "./i18n/index.js";
+
+export const REPO_URL = "https://github.com/Grifwl/ifs-passcode-relay";
+/** Whoever runs this instance, as HTML. */
+export const OWNER_LINK = '<a href="https://grifwl.blue">Grifwl</a>';
+
+/** The text of the footer's links. */
+const FOOTER_LINKS: Record<SupportedLanguage, { privacy: string; source: string }> = {
+  en: { privacy: "Privacy", source: "Source code" },
+  ca: { privacy: "Privacitat", source: "Codi font" },
+  es: { privacy: "Privacidad", source: "Código fuente" },
+  fr: { privacy: "Confidentialité", source: "Code source" },
+  gl: { privacy: "Privacidade", source: "Código fonte" },
+  eu: { privacy: "Pribatutasuna", source: "Iturburu-kodea" },
+  pt: { privacy: "Privacidade", source: "Código-fonte" },
+  it: { privacy: "Privacy", source: "Codice sorgente" },
+  de: { privacy: "Datenschutz", source: "Quellcode" },
+};
 
 /**
  * For each display language, the name of every supported language as it
@@ -52,7 +70,7 @@ export function escapeHtml(text: string): string {
  * `domain/shareText.ts`), which never offers a button for the language a
  * message is already written in.
  */
-export function renderFooterLanguages(lang: SupportedLanguage): string {
+function renderFooterLanguages(lang: SupportedLanguage): string {
   const { lead, conjunction, trail } = FOOTER_LANGUAGES_TEXT[lang];
   const names = LANGUAGE_NAMES[lang];
   const order: SupportedLanguage[] = [lang, ...SUPPORTED_LANGUAGES.filter((code) => code !== lang)];
@@ -63,6 +81,23 @@ export function renderFooterLanguages(lang: SupportedLanguage): string {
   const head = links.slice(0, -1).join(", ");
   const last = links[links.length - 1];
   return `${escapeHtml(lead)}${head}${escapeHtml(conjunction)}${last}${escapeHtml(trail)}`;
+}
+
+/**
+ * Renders the footer of every public page. The link in the middle leads to
+ * the privacy page unless another one is given, as that page itself does.
+ */
+export function renderFooter(
+  lang: SupportedLanguage,
+  link = { href: `/privacy?lang=${lang}`, text: FOOTER_LINKS[lang].privacy }
+): string {
+  return `<footer>
+      <p>© 2026 ${OWNER_LINK} ·
+        <a href="${link.href}">${escapeHtml(link.text)}</a> ·
+        <a href="${REPO_URL}">${escapeHtml(FOOTER_LINKS[lang].source)}</a></p>
+      <p>${escapeHtml(t(lang, "notice.trademark"))}</p>
+      <p>${renderFooterLanguages(lang)}</p>
+    </footer>`;
 }
 
 /** Wraps a page's content in the layout and styles shared by every public page. `body` is HTML; the rest is plain text. */
@@ -235,20 +270,16 @@ export function renderPage(page: { lang: SupportedLanguage; title: string; descr
   }
   .updated { color: var(--text-muted); margin: 0; }
   footer {
-    padding: 32px 0 64px;
+    padding: 12px 0 24px;
+    border-top: 1px solid var(--border);
     text-align: center;
     color: var(--text-muted);
-    font-size: 0.9rem;
+    font-size: 0.8rem;
   }
+  footer p { margin: 2px 0; }
   footer a { color: var(--text-muted); }
   .lang-link { text-decoration: none; }
   .lang-link:hover { text-decoration: underline; }
-  .gh-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .gh-icon { flex: none; }
 </style>
 </head>
 <body>
