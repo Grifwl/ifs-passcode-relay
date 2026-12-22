@@ -5,6 +5,9 @@ import type { IfsEvent, Participant } from "../domain/types.js";
 import type { SupportedLanguage } from "../i18n/index.js";
 import { loadPasscodeState, renderPasscodeState, renderStatus } from "./passcodeView.js";
 
+/** A participant to deliver something to, and the language to do it in. */
+type Recipient = Awaited<ReturnType<typeof listParticipantsWithLanguage>>[number];
+
 /**
  * Puts an already rendered status text in front of one participant: edits
  * the message stored in `participants.status_message_id` if there is one,
@@ -74,13 +77,24 @@ export async function forEachRecipient(
   event: IfsEvent,
   deliver: (participant: Participant, lang: SupportedLanguage) => Promise<unknown>
 ): Promise<void> {
+  await deliverToAll(await listRecipients(db, event), deliver);
+}
+
+/** Every current participant of an event who isn't flagged `troll`, with their language. */
+async function listRecipients(db: D1Database, event: IfsEvent): Promise<Recipient[]> {
   const [participants, trustMap] = await Promise.all([
     listParticipantsWithLanguage(db, event.id),
     getEventTrustMap(db, event.id),
   ]);
+  return participants.filter(({ participant }) => trustMap.get(participant.userId) !== "troll");
+}
 
-  for (const { participant, language } of participants) {
-    if (trustMap.get(participant.userId) === "troll") continue;
+/** Runs `deliver` for each recipient in turn, logging and skipping failures. */
+async function deliverToAll(
+  recipients: Recipient[],
+  deliver: (participant: Participant, lang: SupportedLanguage) => Promise<unknown>
+): Promise<void> {
+  for (const { participant, language } of recipients) {
     try {
       await deliver(participant, language);
     } catch (err) {
@@ -99,10 +113,10 @@ export async function forEachRecipient(
  * handful of events to use up D1's daily free limit.
  */
 export async function broadcastPasscodeUpdate(api: Api, db: D1Database, event: IfsEvent): Promise<void> {
-  const state = await loadPasscodeState(db, event);
+  const [state, recipients] = await Promise.all([loadPasscodeState(db, event), listRecipients(db, event)]);
   const textByLanguage = new Map<SupportedLanguage, string>();
 
-  await forEachRecipient(db, event, async (participant, lang) => {
+  await deliverToAll(recipients, async (participant, lang) => {
     const text = textByLanguage.get(lang) ?? renderPasscodeState(state, lang);
     textByLanguage.set(lang, text);
     await deliverStatusText(api, db, participant, text);

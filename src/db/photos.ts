@@ -98,6 +98,24 @@ export async function getSharedUpload(db: D1Database, eventId: number): Promise<
   return row ? fromRow(row) : null;
 }
 
+/**
+ * Every photo an event currently shares, by position. Empty if it shares
+ * none, or a whole image instead (see `getSharedUpload`).
+ */
+export async function getSharedPhotos(db: D1Database, eventId: number): Promise<Map<number, string>> {
+  const { results } = await db
+    .prepare(
+      `SELECT position, file_id FROM portal_photos
+       WHERE upload_id = (
+         SELECT id FROM photo_uploads WHERE event_id = ? AND status IN ('cut', 'whole') ORDER BY id DESC LIMIT 1
+       )
+       ORDER BY position`
+    )
+    .bind(eventId)
+    .all<{ position: number; file_id: string }>();
+  return new Map(results.map((r) => [r.position, r.file_id]));
+}
+
 /** Every photo of an upload, by position. */
 export async function getPhotos(db: D1Database, uploadId: number): Promise<Map<number, string>> {
   const { results } = await db

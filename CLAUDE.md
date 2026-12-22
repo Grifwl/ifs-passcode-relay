@@ -256,6 +256,24 @@ until 00:00 UTC, so an event in progress would simply stop.
   `common.genericError` (see `bot.ts`), so a report that couldn't be
   saved never goes unnoticed.
 
+### CPU time
+
+The Workers free plan allows 10 ms of CPU per request. Going over it now
+and then is tolerated; doing it consistently gets requests terminated.
+Most of what an update uses goes into making requests to D1 and Telegram,
+not into the bot's own logic.
+
+- Every request to D1 costs CPU, also when several run in parallel.
+  `createBot` wraps the database with `batchingDatabase`
+  (`db/batching.ts`), which sends statements started at the same time as
+  one request. So start independent queries together with `Promise.all`
+  instead of awaiting them one by one.
+- Statements that must succeed or fail together use an explicit
+  `db.batch`, as `replaceReport` does.
+- `test/bot/database.test.ts` limits the requests a report may make.
+- `npx wrangler tail ifs-passcode-relay --format json` shows the real
+  `cpuTime` of each request. Local figures only serve for comparisons.
+
 ## Portal photos
 
 IFS organizers publish one large image (the **sheet**) with a numbered
