@@ -124,9 +124,10 @@ group chat.
 ### Portal photos
 
 Organizers usually publish one large image with a numbered photo of each
-portal. The event's administrator can send that image to the bot,
-preferably as a file so it keeps its quality. The bot cuts it up, shows
-the photos to the administrator and, once they confirm, shares them:
+portal. The event's administrator can forward the message with that image
+to the bot, or send the original as a file if they have it. The bot cuts
+it up, shows the photos to the administrator and, once they confirm,
+shares them:
 
 - Everyone receives the first photo they need, including those who join
   later.

@@ -129,9 +129,10 @@ recollir captures de pantalla manualment en un grup de xat.
 ### Fotos dels portals
 
 Qui organitza l'IFS sol publicar una sola imatge gran amb una foto
-numerada de cada portal. Qui administra l'esdeveniment pot enviar aquesta
-imatge al bot, millor com a fitxer perquè no perdi qualitat. El bot la
-retalla, li ensenya les fotos i, quan les confirma, les comparteix:
+numerada de cada portal. Qui administra l'esdeveniment pot reenviar al bot
+el missatge amb aquesta imatge, o enviar-li l'original com a fitxer si el
+té. El bot la retalla, li ensenya les fotos i, quan les confirma, les
+comparteix:
 
 - Tothom rep la primera foto que li cal, també qui s'uneix més tard.
 - Després de cada report, el bot envia la foto de la posició següent que

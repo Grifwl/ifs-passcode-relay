@@ -124,9 +124,9 @@ que recompilar capturas de pantalla manualmente nun grupo de chat.
 ### Fotos dos portais
 
 Quen organiza o IFS adoita publicar unha soa imaxe grande cunha foto
-numerada de cada portal. Quen administra o evento pode enviar esa imaxe
-ao bot, mellor como ficheiro para que non perda calidade. O bot
-recórtaa, amósalle as fotos e, cando as confirma, compárteas:
+numerada de cada portal. Quen administra o evento pode reenviar ao bot a
+mensaxe con esa imaxe, ou enviarlle o orixinal como ficheiro se o ten. O
+bot recórtaa, amósalle as fotos e, cando as confirma, compárteas:
 
 - Todos reciben a primeira foto que necesitan, tamén quen se une máis
   tarde.

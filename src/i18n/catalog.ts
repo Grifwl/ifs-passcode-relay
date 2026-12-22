@@ -153,7 +153,7 @@ const en = {
   "join.photoHint": () =>
     "Portal photos: send /photo 5 to get the one for position 5, or /photo to get them all. After each report I'll send you the next one.",
   "newevent.photoHint": () =>
-    "Do you have the image with all the portal photos? Send it to me here, preferably as a file to keep its quality, and I'll cut it up and share the photos with everyone.",
+    "Do you have the image with all the portal photos? Forward me the message with it, or send me the original as a file if you have it. I'll cut it up and share the photos with everyone.",
 
   "resolve.usage": () =>
     "Usage: /resolve <position> <value>, /resolve <position> @user, /resolve <position> to list current candidates, or /resolve alone to go through every position in disagreement.",
@@ -388,7 +388,7 @@ const ca: Catalog = {
   "join.photoHint": () =>
     "Fotos dels portals: envia /photo 5 per rebre la de la posició 5, o /photo per rebre-les totes. Després de cada report t'enviaré la següent.",
   "newevent.photoHint": () =>
-    "Tens la imatge amb totes les fotos dels portals? Envia-me-la aquí, millor com a fitxer perquè no perdi qualitat, i la retallaré i compartiré les fotos amb tothom.",
+    "Tens la imatge amb totes les fotos dels portals? Reenvia'm el missatge on surt, o envia-me'n l'original com a fitxer si el tens. La retallaré i compartiré les fotos amb tothom.",
 
   "resolve.usage": () =>
     "Ús: /resolve <posició> <valor>, /resolve <posició> @usuari, /resolve <posició> per llistar els valors reportats, o /resolve tot sol per repassar totes les posicions en discrepància.",
@@ -620,7 +620,7 @@ const es: Catalog = {
   "join.photoHint": () =>
     "Fotos de los portales: envía /photo 5 para recibir la de la posición 5, o /photo para recibirlas todas. Después de cada reporte te enviaré la siguiente.",
   "newevent.photoHint": () =>
-    "¿Tienes la imagen con todas las fotos de los portales? Envíamela aquí, mejor como archivo para que no pierda calidad, y la recortaré y compartiré las fotos con todos.",
+    "¿Tienes la imagen con todas las fotos de los portales? Reenvíame el mensaje donde aparece, o envíame el original como archivo si lo tienes. La recortaré y compartiré las fotos con todos.",
 
   "resolve.usage": () =>
     "Uso: /resolve <posición> <valor>, /resolve <posición> @usuario, /resolve <posición> para listar los valores reportados, o /resolve solo para repasar todas las posiciones en discrepancia.",
@@ -855,7 +855,7 @@ const fr: Catalog = {
   "join.photoHint": () =>
     "Photos des portails : envoyez /photo 5 pour recevoir celle de la position 5, ou /photo pour les recevoir toutes. Après chaque signalement, je vous enverrai la suivante.",
   "newevent.photoHint": () =>
-    "Vous avez l'image avec toutes les photos des portails ? Envoyez-la-moi ici, de préférence comme fichier pour garder sa qualité : je la découperai et je partagerai les photos avec tout le monde.",
+    "Vous avez l'image avec toutes les photos des portails ? Transférez-moi le message qui la contient, ou envoyez-moi l'original comme fichier si vous l'avez. Je la découperai et je partagerai les photos avec tout le monde.",
 
   "resolve.usage": () =>
     "Utilisation : /resolve <position> <valeur>, /resolve <position> @utilisateur, /resolve <position> pour lister les valeurs signalées, ou /resolve seul pour parcourir toutes les positions en désaccord.",
@@ -1088,7 +1088,7 @@ const gl: Catalog = {
   "join.photoHint": () =>
     "Fotos dos portais: envía /photo 5 para recibir a da posición 5, ou /photo para recibilas todas. Despois de cada reporte enviareiche a seguinte.",
   "newevent.photoHint": () =>
-    "Tes a imaxe con todas as fotos dos portais? Envíama aquí, mellor como ficheiro para que non perda calidade, e recortareina e compartirei as fotos con todos.",
+    "Tes a imaxe con todas as fotos dos portais? Reenvíame a mensaxe onde aparece, ou envíame o orixinal como ficheiro se o tes. Recortareina e compartirei as fotos con todos.",
 
   "resolve.usage": () =>
     "Uso: /resolve <posición> <valor>, /resolve <posición> @usuario, /resolve <posición> para listar os valores reportados, ou /resolve só para repasar todas as posicións en discrepancia.",
@@ -1320,7 +1320,7 @@ const eu: Catalog = {
   "join.photoHint": () =>
     "Portalen argazkiak: bidali /photo 5 5. posizioko argazkia jasotzeko, edo /photo guztiak jasotzeko. Jakinarazpen bakoitzaren ondoren hurrengoa bidaliko dizut.",
   "newevent.photoHint": () =>
-    "Portal guztien argazkiak dituen irudia duzu? Bidali hona, hobe fitxategi gisa kalitaterik gal ez dezan, eta moztu eta argazkiak guztiekin partekatuko ditut.",
+    "Portal guztien argazkiak dituen irudia duzu? Birbidali irudia duen mezua, edo bidali jatorrizkoa fitxategi gisa, baldin baduzu. Moztu eta argazkiak guztiekin partekatuko ditut.",
 
   "resolve.usage": () =>
     "Erabilera: /resolve <posizioa> <balioa>, /resolve <posizioa> @erabiltzailea, /resolve <posizioa> jakinarazitako balioak zerrendatzeko, edo /resolve bakarrik desadostasunean dauden posizio guztiak errepasatzeko.",
@@ -1552,7 +1552,7 @@ const pt: Catalog = {
   "join.photoHint": () =>
     "Fotos dos portais: envie /photo 5 para receber a da posição 5, ou /photo para receber todas. Depois de cada report, eu envio a seguinte.",
   "newevent.photoHint": () =>
-    "Você tem a imagem com todas as fotos dos portais? Envie aqui, de preferência como arquivo para não perder qualidade, e eu a recorto e compartilho as fotos com todos.",
+    "Você tem a imagem com todas as fotos dos portais? Encaminhe para mim a mensagem com ela, ou envie o original como arquivo, se você o tiver. Eu a recorto e compartilho as fotos com todos.",
 
   "resolve.usage": () =>
     "Uso: /resolve <posição> <valor>, /resolve <posição> @usuário, /resolve <posição> para listar os valores reportados, ou /resolve sozinho para percorrer todas as posições em discrepância.",
@@ -1784,7 +1784,7 @@ const it: Catalog = {
   "join.photoHint": () =>
     "Foto dei portali: invia /photo 5 per ricevere quella della posizione 5, o /photo per riceverle tutte. Dopo ogni segnalazione ti invierò la successiva.",
   "newevent.photoHint": () =>
-    "Hai l'immagine con tutte le foto dei portali? Inviamela qui, meglio come file per non perdere qualità: la ritaglierò e condividerò le foto con tutti.",
+    "Hai l'immagine con tutte le foto dei portali? Inoltrami il messaggio che la contiene, o inviami l'originale come file se ce l'hai. La ritaglierò e condividerò le foto con tutti.",
 
   "resolve.usage": () =>
     "Uso: /resolve <posizione> <valore>, /resolve <posizione> @utente, /resolve <posizione> per elencare i valori segnalati, oppure /resolve da solo per ripercorrere tutte le posizioni in disaccordo.",
@@ -2015,7 +2015,7 @@ const de: Catalog = {
   "join.photoHint": () =>
     "Portalfotos: Sende /photo 5 für das Foto von Position 5 oder /photo für alle. Nach jeder Meldung schicke ich dir das nächste.",
   "newevent.photoHint": () =>
-    "Hast du das Bild mit allen Portalfotos? Schick es mir hier, am besten als Datei, damit die Qualität erhalten bleibt. Ich schneide es zu und teile die Fotos mit allen.",
+    "Hast du das Bild mit allen Portalfotos? Leite mir die Nachricht mit dem Bild weiter, oder schick mir das Original als Datei, falls du es hast. Ich schneide es zu und teile die Fotos mit allen.",
 
   "resolve.usage": () =>
     "Verwendung: /resolve <Position> <Wert>, /resolve <Position> @Nutzer, /resolve <Position> um gemeldete Werte aufzulisten, oder /resolve allein, um alle Positionen mit Uneinigkeit durchzugehen.",

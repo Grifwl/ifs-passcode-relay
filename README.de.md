@@ -135,9 +135,9 @@ Sammeln von Screenshots in einer Gruppenchat mehr nötig.
 ### Portalfotos
 
 Die Organisatoren veröffentlichen meist ein einziges großes Bild mit einem
-nummerierten Foto jedes Portals. Der Administrator des Events kann es dem
-Bot schicken, am besten als Datei, damit die Qualität erhalten bleibt. Der
-Bot schneidet es zu, zeigt ihm die Fotos und teilt sie nach der
+nummerierten Foto jedes Portals. Der Administrator des Events kann die
+Nachricht mit diesem Bild an den Bot weiterleiten oder das Original als
+Datei schicken, falls er es hat. Der Bot schneidet es zu, zeigt ihm die Fotos und teilt sie nach der
 Bestätigung:
 
 - Alle erhalten das erste Foto, das sie brauchen, auch wer später

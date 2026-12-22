@@ -66,7 +66,7 @@ export class FakeTelegram {
   }
 
   /** Sends an image or any other file, and returns the API requests it caused. */
-  async sendFile(from: TestUser, file: { photo: object[] } | { document: object }): Promise<ApiCall[]> {
+  async sendFile(from: TestUser, file: ({ photo: object[] } | { document: object }) & { caption?: string; caption_entities?: object[]; forward_origin?: object }): Promise<ApiCall[]> {
     return this.dispatch({
       update_id: this.nextUpdateId++,
       message: {

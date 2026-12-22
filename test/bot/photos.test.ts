@@ -48,6 +48,23 @@ describe("uploading the sheet", () => {
     expect(calls.some((c) => c.method === "sendMediaGroup")).toBe(true);
   });
 
+  it("accepts a message forwarded from a group, and ignores its caption", async () => {
+    const sizes = [{ file_id: "thumbnail" }, { file_id: "sheet", file_size: 5 }];
+    for (const caption of [undefined, "Passcode puzzle! 5 A", "/leave"]) {
+      const calls = await telegram.sendFile(anna, {
+        photo: sizes,
+        caption,
+        caption_entities: caption?.startsWith("/") ? [{ type: "bot_command", offset: 0, length: caption.length }] : [],
+        forward_origin: { type: "user", date: 0, sender_user: carla },
+      });
+      expect(calls.find((c) => c.method === "getFile")!.payload.file_id).toBe("sheet");
+      expect(messagesTo(calls, anna).at(-1)).toContain("I found 5 photos");
+    }
+    const { results } = await env.DB.prepare("SELECT * FROM passcode_reports").all();
+    expect(results).toEqual([]);
+    expect(messagesTo(await telegram.send(anna, "/current"), anna)[0]).toContain(event.code);
+  });
+
   it("splits 11 photos into albums Telegram accepts, in order", async () => {
     images = fakeImages(11);
     telegram = new FakeTelegram({ ...env, IMAGES: images.binding });
