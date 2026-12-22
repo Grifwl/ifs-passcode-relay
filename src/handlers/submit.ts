@@ -79,6 +79,10 @@ export async function handleSubmit(ctx: Context, env: Env, rawText: string): Pro
   const resolutions = await getResolutions(env.DB, event.id);
   const resolution = resolutions.find((r) => r.position === parsed.position);
   if (resolution) {
+    // Still replaces the user's own previous report, as at any other
+    // position: otherwise /unresolve would bring back both values as if
+    // two different people disagreed.
+    await deleteOwnReports(env.DB, event.id, parsed.position, user.userId);
     await insertReport(env.DB, { eventId: event.id, position: parsed.position, value, userId: user.userId, displayName });
     await ctx.reply(t(user.language, "submit.positionResolvedNotice", { position: parsed.position, value: resolution.value }));
     return;

@@ -80,10 +80,7 @@ describe("reporting a value", () => {
     expect(await candidates()).toEqual([]);
   });
 
-  // Known defect: a report at a resolved position is added without
-  // removing the user's previous one, so after /unresolve the same person
-  // supports two values. Remove `.fails` once that is fixed.
-  it.fails("keeps one value per user when correcting a resolved position", async () => {
+  it("keeps one value per user when correcting a resolved position", async () => {
     await telegram.send(carla, "1 A");
     await telegram.send(anna, "/resolve 1 A");
     await telegram.send(carla, "1 B");
